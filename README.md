@@ -4,7 +4,7 @@
 
 GhostKey is a lightweight, 100% offline native Rust desktop utility (Windows, macOS, Linux) that hides live API keys inside your IDE while you share your screen, auto-masks secrets pasted into Slack, Discord, Claude, or ChatGPT, and keeps detected secrets strictly in volatile RAM.
 
-- **Website & Downloads:** https://gainaoctavian.github.io/GhostKey-app/
+- **Website & Downloads:** https://ghostkey.apmlabs.dev/
 - **Latest Release & Checksums:** https://github.com/GainaOctavian/GhostKey-app/releases/latest
 - **Privacy Notice:** https://gainaoctavian.github.io/apm-labs-legal/ghostkey/privacy.html
 - **Terms of Use:** https://gainaoctavian.github.io/apm-labs-legal/ghostkey/terms.html
