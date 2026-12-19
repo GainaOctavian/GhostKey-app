@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GhostKey — Never Rotate a Prod Key After a Call Again</title>
+  <meta name="description" content="100% offline native Rust clipboard & screen-share secret shield. Hides live API keys inside VS Code, Cursor, JetBrains, Visual Studio & Neovim while On-Air. Zero network DLLs." />
+  <style>
+    :root {
+      --bg: #0c0c0b;
+      --surface: #151513;
+      --border: #2a2a26;
+      --text: #f5f4ef;
+      --muted: #a1a098;
+      --accent: #f97316;
+      --accent-soft: #fb923c;
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; letter-spacing: 0.5px; }
+    .mark {
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 800; font-size: 16px;
+      padding: 6px 10px; border-radius: 9px;
+      background: #1a1a17; border: 1.5px solid #57554e;
+    }
+    .mark span { color: var(--accent); }
+    nav { display: flex; gap: 20px; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: #fff; }
+    .hero { text-align: center; padding: 72px 0 42px; }
+    .kicker {
+      display: inline-block; font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.4px;
+      color: var(--green); background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3); padding: 6px 14px; border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 850; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 18px; }
+    .sub { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 auto 30px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 26px; border-radius: 10px; font-weight: 700; font-size: 15px;
+      text-decoration: none; transition: opacity 140ms ease;
+    }
+    .btn-primary { background: var(--accent); color: #0c0c0b; }
+    .btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .btn:hover { opacity: 0.9; }
+    .micro { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--muted); }
+    .video-box {
+      margin: 40px auto 56px;
+      aspect-ratio: 16 / 9;
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+    }
+    .video-box iframe { width: 100%; height: 100%; border: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 36px 0 56px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 14.5px; color: var(--muted); }
+    .proof {
+      background: #101712; border: 1px solid #22442c; border-radius: 12px;
+      padding: 24px; margin: 24px 0 56px;
+    }
+    .proof h2 { font-size: 20px; margin-bottom: 10px; color: var(--green); }
+    pre {
+      background: #0a0d0b; border: 1px solid #1e3325; border-radius: 8px;
+      padding: 14px 16px; overflow-x: auto; font-family: ui-monospace, Consolas, monospace;
+      font-size: 13px; color: #d1fae5; margin-top: 12px;
+    }
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 24px 0 64px; }
+    .tier { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tier.featured { border-color: var(--accent); background: #1a140f; }
+    .price { font-size: 34px; font-weight: 850; margin: 10px 0; }
+    .tier ul { margin: 14px 0 22px 18px; color: var(--muted); font-size: 14px; }
+    .tier li { margin-bottom: 6px; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent-soft); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="mark"><span>{</span>V<span>}</span></div> GHOSTKEY</div>
+      <nav>
+        <a href="#proof">Zero-Network Proof</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://gainaoctavian.github.io/apm-labs-legal/ghostkey/privacy.html">Privacy</a>
+        <a href="https://gainaoctavian.github.io/apm-labs-legal/ghostkey/terms.html">Terms</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="kicker">0 NETWORK DLLS · 0 DISK SECRETS · NATIVE RUST BINARY</div>
+      <h1>Never rotate a prod key<br>after a call again.</h1>
+      <p class="sub">
+        GhostKey hides live API keys right inside VS Code, Cursor, JetBrains, Visual Studio &amp; Neovim while you share your screen, auto-masks secrets pasted into Slack or AI chats, and runs 100% offline in RAM.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/GainaOctavian/GhostKey-app/releases/latest">Download Free 14-Day Trial (v0.2.0)</a>
+        <a class="btn btn-secondary" href="#pricing">Buy Personal Pro — $15 Once</a>
+      </div>
+      <div class="micro">Windows · macOS · Linux &nbsp;|&nbsp; Free Shield Forever after trial &nbsp;|&nbsp; No account required</div>
+
+      <div class="video-box">
+        <!-- Replace REPLACE_WITH_YOUTUBE_ID after uploading ghostkey-launch-v4.mp4 -->
+        <iframe src="https://www.youtube.com/embed/REPLACE_WITH_YOUTUBE_ID?rel=0" title="GhostKey Launch Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>On-Air Live IDE File Shield</h3>
+        <p>Auto-detects Zoom, Meet, Teams, Discord &amp; OBS. Hides live secret values inline inside VS Code, Cursor, Windsurf, JetBrains, Visual Studio &amp; Neovim (0 bytes modified on disk), plus a native FOIA Veil for browsers &amp; other apps.</p>
+      </div>
+      <div class="card">
+        <h3>AI Round-Trip Redaction</h3>
+        <p>Localhost &amp; dev tabs pass straight through. AI chats (Claude, ChatGPT) &amp; Slack auto-mask into <code>{{STRIPE_KEY_1}}</code>. Hit <code>Ctrl+Alt+V</code> back in your editor to restore real values locally from RAM.</p>
+      </div>
+      <div class="card">
+        <h3>Capture Cloak &amp; Restore Lock</h3>
+        <p>Excludes GhostKey's own window from OS screen capture (<code>WDA_EXCLUDEFROMCAPTURE</code>) and hard-blocks <code>Ctrl+Alt+V</code> while you are On-Air so muscle memory can never leak a key live.</p>
+      </div>
+    </section>
+
+    <section id="proof" class="proof">
+      <h2>Don't trust us — verify 0 network DLLs yourself.</h2>
+      <p style="color:#a7f3d0;font-size:14.5px;">GhostKey compiles with zero networking crates. Inspect the binary imports or check the running PID yourself (plus SHA-256 checksums &amp; VirusTotal report on every release):</p>
+      <pre># Windows — confirm zero ws2_32.dll / winhttp.dll imports
+dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
+
+# Note on v0.2.0 signing: unsigned indie build with public SHA256SUMS.txt + VirusTotal scan.
+# Click "More info -> Run anyway" on SmartScreen until Azure Trusted Signing activates.</pre>
+    </section>
+
+    <section id="pricing">
+      <div class="pricing">
+        <div class="tier">
+          <div>
+            <div class="micro">FREE FOREVER</div>
+            <div class="price">$0</div>
+            <p style="color:var(--muted);font-size:14px;">Starts with a 14-day full Pro trial, then gracefully steps down — never locks you out.</p>
+            <ul>
+              <li>Local clipboard secret detection</li>
+              <li>Manual redacted paste (<code>Ctrl+Shift+V</code>)</li>
+              <li>RAM-only vault + panic wipe</li>
+              <li>0 network DLLs, 0 account</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/GainaOctavian/GhostKey-app/releases/latest">Download Free</a>
+        </div>
+
+        <div class="tier featured">
+          <div>
+            <div class="micro" style="color:var(--accent-soft);">ONE-TIME · NO SUBSCRIPTION</div>
+            <div class="price">$15</div>
+            <p style="color:var(--muted);font-size:14px;">Offline Ed25519 Personal Pro key for all your machines (v1.x).</p>
+            <ul>
+              <li>On-Air IDE File Shield (VS Code, Cursor, JetBrains, VS, Neovim)</li>
+              <li>Native FOIA Veil &amp; Capture Cloak</li>
+              <li>AI Round-Trip local restore (<code>Ctrl+Alt+V</code>)</li>
+              <li>JIT per-tab Autopilot (<code>localhost</code> vs AI tabs)</li>
+            </ul>
+          </div>
+          <!-- Replace with your live Polar.sh checkout URL -->
+          <a class="btn btn-primary" href="https://polar.sh/REPLACE_PRO_CHECKOUT">Buy Personal Pro ($15)</a>
+        </div>
+
+        <div class="tier">
+          <div>
+            <div class="micro">5 SEATS · ONE-TIME</div>
+            <div class="price">$49</div>
+            <p style="color:var(--muted);font-size:14px;">For small engineering teams sharing custom policies &amp; internal tools.</p>
+            <ul>
+              <li>5 Personal Pro seats (offline Ed25519)</li>
+              <li>Shareable <code>.ghostkey-profile.json</code></li>
+              <li>Custom internal app &amp; regex rules</li>
+              <li>Priority support via APM Labs</li>
+            </ul>
+          </div>
+          <!-- Replace with your live Polar.sh team checkout URL -->
+          <a class="btn btn-secondary" href="https://polar.sh/REPLACE_TEAM_CHECKOUT">Buy Team Pack ($49)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 APM Labs &middot;
+      <a href="https://gainaoctavian.github.io/apm-labs-legal/ghostkey/privacy.html">Privacy Notice</a> &middot;
+      <a href="https://gainaoctavian.github.io/apm-labs-legal/ghostkey/terms.html">Terms of Use</a> &middot;
+      <a href="https://github.com/GainaOctavian/GhostKey-app/releases">Releases &amp; Checksums</a>
+    </footer>
+  </div>
+</body>
+</html>
