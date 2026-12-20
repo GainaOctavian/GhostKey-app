@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ghostkey.apmlabs.dev/sitemap.xml

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GhostKey — Never Rotate a Prod Key After a Call Again</title>
   <meta name="description" content="100% offline native Rust clipboard & screen-share secret shield. Hides live API keys inside VS Code, Cursor, JetBrains, Visual Studio & Neovim while On-Air. Zero network DLLs." />
+  <link rel="canonical" href="https://ghostkey.apmlabs.dev/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="apple-touch-icon" href="/assets/ghostkey-icon.png" />
   <meta property="og:type" content="website" />
@@ -16,6 +17,66 @@
   <meta name="twitter:title" content="GhostKey — Never Rotate a Prod Key After a Call Again" />
   <meta name="twitter:description" content="100% offline native Rust clipboard & screen-share secret shield. Zero network DLLs." />
   <meta name="twitter:image" content="https://ghostkey.apmlabs.dev/assets/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "GhostKey",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareVersion": "0.2.0",
+        "url": "https://ghostkey.apmlabs.dev/",
+        "downloadUrl": "https://github.com/GainaOctavian/GhostKey-app/releases/latest",
+        "description": "100% offline native Rust clipboard and screen-share secret shield that hides live API keys inside VS Code, Cursor, Windsurf, JetBrains, Visual Studio, and Neovim while On-Air.",
+        "offers": [
+          { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free Shield Forever + 14-Day Pro Trial" },
+          { "@type": "Offer", "price": "15", "priceCurrency": "USD", "name": "Personal Pro (One-Time Offline License)" },
+          { "@type": "Offer", "price": "49", "priceCurrency": "USD", "name": "Team Pack (5 Seats, One-Time Offline License)" }
+        ],
+        "publisher": { "@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GhostKey detects Zoom, Google Meet, Microsoft Teams, Discord, and OBS automatically and activates On-Air Shield. Its bundled local IDE companions mask live secret values inline inside VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without modifying a single byte on disk."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does GhostKey send my API keys or clipboard contents to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. GhostKey is a native Rust binary compiled with zero networking crates and zero network DLLs (verifiable with dumpbin /imports on Windows or lsof on macOS/Linux). Detected secrets stay strictly in volatile RAM and paid licenses verify 100% offline using Ed25519 signatures."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does GhostKey stop me from leaking secrets into ChatGPT, Claude, or Slack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GhostKey inspects the active window and browser tab title locally. Localhost and dev tabs pass straight through, while AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) automatically receive readable placeholders like {{STRIPE_KEY_1}}. Back in your editor, press Ctrl+Alt+V to restore the real values locally from RAM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I install GhostKey on macOS with Homebrew?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. macOS Apple Silicon and Intel users can install GhostKey via Homebrew with: brew install --cask gainaoctavian/tap/ghostkey"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #0c0c0b;
@@ -105,6 +166,11 @@
     .tier li { margin-bottom: 6px; }
     footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; font-size: 13px; color: var(--muted); }
     footer a { color: var(--accent-soft); text-decoration: none; }
+    .faq { margin: 12px 0 56px; }
+    .faq h2 { font-size: 22px; margin-bottom: 16px; }
+    .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 15px 18px; margin-bottom: 10px; }
+    .faq summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--text); }
+    .faq details p { margin-top: 10px; font-size: 14px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -129,7 +195,7 @@
         <a class="btn btn-primary" href="https://github.com/GainaOctavian/GhostKey-app/releases/latest">Download Free 14-Day Trial (v0.2.0)</a>
         <a class="btn btn-secondary" href="#pricing">Buy Personal Pro — $15 Once</a>
       </div>
-      <div class="micro">Windows · macOS · Linux &nbsp;|&nbsp; Free Shield Forever after trial &nbsp;|&nbsp; No account required</div>
+      <div class="micro">Windows · macOS · Linux &nbsp;|&nbsp; macOS: <code>brew install --cask gainaoctavian/tap/ghostkey</code> &nbsp;|&nbsp; No account required</div>
 
       <div class="video-box">
         <iframe src="https://www.youtube.com/embed/C10N_1oKsnA?rel=0" title="GhostKey Launch Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -208,6 +274,26 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
           <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_JjXFoLOhjhSAlqX1V8VJ7hlLssw6an75v69TU2Vi8C9" target="_blank" rel="noopener">Buy Team Pack ($49)</a>
         </div>
       </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details open>
+        <summary>How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?</summary>
+        <p>GhostKey detects Zoom, Google Meet, Microsoft Teams, Discord, and OBS automatically and activates On-Air Shield. Its bundled local IDE companions mask live secret values inline inside VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without modifying a single byte on disk.</p>
+      </details>
+      <details>
+        <summary>Does GhostKey send my API keys or clipboard contents to any server?</summary>
+        <p>No. GhostKey is a native Rust binary compiled with zero networking crates and zero network DLLs (verifiable with <code>dumpbin /imports</code> on Windows or <code>lsof</code> on macOS/Linux). Detected secrets stay strictly in volatile RAM and paid licenses verify 100% offline using Ed25519 signatures.</p>
+      </details>
+      <details>
+        <summary>How does GhostKey stop me from leaking secrets into ChatGPT, Claude, or Slack?</summary>
+        <p>GhostKey inspects the active window and browser tab title locally. Localhost and dev tabs pass straight through, while AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) automatically receive readable placeholders like <code>{{STRIPE_KEY_1}}</code>. Back in your editor, press <code>Ctrl+Alt+V</code> to restore the real values locally from RAM.</p>
+      </details>
+      <details>
+        <summary>Can I install GhostKey on macOS with Homebrew?</summary>
+        <p>Yes. macOS Apple Silicon and Intel users can install GhostKey in one command: <code>brew install --cask gainaoctavian/tap/ghostkey</code></p>
+      </details>
     </section>
 
     <footer>
