@@ -154,7 +154,7 @@
 
     <section id="proof" class="proof">
       <h2>Don't trust us — verify 0 network DLLs yourself.</h2>
-      <p style="color:#a7f3d0;font-size:14.5px;">GhostKey compiles with zero networking crates. Inspect the binary imports or check the running PID yourself (plus SHA-256 checksums &amp; VirusTotal report on every release):</p>
+      <p style="color:#a7f3d0;font-size:14.5px;">GhostKey compiles with zero networking crates. Inspect the binary imports or check the running PID yourself (plus public SHA-256 checksums &amp; <a href="https://www.virustotal.com/gui/file/fc6b3cb19b8f777e161930c2b2b7a8c734d5a44fc4a8c5bfe4b49b1873545bff" target="_blank" rel="noopener" style="color:#4ade80;font-weight:700;">0/66 clean VirusTotal report</a>):</p>
       <pre># Windows — confirm zero ws2_32.dll / winhttp.dll imports
 dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
 
