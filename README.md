@@ -24,14 +24,13 @@ GhostKey is a lightweight, 100% offline native Rust desktop utility (Windows, ma
 
 Every release ships with `SHA256SUMS.txt`. You can inspect the compiled binary independently:
 
-# macOS / Linux — confirm zero open sockets on the running process
-lsof -nP -i -a -p $(pgrep ghostkey)
 ```powershell
-# 1. Verify SHA-256 checksum against SHA256SUMS.txt
+# Windows — verify SHA-256 and confirm zero networking DLL imports
 Get-FileHash -Algorithm SHA256 ghostkey-windows-x64.zip
-
-# 2. Confirm zero Windows networking DLL imports (ws2_32.dll / winhttp.dll / wininet.dll)
 dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
+```
+
+```bash
 # macOS / Linux — confirm zero open sockets on the running process
 lsof -nP -i -a -p $(pgrep ghostkey)
 ```
