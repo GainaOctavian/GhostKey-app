@@ -6,8 +6,9 @@ GhostKey is a lightweight, 100% offline native Rust desktop utility (Windows, ma
 
 - **Website & Downloads:** https://ghostkey.apmlabs.dev/
 - **Latest Release & Checksums:** https://github.com/GainaOctavian/GhostKey-app/releases/latest
-- **Privacy Notice:** https://gainaoctavian.github.io/apm-labs-legal/ghostkey/privacy.html
-- **Terms of Use:** https://gainaoctavian.github.io/apm-labs-legal/ghostkey/terms.html
+- **Privacy Notice:** https://legal.apmlabs.dev/ghostkey/privacy.html
+- **Terms of Use:** https://legal.apmlabs.dev/ghostkey/terms.html
+- **VirusTotal (Windows x64 v0.2.0):** [0 / 66 clean](https://www.virustotal.com/gui/file/fc6b3cb19b8f777e161930c2b2b7a8c734d5a44fc4a8c5bfe4b49b1873545bff)
 
 ---
 
@@ -23,12 +24,16 @@ GhostKey is a lightweight, 100% offline native Rust desktop utility (Windows, ma
 
 Every release ships with `SHA256SUMS.txt`. You can inspect the compiled binary independently:
 
+# macOS / Linux — confirm zero open sockets on the running process
+lsof -nP -i -a -p $(pgrep ghostkey)
 ```powershell
 # 1. Verify SHA-256 checksum against SHA256SUMS.txt
 Get-FileHash -Algorithm SHA256 ghostkey-windows-x64.zip
 
 # 2. Confirm zero Windows networking DLL imports (ws2_32.dll / winhttp.dll / wininet.dll)
 dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
+# macOS / Linux — confirm zero open sockets on the running process
+lsof -nP -i -a -p $(pgrep ghostkey)
 ```
 
 ---
@@ -41,4 +46,4 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
 ---
 
 ## Support & Bug Reports
-Please open an issue in this repository's **Issues** tab. For security disclosures, see [SECURITY.md](./SECURITY.md).
+Email **support@apmlabs.dev** or open an issue in this repository's **Issues** tab. For security disclosures, see [SECURITY.md](./SECURITY.md).
