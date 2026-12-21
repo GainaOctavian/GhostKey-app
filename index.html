@@ -40,7 +40,7 @@
         "name": "GhostKey",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Windows, macOS, Linux",
-        "softwareVersion": "0.2.0",
+        "softwareVersion": "0.2.1",
         "url": "https://ghostkey.apmlabs.dev/",
         "downloadUrl": "https://github.com/GainaOctavian/GhostKey-app/releases/latest",
         "description": "100% offline native Rust clipboard and screen-share secret shield that hides live API keys inside VS Code, Cursor, Windsurf, JetBrains, Visual Studio, and Neovim while On-Air.",
@@ -59,7 +59,7 @@
             "name": "How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GhostKey detects Zoom, Google Meet, Microsoft Teams, Discord, and OBS automatically and activates On-Air Shield. Its bundled local IDE companions mask live secret values inline inside VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without modifying a single byte on disk."
+              "text": "On Windows, GhostKey turns On-Air Shield on by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its bundled local IDE companions mask live secret values inline inside VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without modifying a single byte on disk."
             }
           },
           {
@@ -83,7 +83,7 @@
             "name": "Can I install GhostKey on macOS with Homebrew?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. macOS Apple Silicon and Intel users can install GhostKey via Homebrew with: brew install --cask gainaoctavian/tap/ghostkey"
+              "text": "Yes. macOS Apple Silicon and Intel users can install GhostKey via Homebrew with: brew install --cask gainaoctavian/tap/ghostkey. The macOS build is early: clipboard masking and the editor shield work, but global hotkeys, the FOIA Veil, and window cloaking are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow, and CleanShot X are detected automatically."
             }
           }
         ]
@@ -911,7 +911,7 @@
         GhostKey hides live API keys right inside VS Code, Cursor, JetBrains, Visual Studio &amp; Neovim while you share your screen, auto-masks secrets pasted into Slack or AI chats, and runs 100% offline in RAM.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/GainaOctavian/GhostKey-app/releases/latest">Download Free 14-Day Trial (v0.2.0)</a>
+        <a class="btn btn-primary" href="https://github.com/GainaOctavian/GhostKey-app/releases/latest">Download Free 14-Day Trial (v0.2.1)</a>
         <a class="btn btn-secondary" href="#pricing">Buy Personal Pro &mdash; $15 Once</a>
       </div>
 
@@ -922,7 +922,7 @@
           <button class="copy-mini" type="button" data-copy="brew-cmd">Copy</button>
         </div>
         <div class="micro">
-          Windows &middot; macOS &middot; Linux &nbsp;&middot;&nbsp;
+          Windows &middot; macOS &amp; Linux (early builds) &nbsp;&middot;&nbsp;
           <a href="https://www.virustotal.com/gui/file/fc6b3cb19b8f777e161930c2b2b7a8c734d5a44fc4a8c5bfe4b49b1873545bff" target="_blank" rel="noopener">0/66 VirusTotal</a>
           &nbsp;&middot;&nbsp; No account required
         </div>
@@ -965,7 +965,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <h3>On-Air Live IDE File Shield</h3>
-        <p>Auto-detects Zoom, Meet, Teams, Discord &amp; OBS. Hides live secret values inline inside VS Code, Cursor, Windsurf, JetBrains, Visual Studio &amp; Neovim (0 bytes modified on disk), plus a native FOIA Veil for browsers &amp; other apps.</p>
+        <p>Turns on by itself for OBS, Zoom &amp; Loom, and on Windows for Teams, Discord &amp; Google Meet calls that use your microphone. Hides live secret values inline inside VS Code, Cursor, Windsurf, JetBrains, Visual Studio &amp; Neovim (0 bytes modified on disk), plus a native FOIA Veil for browsers &amp; other apps.</p>
       </div>
       <div class="card">
         <div class="card-ico" aria-hidden="true">
@@ -1000,7 +1000,7 @@
         <pre id="proof-code"># Windows — confirm zero ws2_32.dll / winhttp.dll imports
 dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
 
-# Note on v0.2.0 signing: unsigned indie build with public SHA256SUMS.txt + VirusTotal scan.
+# Note on v0.2.1 signing: unsigned indie build with public SHA256SUMS.txt + VirusTotal scan.
 # Click "More info -> Run anyway" on SmartScreen until Azure Trusted Signing activates.</pre>
         <button class="copy-mini pre-copy" type="button" data-copy="proof-code">Copy</button>
       </div>
@@ -1067,7 +1067,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
       </div>
       <details open>
         <summary>How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?</summary>
-        <p>GhostKey detects Zoom, Google Meet, Microsoft Teams, Discord, and OBS automatically and activates On-Air Shield. Its bundled local IDE companions mask live secret values inline inside VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without modifying a single byte on disk.</p>
+        <p>On Windows, GhostKey turns On-Air Shield on by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its bundled local IDE companions mask live secret values inline inside VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without modifying a single byte on disk.</p>
       </details>
       <details>
         <summary>Does GhostKey send my API keys or clipboard contents to any server?</summary>
@@ -1079,7 +1079,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
       </details>
       <details>
         <summary>Can I install GhostKey on macOS with Homebrew?</summary>
-        <p>Yes. macOS Apple Silicon and Intel users can install GhostKey in one command: <code>brew install --cask gainaoctavian/tap/ghostkey</code></p>
+        <p>Yes. macOS Apple Silicon and Intel users can install GhostKey in one command: <code>brew install --cask gainaoctavian/tap/ghostkey</code>. The macOS build is early: clipboard masking and the editor shield work, but global hotkeys, the FOIA Veil, and window cloaking are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow, and CleanShot X are detected automatically.</p>
       </details>
     </section>
 
@@ -1119,7 +1119,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
 
     // OS proof tabs
     const snippets = {
-      win: '# Windows — confirm zero ws2_32.dll / winhttp.dll imports\ndumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"\n\n# Note on v0.2.0 signing: unsigned indie build with public SHA256SUMS.txt + VirusTotal scan.\n# Click "More info -> Run anyway" on SmartScreen until Azure Trusted Signing activates.',
+      win: '# Windows — confirm zero ws2_32.dll / winhttp.dll imports\ndumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"\n\n# Note on v0.2.1 signing: unsigned indie build with public SHA256SUMS.txt + VirusTotal scan.\n# Click "More info -> Run anyway" on SmartScreen until Azure Trusted Signing activates.',
       mac: '# macOS — confirm zero networking frameworks or open sockets\notool -L /Applications/GhostKey.app/Contents/MacOS/ghostkey | grep -iE "network|cfnetwork|curl"\nlsof -i -a -p $(pgrep ghostkey)',
       linux: '# Linux — confirm zero libcurl / libssl / socket activity\nldd ./ghostkey | grep -iE "curl|ssl|http"\nss -tp | grep ghostkey'
     };

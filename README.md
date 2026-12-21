@@ -2,7 +2,7 @@
 
 **Never rotate a production API key after a recorded call again.**
 
-GhostKey is a lightweight, 100% offline native Rust desktop utility (Windows, macOS, Linux) that hides live API keys inside your IDE while you share your screen, auto-masks secrets pasted into Slack, Discord, Claude, or ChatGPT, and keeps detected secrets strictly in volatile RAM.
+GhostKey is a lightweight, 100% offline native Rust desktop utility for Windows, with early macOS and Linux builds, that hides live API keys inside your IDE while you share your screen, auto-masks secrets pasted into Slack, Discord, Claude, or ChatGPT, and keeps detected secrets strictly in volatile RAM.
 
 - **Website & Downloads:** https://ghostkey.apmlabs.dev/
 - **Latest Release & Checksums:** https://github.com/GainaOctavian/GhostKey-app/releases/latest
@@ -13,8 +13,8 @@ GhostKey is a lightweight, 100% offline native Rust desktop utility (Windows, ma
 ---
 
 ## Key Features
-- **On-Air Live IDE File Shield:** Auto-detects Zoom, Meet, Teams, Discord & OBS. Hides live secret values inline inside **VS Code, Cursor, Windsurf, VSCodium, JetBrains IDEs (IntelliJ, PyCharm, WebStorm, RustRover, Rider, GoLand, CLion, Android Studio), Visual Studio (2019/2022/2026), and Neovim** with **0 bytes modified on disk**. Companions install in 1 click directly from GhostKey Settings.
-- **Native On-Air FOIA Veil & Capture Cloak:** Excludes GhostKey's own window from OS capture (`WDA_EXCLUDEFROMCAPTURE`), places a local FOIA veil over sensitive `.env` / API-key windows in browsers and non-IDE apps, and hard-blocks `Ctrl+Alt+V` raw restore while live.
+- **On-Air Live IDE File Shield:** Turns on by itself for OBS, Zoom & Loom, and on Windows for Teams, Discord & Google Meet calls that use your microphone. Hides live secret values inline inside **VS Code, Cursor, Windsurf, VSCodium, JetBrains IDEs (IntelliJ, PyCharm, WebStorm, RustRover, Rider, GoLand, CLion, Android Studio), Visual Studio (2019/2022/2026), and Neovim** with **0 bytes modified on disk**. Companions install in 1 click directly from GhostKey Settings.
+- **Native On-Air FOIA Veil & Capture Cloak (Windows):** Excludes GhostKey's own window from OS capture (`WDA_EXCLUDEFROMCAPTURE`), places a local FOIA veil over sensitive `.env` / API-key windows in browsers and non-IDE apps, and hard-blocks `Ctrl+Alt+V` raw restore while live.
 - **AI Round-Trip Redaction:** Passes raw keys straight through on `localhost` / dev tabs, auto-masks into `{{STRIPE_KEY_1}}` in AI chats & messaging apps, and restores original values locally in your editor via `Ctrl+Alt+V` (clipboard auto re-masks 450ms later).
 - **Verifiably Local-Only:** Zero networking crates, zero network DLLs, zero open ports, zero secrets written to disk. RAM vault auto-zeroizes on TTL expiry, screen lock/sleep, panic wipe, or exit.
 
