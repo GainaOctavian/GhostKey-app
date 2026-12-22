@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- The browser blocks every connection from this page, and there is no visit counter on it. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <!-- The only connection this page may open is the visit counter. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'" />
   <title>API Key Formats: What sk-, AKIA, ghp_ and Other Prefixes Mean</title>
   <meta name="description" content="What does an API key look like? Prefixes for OpenAI, Anthropic, AWS, Stripe, GitHub, Google, Slack and more, which ones are secret, and a checker that runs in your browser." />
   <meta name="theme-color" content="#09090b" />
@@ -137,5 +137,7 @@
   </div>
   <script src="/assets/site.js"></script>
   <script src="/assets/formats.js"></script>
+  <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
 </body>
 </html>
