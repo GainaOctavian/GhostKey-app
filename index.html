@@ -3,6 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    // Pick the hero variant before first paint (.win, .mob; neither without JS, on macOS and Linux).
+    (() => {
+      const ua = navigator.userAgent;
+      const mob = /Android|iPhone|iPad|iPod|Mobi/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      if (mob) document.documentElement.className = 'mob';
+      else if (/Windows/.test(ua)) document.documentElement.className = 'win';
+      document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('#send-link');
+        if (!btn) return;
+        const url = 'https://ghostkey.apmlabs.dev/';
+        if (navigator.share) {
+          try { return await navigator.share({ title: 'GhostKey', url }); }
+          catch (err) { if (err.name === 'AbortError') return; }
+        }
+        try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
+        catch { btn.textContent = url; }
+      });
+    })();
+  </script>
   <title>GhostKey — Hide API Keys Live on Screen Shares (100% Offline)</title>
   <meta name="description" content="Hide live API keys inside VS Code, Cursor, JetBrains, Visual Studio &amp; Neovim while screen sharing. 100% offline Rust binary, 0 network DLLs." />
   <meta name="theme-color" content="#07080a" />
@@ -341,6 +361,11 @@
       background: rgba(255, 255, 255, 0.07);
       border-color: rgba(255, 255, 255, 0.24);
     }
+
+    /* Per-device hero variants */
+    html:not(.win) .only-win, html:not(.mob) .only-mob, html.win .not-win, html.mob .not-mob { display: none !important; }
+    button.btn { font-family: inherit; }
+    .hero-note { max-width: 620px; margin: 0 auto 6px; }
 
     /* Quick Install Copy Pill */
     .install-strip {
@@ -912,12 +937,19 @@
         GhostKey hides live API keys right inside VS Code, Cursor, JetBrains, Visual Studio &amp; Neovim while you share your screen, auto-masks secrets pasted into Slack or AI chats, and runs 100% offline in RAM.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download Free 14-Day Trial (v0.2.1)</a>
-        <a class="btn btn-secondary" href="#pricing">Buy Personal Pro &mdash; $15 Once</a>
+        <a class="btn btn-primary not-win not-mob" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download Free 14-Day Trial (v0.2.1)</a>
+        <a class="btn btn-primary only-win" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download Free 14-Day Trial (v0.2.1)</a>
+        <button class="btn btn-primary only-mob" id="send-link" type="button" aria-live="polite">Send the link to my computer</button>
+        <a class="btn btn-secondary not-mob" href="#pricing">Buy Personal Pro &mdash; $15 Once</a>
+        <a class="btn btn-secondary only-mob" href="/play">Play Spot the Leak</a>
       </div>
+      <p class="micro hero-note only-win">
+        This build is not signed yet, so Windows SmartScreen may warn: choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;.
+        <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Other systems and checksums</a>
+      </p>
 
       <div class="install-strip">
-        <div class="brew-pill">
+        <div class="brew-pill not-win not-mob">
           <span class="os">macOS</span>
           <code id="brew-cmd">brew install --cask apmlabsdev/tap/ghostkey</code>
           <button class="copy-mini" type="button" data-copy="brew-cmd">Copy</button>
@@ -1090,6 +1122,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
         <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy Notice</a>
         <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms of Use</a>
         <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases &amp; Checksums</a>
+        <a href="/hide-env-while-screen-sharing">Hide .env while screen sharing</a>
         <a href="https://apmlabs.dev/changelog/">Changelog</a>
         <a href="https://apmlabs.dev/contact/">Feedback</a>
       </div>
