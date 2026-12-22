@@ -60,7 +60,7 @@
         "name": "GhostKey",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Windows, macOS, Linux",
-        "softwareVersion": "0.2.1",
+        "softwareVersion": "0.2.2",
         "url": "https://ghostkey.apmlabs.dev/",
         "downloadUrl": "https://github.com/apmlabsdev/GhostKey-app/releases/latest",
         "description": "100% offline native Rust clipboard and screen-share secret shield that hides live API keys inside VS Code, Cursor, Windsurf, JetBrains, Visual Studio, and Neovim while On-Air.",
@@ -937,8 +937,8 @@
         GhostKey hides live API keys right inside VS Code, Cursor, JetBrains, Visual Studio &amp; Neovim while you share your screen, auto-masks secrets pasted into Slack or AI chats, and runs 100% offline in RAM.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary not-win not-mob" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download Free 14-Day Trial (v0.2.1)</a>
-        <a class="btn btn-primary only-win" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download Free 14-Day Trial (v0.2.1)</a>
+        <a class="btn btn-primary not-win not-mob" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download Free 14-Day Trial (v0.2.2)</a>
+        <a class="btn btn-primary only-win" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download Free 14-Day Trial (v0.2.2)</a>
         <button class="btn btn-primary only-mob" id="send-link" type="button" aria-live="polite">Send the link to my computer</button>
         <a class="btn btn-secondary not-mob" href="#pricing">Buy Personal Pro &mdash; $15 Once</a>
         <a class="btn btn-secondary only-mob" href="/play">Play Spot the Leak</a>
@@ -956,7 +956,7 @@
         </div>
         <div class="micro">
           Windows &middot; macOS &amp; Linux (early builds) &nbsp;&middot;&nbsp;
-          <a href="https://www.virustotal.com/gui/file/3e35c5408c4d70c817c959f298cbbe97b8904e7fee609bc34e79d128e716fe78" target="_blank" rel="noopener">0/68 VirusTotal</a>
+          <a href="https://www.virustotal.com/gui/file/17817617afb699aea273b0dd6a26094b2cfd12de9a364af8bccdfedd438437b9" target="_blank" rel="noopener">0/54 VirusTotal</a>
           &nbsp;&middot;&nbsp; No account required
         </div>
       </div>
@@ -1027,13 +1027,13 @@
       </div>
       <p class="proof-desc">
         GhostKey compiles with zero networking crates. Inspect the binary imports or check the running PID yourself (plus public SHA-256 checksums &amp;
-        <a href="https://www.virustotal.com/gui/file/3e35c5408c4d70c817c959f298cbbe97b8904e7fee609bc34e79d128e716fe78" target="_blank" rel="noopener">0/68 clean VirusTotal report</a>):
+        <a href="https://www.virustotal.com/gui/file/17817617afb699aea273b0dd6a26094b2cfd12de9a364af8bccdfedd438437b9" target="_blank" rel="noopener">0/54 clean VirusTotal report</a>):
       </p>
       <div class="pre-wrap">
         <pre id="proof-code"># Windows — confirm zero ws2_32.dll / winhttp.dll imports
 dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
 
-# Note on v0.2.1 signing: unsigned indie build with public SHA256SUMS.txt + VirusTotal scan.
+# Note on v0.2.2 signing: unsigned indie build with public SHA256SUMS.txt + VirusTotal scan.
 # Click "More info -> Run anyway" on SmartScreen until Azure Trusted Signing activates.</pre>
         <button class="copy-mini pre-copy" type="button" data-copy="proof-code">Copy</button>
       </div>
@@ -1153,7 +1153,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
 
     // OS proof tabs
     const snippets = {
-      win: '# Windows — confirm zero ws2_32.dll / winhttp.dll imports\ndumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"\n\n# Note on v0.2.1 signing: unsigned indie build with public SHA256SUMS.txt + VirusTotal scan.\n# Click "More info -> Run anyway" on SmartScreen until Azure Trusted Signing activates.',
+      win: '# Windows — confirm zero ws2_32.dll / winhttp.dll imports\ndumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"\n\n# Note on v0.2.2 signing: unsigned indie build with public SHA256SUMS.txt + VirusTotal scan.\n# Click "More info -> Run anyway" on SmartScreen until Azure Trusted Signing activates.',
       mac: '# macOS — confirm zero networking frameworks or open sockets\notool -L /Applications/GhostKey.app/Contents/MacOS/ghostkey | grep -iE "network|cfnetwork|curl"\nlsof -i -a -p $(pgrep ghostkey)',
       linux: '# Linux — confirm zero libcurl / libssl / socket activity\nldd ./ghostkey | grep -iE "curl|ssl|http"\nss -tp | grep ghostkey'
     };
