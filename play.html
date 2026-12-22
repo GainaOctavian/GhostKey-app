@@ -25,6 +25,7 @@
         <div class="crowd" id="crowd"></div>
         <h1>Spot the Leak</h1>
         <p>You're on a call. Someone is sharing their screen. Click the secret before everyone else sees it.</p>
+        <p id="dare" hidden></p>
         <div class="row"><button class="btn main" id="start" type="button">Join the call</button><button class="btn" id="startHard" type="button">Hard mode, double points</button></div>
         <p style="font-size:14px;margin-top:20px">10 screens, 3 lives, and less time as you go. Sometimes nothing leaked at all. Every game is different, and every secret is made up.</p>
       </section>
@@ -47,12 +48,13 @@
         <div class="crowd" id="crowdEnd"></div>
         <p id="best"></p>
         <div id="score"></div>
+        <p id="versus" hidden></p>
         <h1 id="rank" style="font-size:clamp(30px,7vw,48px)" tabindex="-1"></h1>
         <p id="rankText"></p>
         <div class="grid" id="grid"></div>
         <ul id="missed"></ul>
-        <div class="row"><button class="btn main" id="shareBtn" type="button">Share my score</button><button class="btn" id="again" type="button">Play again</button><button class="btn" id="againHard" type="button">Hard mode</button></div>
-        <div class="cta"><p>In real life there is no countdown. GhostKey hides API keys in your editor while you share your screen. The sticky note is still your problem.</p><a class="btn" href="/">See how it works</a></div>
+        <div class="row"><button class="btn main" id="shareBtn" type="button">Share my score</button><button class="btn" id="again" type="button">Play again</button><button class="btn" id="againHard" type="button">Hard mode</button><button class="btn" id="retry" type="button" hidden>Try the same screens again</button></div>
+        <div class="cta"><p>In real life there is no countdown. GhostKey hides API keys in your editor while you share your screen. The sticky note is still your problem.</p><a class="btn" href="/">Try GhostKey free</a></div>
       </section>
     </main>
   </div>

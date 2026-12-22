@@ -1,6 +1,6 @@
 // Drawings for "Spot the Leak": people, the room behind the camera, and the frame of every app.
 const SKINS = ["#f2c9a5", "#d8a583", "#a86f4b", "#7a4b32", "#f5d7bd"], HAIRS = ["#2b1d16", "#5a3520", "#c98a3b", "#111318", "#8a8f99", "#b4472e"], SHIRTS = ["#3f5f8f", "#7b4b94", "#2f7d6b", "#b3563c", "#454b5c", "#c08a2d"];
-const makePerson = (name) => ({ name, skin: pickOne(SKINS), hair: pickOne(HAIRS), shirt: pickOne(SHIRTS), cut: Math.floor(Math.random() * 5), glasses: Math.random() < .35, bg: pickOne(["#28303f", "#3a2d3f", "#2a3a36", "#3d3428"]) });
+const makePerson = (name) => ({ name, skin: pickOne(SKINS), hair: pickOne(HAIRS), shirt: pickOne(SHIRTS), cut: Math.floor(rand() * 5), glasses: rand() < .35, bg: pickOne(["#28303f", "#3a2d3f", "#2a3a36", "#3d3428"]) });
 
 // mood: calm, sus, shock, happy. Drawn in a 100 x 100 box.
 function face(p, mood = "calm") {

@@ -1,9 +1,12 @@
 // Builds the rounds of "Spot the Leak" (play.html). Every value is random and invented.
 // An item is { html, kind, note, cls, at }. "at" is the box of the app frame it goes into. Kind: "leak", "safe" (looks dangerous, is not), or nothing.
-const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
-const shuffle = (list) => list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+// All that decides a game comes from rand(). A challenge link sets it to mulberry32(seed) while makeGame runs.
+let rand = Math.random;
+const mulberry32 = (a) => () => { let t = a = (a + 0x6d2b79f5) | 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const pickOne = (list) => list[Math.floor(rand() * list.length)];
+const shuffle = (list) => list.map((x) => [rand(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 const some = (list, n) => shuffle(list).slice(0, n);
-const rnd = (n, chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789") => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+const rnd = (n, chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789") => Array.from({ length: n }, () => chars[Math.floor(rand() * chars.length)]).join("");
 const hex = (n) => rnd(n, "0123456789abcdef");
 const word = () => `${pickOne(["Blue", "Winter", "Lucky", "Quiet", "Copper", "Happy"])}-${pickOne(["Otter", "Falcon", "Pickle", "Tiger", "Cactus", "Panda"])}-${rnd(2, "23456789")}`;
 const leak = (html, note, cls) => ({ html, kind: "leak", note, cls });
@@ -113,7 +116,7 @@ const PR_SAFE = [
 const qrCode = () => { // looks like a QR code, but does not scan
   let out = "";
   const corners = [[0, 0], [18, 0], [0, 18]];
-  for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) if (Math.random() < .5 && !corners.some(([a, b]) => x >= a - 1 && x < a + 8 && y >= b - 1 && y < b + 8)) out += `M${x} ${y}h1v1h-1z`;
+  for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) if (rand() < .5 && !corners.some(([a, b]) => x >= a - 1 && x < a + 8 && y >= b - 1 && y < b + 8)) out += `M${x} ${y}h1v1h-1z`;
   for (const [x, y] of corners) out += `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`;
   return `<svg viewBox="0 0 25 25" aria-hidden="true"><path fill-rule="evenodd" d="${out}"/></svg>`;
 };
@@ -160,7 +163,7 @@ const CLIP_SAFE = [
   () => safe("correct answer: B, C, A, A, D", "Somebody is cheating at a quiz. Not a leak."),
 ];
 const CLIP_PLAIN = ["¯\\_(ツ)_/¯", "sorry, I was on mute", "how to center a div", "221B Baker Street", "lol"];
-const commit = (msg, make = line, note) => make(`${msg}<small>${pickOne(PEOPLE).toLowerCase()} committed ${2 + Math.floor(Math.random() * 20)} hours ago · ${hex(7)}</small>`, note);
+const commit = (msg, make = line, note) => make(`${msg}<small>${pickOne(PEOPLE).toLowerCase()} committed ${2 + Math.floor(rand() * 20)} hours ago · ${hex(7)}</small>`, note);
 const COMMIT_LEAKS = [
   () => commit(`set admin password to ${word()}`, leak, "Some people document everything. Commit messages are public to the whole team, forever."),
   () => commit(`fix payments, new key is ak_${rnd(12)}`, leak, "The key is not in the code. It is in the message, which is just as bad."),
@@ -209,7 +212,7 @@ const MAKERS = {
   env: (n) => ({ who: "is sharing .env", view: "code", file: ".env", items: shuffle([...make(ENV_SAFE, hard ? 6 : 4), ...some(ENV_PLAIN, hard ? 3 : 4).map((s) => line(s)), ...leaks(ENV_LEAKS, n)]) }),
   code: (n) => { const c = pickOne(CODE)(); return { who: `is sharing ${c.file}`, view: "code", file: c.file, items: c.lines.map((x) => x === 0 ? (n ? c.bad : c.swap) : typeof x === "string" ? line(x) : x) }; },
   web: (n) => {
-    const inUrl = n && Math.random() < .7;
+    const inUrl = n && rand() < .7;
     const url = inUrl ? pickOne(URLS)() : safe("app.acme.example/reports?month=12&amp;sort=newest&amp;view=compact", "Only filters. Nothing that lets you in.");
     const inPage = !n || inUrl ? [] : [card("Your API key", `ak_${rnd(18)}`, leak, "A dashboard that shows the full key is a trap. This one does.")];
     return { who: "is sharing a browser tab", view: "web", items: [put("url", url), ...shuffle([...make(WEB_CARDS, inPage.length ? 2 : 3), ...make(WEB_PLAIN, 3), ...inPage])] };
@@ -219,7 +222,7 @@ const MAKERS = {
     return { who: "is sharing the office budget", view: "sheet", items: [...["Item", "Cost", "Who", "Notes"].map((s) => line(s)), ...rows.flatMap(([a, b], i) => [line(a), line(b), line(pickOne(PEOPLE)), notes[i]])] };
   },
   cam: (n) => {
-    const spots = shuffle(["n1", "n2", "n3"]), [safeHtml, safeNote] = pickOne(NOTES_SAFE), plain = some(NOTES_PLAIN, 2), onBoard = n && Math.random() < .4;
+    const spots = shuffle(["n1", "n2", "n3"]), [safeHtml, safeNote] = pickOne(NOTES_SAFE), plain = some(NOTES_PLAIN, 2), onBoard = n && rand() < .4;
     const items = [safe(safeHtml, safeNote, spots[0]), line(plain[0], spots[1])];
     if (n && !onBoard) { const [html, note] = pickOne(NOTE_LEAKS)(); items.push(leak(html, note, spots[2])); } else items.push(line(plain[1], spots[2]));
     items.push(onBoard ? leak(`Q1 plan: ship!!<br>↓<br>db: boss / ${word()}<br>↓<br>profit`, "The whiteboard is part of the video too. Look behind you before a call.", "board") : pickOne([() => line("Q1 plan<br>↓<br>???<br>↓<br>profit", "board"), () => safe("TODO<br>☐ rotate the keys<br>☐ tell nobody", "A plan. The keys are not on the board.", "board")])(), line(pickOne(["NO.1<br>DEV", "I ♥<br>CSS", "404<br>coffee"]), "mug"));
@@ -227,13 +230,13 @@ const MAKERS = {
   },
   term: (n) => ({ who: "is sharing a terminal", view: "term", items: shuffle([...make(TERM_SAFE, hard ? 5 : 4), pickOne(TERM_PLAIN)(), ...leaks(TERM_LEAKS, n)]).flat() }),
   slide: (n) => {
-    const [title, ...points] = pickOne(DECKS), inNotes = n && Math.random() < .35, [text, note] = !n || inNotes ? pickOne(TOASTS_SAFE) : pickOne(TOASTS)();
+    const [title, ...points] = pickOne(DECKS), inNotes = n && rand() < .35, [text, note] = !n || inNotes ? pickOne(TOASTS_SAFE) : pickOne(TOASTS)();
     return { who: "is presenting slides", view: "slide", items: [line(title), ...points.map((p) => typeof p === "string" ? line(p) : p),
       put("notes", inNotes ? leak(`Speaker notes: slow down, smile, demo login is boss / ${word()}`, "Presenter view, on the wrong screen. It happens to everyone once.") : line("Speaker notes: slow down, smile, wait for the laugh")),
       put("toast", (n && !inNotes ? leak : safe)(`<b>${pickOne(PEOPLE)}</b><br>${text}`, note))] };
   },
   desk: (n) => {
-    const inToast = n && Math.random() < .3, [text, note] = inToast ? pickOne(TOASTS)() : pickOne(TOASTS_SAFE);
+    const inToast = n && rand() < .3, [text, note] = inToast ? pickOne(TOASTS)() : pickOne(TOASTS_SAFE);
     return { who: "is sharing the whole desktop", view: "desk", items: [...shuffle([...some(FILES, 7).map((f) => icon(f)), ...some(DESK_SAFE, 3).map(([f, why]) => icon(f, safe, why)), ...leaks(DESK_LEAKS, n && !inToast ? 1 : 0)]), put("toast", (inToast ? leak : safe)(`<b>${pickOne(PEOPLE)}</b><br>${text}`, note))] };
   },
   pr: (n) => ({ who: "is sharing a pull request", view: "code", file: "upload.js", items: [line(dim("@@ -1,8 +1,9 @@ upload.js")), ...shuffle([...make(PR_SAFE, hard ? 5 : 4), ...some(["import { S3 } from './s3.js';", "const region = 'eu-central-1';", "const bucket = 'acme-uploads';", "export default upload;", "<span class=\"add\">+ await upload(file);</span>"], 4).map((s) => line(s)), ...leaks(PR_LEAKS, n)])] }),
@@ -245,8 +248,8 @@ const MAKERS = {
   commits: (n) => ({ who: "is sharing the commit history", view: "commits", items: shuffle([...make(COMMIT_SAFE, 4 - Math.max(0, n - 1)), ...some(COMMIT_PLAIN, 2).map((s) => commit(s)), ...leaks(COMMIT_LEAKS, n)]) }),
   logs: (n) => {
     const items = shuffle([...make(LOG_SAFE, hard ? 7 : 6), ...some(LOG_PLAIN, 7).map((s) => line(s)), ...leaks(LOG_LEAKS, n)]);
-    let t = 41 * 60 + Math.floor(Math.random() * 300);
-    items.forEach((x) => { t += 1 + Math.floor(Math.random() * 3); x.html = `${dim(`10:${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`)} ${x.html}`; });
+    let t = 41 * 60 + Math.floor(rand() * 300);
+    items.forEach((x) => { t += 1 + Math.floor(rand() * 3); x.html = `${dim(`10:${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`)} ${x.html}`; });
     return { who: "is scrolling through logs", view: "term", scroll: true, items };
   },
   example: (n) => ({ who: "is sharing .env.example", view: "code", file: ".env.example", items: [line("# Copy to .env and fill in your keys"), ...shuffle([...make(EXAMPLE_SAFE, 7 - Math.max(0, n - 1)), line("APP_URL=http://localhost:3000"), ...leaks(EXAMPLE_LEAKS, n)])] }),

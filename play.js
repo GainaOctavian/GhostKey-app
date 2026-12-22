@@ -5,6 +5,11 @@ const PHEW = ["phew", "nobody saw that", "saw what?", "smooth", "that was close"
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, phone = () => innerWidth <= 760;
 
 let isHard = false, cast = [], els = [], foundCount, startedAt, flashAt, typed, mood, nextTick, pointerAt;
+// A challenge link, /play?c=<seed in base36>&s=<score>[&h=1]. Anything odd in it means a normal intro. The score is not verified.
+const query = new URLSearchParams(location.search), qc = query.get("c") ?? "", qs = query.get("s") ?? "", qh = query.get("h");
+const dare = /^[0-9a-z]{1,7}$/.test(qc) && parseInt(qc, 36) < 2 ** 32 && /^\d{1,5}$/.test(qs) && (qh === null || qh === "1") ? { seed: parseInt(qc, 36), score: +qs, hard: qh === "1" } : null;
+let seed, target; // the seed of this game, and the challenge that it answers
+
 let rounds, round, index, left, points, lives, streak, wrong, results, missed, playing = false, last = 0, chatAt, toastAt;
 
 // Sound. The files are from wyzowl/sfx-kit (CC0).
@@ -167,6 +172,8 @@ function end() {
   $("best").textContent = `You cleared ${found} of ${rounds.length} screens. Best score: ${best}`; $("rank").textContent = rank; $("rankText").textContent = text;
   $("grid").textContent = results.join("") + "⬛".repeat(rounds.length - results.length);
   $("missed").replaceChildren(...missed.map((m) => { const li = document.createElement("li"); li.textContent = m; return li; }));
+  $("versus").hidden = $("retry").hidden = !target;
+  if (target) { const by = points - target.score; $("versus").textContent = by > 0 ? `You beat ${target.score} by ${by} point${by > 1 ? "s" : ""}` : by < 0 ? `So close: ${target.score} to beat, you got ${points}` : `A draw at ${target.score}`; }
   show("end"); $("rank").focus({ preventScroll: true }); scrollTo(0, 0);
   sfx(won ? "win" : "lose");
   const from = performance.now(), total = points;
@@ -174,12 +181,20 @@ function end() {
   requestAnimationFrame(count);
 }
 
-function begin(hardMode) {
-  initSound(); isHard = hardMode; rounds = makeGame(isHard); points = streak = 0; lives = isHard ? 2 : 3; startedAt = performance.now(); mood = null;
+function begin(hardMode, challenge = null) {
+  initSound(); isHard = hardMode; target = challenge; seed = target ? target.seed : Math.random() * 2 ** 32 >>> 0;
+  rand = mulberry32(seed); rounds = makeGame(isHard); rand = Math.random; points = streak = 0; lives = isHard ? 2 : 3; startedAt = performance.now(); mood = null;
   const used = rounds.map((r) => r.person.name); cast = [...some(["Alex", "Bella", "Chris", "Dora", "Marcus", "Nora"].filter((x) => !used.includes(x)), 3), "HR"].map(makePerson);
   results = []; missed = []; show("game"); play(0); }
-$("start").onclick = $("again").onclick = () => begin(false);
-$("startHard").onclick = $("againHard").onclick = () => begin(true);
+$("again").onclick = () => begin(false);
+$("againHard").onclick = () => begin(true);
+$("retry").onclick = () => begin(target.hard, target);
+$("start").onclick = () => begin(dare?.hard ?? false, dare);
+$("startHard").onclick = () => begin(!dare?.hard);
+if (dare) {
+  $("dare").textContent = `A friend scored ${dare.score}${dare.hard ? " in hard mode" : ""}. Same 10 screens, can you beat it?`; $("dare").hidden = false;
+  $("start").textContent = "Accept the challenge"; if (dare.hard) $("startHard").textContent = "Normal mode";
+}
 $("crowd").innerHTML = ["calm", "sus", "shock", "happy"].map((m, i) => portrait(makePerson(String(i)), m)).join("");
 $("clear").onclick = () => { if (playing) finish("clear"); };
 $("next").onclick = () => { sfx("next"); if (lives && index + 1 < rounds.length) play(index + 1); else end(); if (phone()) scrollTo(0, 0); };
@@ -187,7 +202,7 @@ const drawSound = () => { $("sound").textContent = `Sound: ${soundOn ? "on" : "o
 $("sound").onclick = () => { soundOn = !soundOn; if (audio) initSound(); if (master) master.gain.value = soundOn ? LOUD : 0; try { localStorage.spotTheLeakSound = soundOn ? "on" : "off"; } catch { /* private mode */ } drawSound(); };
 drawSound();
 $("shareBtn").onclick = async () => {
-  const text = `Spot the Leak${isHard ? " (hard)" : ""}: ${points} points, ${$("rank").textContent}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play`;
+  const text = `Spot the Leak${isHard ? " (hard)" : ""}: ${points} points, ${$("rank").textContent}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play?c=${seed.toString(36)}&s=${points}${isHard ? "&h=1" : ""}\nSame screens. Can you beat me?`;
   try {
     if (navigator.share && matchMedia("(pointer:coarse)").matches) return await navigator.share({ text });
     await navigator.clipboard.writeText(text); $("shareBtn").textContent = "Copied!";
