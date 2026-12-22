@@ -375,12 +375,14 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
 
       <section class="block" id="free">
         <h2>Free tools and guides</h2>
-        <p class="lead">No install, no account. The three tools run in your browser, and what you put in them stays there.</p>
-        <div class="facts">
-          <div><h3><a href="/mask">Mask keys in a text</a></h3><p>Paste a log or some code, and get it back with names instead of keys. Good before an AI chat or a ticket.</p></div>
-          <div><h3><a href="/har-cleaner">Clean a HAR file</a></h3><p>Removes cookies, tokens and passwords before you send the file to support.</p></div>
-          <div><h3><a href="/api-key-formats">Which API key is this?</a></h3><p>What prefixes such as <code>sk-</code>, <code>AKIA</code> and <code>ghp_</code> mean, and which ones are secret.</p></div>
-          <div><h3>Guides</h3><p><a href="/leaked-api-key">What to do when a key leaks</a>, <a href="/hide-env-from-claude-code">how to hide .env from Claude Code and Cursor</a>, and <a href="/hide-env-while-screen-sharing">how to hide .env while screen sharing</a>.</p></div>
+        <p class="lead">No install, no account. The tools run in your browser, and what you put in them stays there.</p>
+        <div class="kit">
+          <a href="/mask"><div class="pic" aria-hidden="true"><div><i>STRIPE_KEY</i>=<span class="wipe done"><span class="key">sk_live_51NxYz</span><span class="mask">{{STRIPE_KEY_1}}</span></span></div><div><i>OPENAI_KEY</i>=<span class="wipe"><span class="key">sk-proj-Ab3dE7</span><span class="mask">{{OPENAI_KEY_1}}</span></span></div><div><i>PORT</i>=4000</div></div><h3>Mask keys in a text</h3><p>Paste a log or some code, and get it back with names instead of keys.</p></a>
+          <a href="/har-cleaner"><div class="pic" aria-hidden="true"><div><i>GET</i> /account <span style="color:var(--green)">200</span></div><div><i>cookie:</i> <span class="wipe done"><span class="key">id=8f2c41</span><span class="mask">REMOVED</span></span></div><div><i>authorization:</i> <span class="wipe"><span class="key">Bearer eyJ</span><span class="mask">REMOVED</span></span></div></div><h3>Clean a HAR file</h3><p>Removes cookies, tokens and passwords before you send it.</p></a>
+          <a href="/api-key-formats"><div class="pic which" aria-hidden="true"><div><code>AKIA</code>AWS access key ID</div><div><code>ghp_</code>GitHub token</div><div><code>sk-ant-</code>Anthropic key</div></div><h3>Which API key is this?</h3><p>Type the first characters to see where a key comes from, and if it is secret.</p></a>
+        </div>
+        <div class="reads">
+          <div><h3>Guides</h3><a href="/leaked-api-key">What to do when an API key leaks</a><a href="/hide-env-from-claude-code">Hide .env from Claude Code and Cursor</a><a href="/hide-env-while-screen-sharing">Hide .env while you share your screen</a></div>
         </div>
       </section>
 
