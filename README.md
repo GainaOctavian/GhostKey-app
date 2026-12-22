@@ -8,7 +8,7 @@ GhostKey is a lightweight, 100% offline native Rust desktop utility for Windows,
 - **Latest Release & Checksums:** https://github.com/apmlabsdev/GhostKey-app/releases/latest
 - **Privacy Notice:** https://legal.apmlabs.dev/ghostkey/privacy.html
 - **Terms of Use:** https://legal.apmlabs.dev/ghostkey/terms.html
-- **VirusTotal (Windows x64 v0.2.2):** [0 / 54 clean](https://www.virustotal.com/gui/file/17817617afb699aea273b0dd6a26094b2cfd12de9a364af8bccdfedd438437b9)
+- **VirusTotal (Windows x64 v0.2.3):** [no detections](https://www.virustotal.com/gui/file/c64476c38036098206b9de0fcabd531d07f9d4b703720acd687bd323b843139c)
 
 ---
 
