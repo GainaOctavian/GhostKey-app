@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Preview page: not linked and not in the sitemap. To launch it, remove noindex, link it and add it to sitemap.xml. -->
+  <meta name="robots" content="noindex" />
+  <!-- The browser blocks every connection from this page, and there is no visit counter on it. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <title>Mask API Keys Before You Paste | GhostKey</title>
+  <meta name="description" content="Paste a log, a config or some code and get the same text with API keys and passwords replaced by names. Free, and it all happens in your browser." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://ghostkey.apmlabs.dev/mask" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <style>
+    .boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } .boxes > div { display: flex; flex-direction: column; }
+    .boxes textarea, .boxes pre { flex: 1; min-height: 260px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 14.5px/1.6 var(--mono); padding: 14px 16px; } .boxes pre { border-radius: 10px; }
+    .boxes.reply textarea, .boxes.reply pre { min-height: 150px; } .boxes .row { margin-top: 14px; } .boxes h2 { font-size: 21px; letter-spacing: -.015em; margin-bottom: 10px; }
+    mark { background: var(--orange); color: #140700; font-weight: 600; border-radius: 4px; padding: 0 5px; }
+    @media (max-width: 800px) { .boxes { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="gk">
+  <a class="skip" href="/#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">Questions</a>
+        <a href="/play">Game</a>
+        <a class="btn" href="/#install">Install</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <h1>Mask your keys before you paste.</h1>
+        <p class="lead">Put in a log, a config or some code. You get the same text with API keys and passwords replaced by names, ready for an AI chat, a ticket or a forum.</p>
+      </div>
+      <div class="boxes">
+        <div>
+          <h2><label for="in">Your text</label></h2>
+          <textarea id="in" class="code" spellcheck="false" autocomplete="off" placeholder="Paste here. Nothing leaves this tab."></textarea>
+          <div class="row"><button class="btn quiet small" id="sample" type="button">Show me an example</button><button class="btn quiet small" id="clear" type="button">Clear</button></div>
+        </div>
+        <div>
+          <h2 id="out-label">Masked text</h2>
+          <pre id="out" tabindex="0" role="region" aria-labelledby="out-label"></pre>
+          <div class="row"><button class="btn small" id="copy" type="button" disabled>Copy masked text</button><span class="note" id="count" role="status"></span></div>
+        </div>
+      </div>
+
+      <section class="block">
+        <h2>Got an answer? Put the keys back.</h2>
+        <p class="lead">Paste the reply here. The names turn into your real values again. This works until you close the tab.</p>
+        <div class="boxes reply" style="margin-top:28px">
+          <div><h2><label for="reply">The reply</label></h2><textarea id="reply" class="code" spellcheck="false" autocomplete="off"></textarea></div>
+          <div><h2 id="back-label">With your real values</h2><pre id="restored" tabindex="0" role="region" aria-labelledby="back-label"></pre><div class="row"><button class="btn quiet small" id="copy-back" type="button" disabled>Copy</button></div></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Good to know</h2>
+        <div class="facts">
+          <div><h3>Nothing is sent</h3><p>This page tells your browser to block every connection (<code>connect-src 'none'</code>), and it does not count visits. Load it, go offline, and it still works.</p></div>
+          <div><h3>What it finds</h3><p>Stripe, OpenAI, Anthropic, GitHub, GitLab, AWS, Google, Slack, SendGrid, npm and Hugging Face keys, JWTs, private keys, passwords in URLs, and values named like a secret.</p></div>
+          <div><h3>What it can miss</h3><p>Keys without a known format or a telling name, customer data, and addresses. Always read the text once yourself.</p></div>
+          <div><h3>Without the extra step</h3><p>GhostKey does this for you when you paste, and covers keys in your editor during calls. <a href="/">See how it works</a>.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></span>
+      <nav aria-label="More">
+        <a href="/hide-env-while-screen-sharing">Hide .env while screen sharing</a>
+        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a>
+        <a href="https://apmlabs.dev/changelog/">Changelog</a>
+        <a href="https://apmlabs.dev/umbramail/">UmbraMail</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a>
+        <a href="https://apmlabs.dev/contact/">Feedback</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="/assets/mask.js"></script>
+</body>
+</html>
