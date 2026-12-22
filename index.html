@@ -112,6 +112,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <style>
     html:not(.win) .only-win, html:not(.mob) .only-mob, html.win .not-win, html.mob .not-mob { display: none !important; }
+    @media (min-width: 961px) { .hero { align-items: start; } .hero > div:first-child { padding-top: 24px; } }
     #terms { margin-top: 16px; } .next { margin: 20px 0 0 22px; color: var(--text); } .next li { padding: 4px 0; } .next li::marker { color: var(--accent); font-weight: 700; }
     .mail-chat { padding: 20px; background: #1e1f29; font-size: 16px; } .mail-chat p { margin: 0; padding: 12px 0; } .mail-chat b { display: block; color: var(--accent); font-size: 15px; } .mail-chat code { background: none; padding: 0; } .mail-chat s { text-decoration: none; }
     .tiers { display: grid; grid-template-columns: 1fr 1.25fr 1fr; margin-top: 36px; }
@@ -222,7 +223,9 @@
 
       <section class="block band" id="proof">
         <h2>Do not take our word for it</h2>
-        <p class="lead">GhostKey cannot send your keys anywhere, because it is built without network code. One command shows you.</p>
+        <p class="lead">GhostKey cannot send your keys anywhere, because it is built without network code. You can look for yourself.</p>
+        <p style="margin-top:20px;max-width:44em"><b>Without any tools:</b> on Windows, open Resource Monitor, then the Network tab, while GhostKey runs. It lists every program that uses the network, and ghostkey.exe should not be there.</p>
+        <p style="margin-top:12px;max-width:44em"><b>With developer tools:</b> list the libraries the app asks for.</p>
         <div class="tabs" role="group" aria-label="Your system" style="margin-top:28px">
           <button type="button" data-os="win" aria-pressed="true">Windows</button>
           <button type="button" data-os="mac" aria-pressed="false">macOS</button>

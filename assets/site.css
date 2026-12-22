@@ -13,7 +13,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
 body { background: var(--bg); color: var(--body); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
 img, svg { display: block; max-width: 100%; }
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -134,7 +134,7 @@ input[type=range] { width: 100%; height: 28px; accent-color: var(--fill); }
   .hero { padding-top: 28px; } .block { margin-top: 88px; }
 }
 @media (max-width: 600px) {
-  body { font-size: 16.5px; } .pair { margin-top: 56px; gap: 24px; } .wrap { padding: 0 20px; } .top { padding: 10px 0; }
+  body { font-size: 16.5px; } .by { white-space: nowrap; font-size: 14px; } .id { gap: 8px; } .pair { margin-top: 56px; gap: 24px; } .wrap { padding: 0 20px; } .top { padding: 10px 0; }
   .facts > div { grid-template-columns: minmax(0, 1fr); } .row .btn { width: 100%; } .block { margin-top: 76px; }
   .call .stage { grid-template-columns: minmax(0, 1fr); } .faces { grid-template-columns: repeat(4, 1fr); } .env { font-size: 12px; } .band { padding: 52px 0; } pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; } .env > div[data-n] { gap: 6px; } .env > div[data-n]::before { width: 14px; }
   .split .grip { left: calc(var(--x) - 4%); } .split .dark { clip-path: polygon(calc(var(--x) + 5%) 0, 100% 0, 100% 100%, calc(var(--x) - 5%) 100%); } .split .edge { clip-path: polygon(calc(var(--x) + 4.4%) 0, calc(var(--x) + 5.6%) 0, calc(var(--x) - 4.4%) 100%, calc(var(--x) - 5.6%) 100%); }

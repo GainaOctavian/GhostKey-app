@@ -130,7 +130,7 @@
         const isTeam = String(data.tier || '').toLowerCase() === 'team';
         const seats = Number(data.seats || (isTeam ? 5 : 1));
         const planTitle = isTeam ? 'GhostKey Team Pack' : 'GhostKey Personal Pro';
-        const seatText = seats > 1 ? `${seats} seats` : '1 developer (all your machines)';
+        const seatText = seats > 1 ? `${seats} seats` : '1 developer, all your machines';
 
         document.getElementById('headline').textContent = `Your ${planTitle} key`;
         document.getElementById('metaPlan').textContent = `${planTitle} (${seatText})`;
