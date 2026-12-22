@@ -32,9 +32,6 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" href="/favicon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta property="og:site_name" content="GhostKey by APM Labs" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ghostkey.apmlabs.dev/" />
@@ -111,1075 +108,288 @@
     ]
   }
   </script>
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
   <style>
-    :root {
-      --bg: #07080a;
-      --bg-elev: #0e1014;
-      --surface: #121419;
-      --surface-hover: #171a21;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f5f5f3;
-      --muted: #9ca3af;
-      --dim: #6b7280;
-      --accent: #f97316;
-      --accent-soft: #fb923c;
-      --green: #34d399;
-      --red: #fb7185;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-
-    .bg-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background:
-        radial-gradient(ellipse 68% 40% at 50% -10%, rgba(249, 115, 22, 0.13), transparent 68%),
-        radial-gradient(ellipse 40% 30% at 85% 20%, rgba(52, 211, 153, 0.06), transparent 62%);
-    }
-
-    .bg-dots {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
-    }
-
-    code {
-      font-family: var(--mono);
-      font-size: 0.9em;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 1px 6px;
-      border-radius: 5px;
-      color: #e5e7eb;
-    }
-
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
-
-    /* Sticky Glass Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      border-bottom: 1px solid var(--border);
-      background: rgba(7, 8, 10, 0.8);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    header {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.09em;
-      text-decoration: none;
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .mark {
-      font-family: var(--mono);
-      font-weight: 600;
-      font-size: 14px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: #14161b;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      letter-spacing: 0;
-    }
-
-    .mark span { color: var(--accent); }
-
-    .studio-crumb {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--dim);
-      text-decoration: none;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.025);
-      white-space: nowrap;
-      transition: color 140ms ease, border-color 140ms ease;
-    }
-
-    .studio-crumb:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 140ms ease;
-    }
-
-    nav a:hover { color: #fff; }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 76px 0 36px;
-    }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.09em;
-      color: #6ee7b7;
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-    }
-
-    .kicker::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
-    }
-
-    h1 {
-      font-size: clamp(36px, 5.2vw, 58px);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      margin-bottom: 20px;
-      color: #ffffff;
-    }
-
-    h1 .grad {
-      background: linear-gradient(180deg, #ffffff 10%, #a8b0bd 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .sub {
-      font-size: 17.5px;
-      color: var(--muted);
-      max-width: 660px;
-      margin: 0 auto 30px;
-      line-height: 1.65;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14.5px;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 150ms ease, opacity 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
-    }
-
-    .btn:hover { transform: translateY(-1px); }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #09090b;
-      box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 12px 30px rgba(249, 115, 22, 0.25);
-    }
-
-    .btn-primary:hover { background: #fb822c; }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.035);
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(255, 255, 255, 0.24);
-    }
-
-    /* Per-device hero variants */
     html:not(.win) .only-win, html:not(.mob) .only-mob, html.win .not-win, html.mob .not-mob { display: none !important; }
-    button.btn { font-family: inherit; }
-    .hero-note { max-width: 620px; margin: 0 auto 6px; }
-
-    /* Quick Install Copy Pill */
-    .install-strip {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .brew-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      max-width: 100%;
-      background: var(--bg-elev);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 7px 8px 7px 14px;
-      font-family: var(--mono);
-      font-size: 12.5px;
-      color: #d1d5db;
-    }
-
-    .brew-pill span.os {
-      color: var(--dim);
-      user-select: none;
-    }
-
-    .brew-pill code {
-      background: transparent;
-      border: 0;
-      padding: 0;
-      color: #f3f4f6;
-      font-size: 12.5px;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    .copy-mini {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e5e7eb;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 140ms ease, color 140ms ease;
-    }
-
-    .copy-mini:hover { background: rgba(255, 255, 255, 0.13); color: #fff; }
-    .copy-mini.copied { color: var(--green); border-color: rgba(52, 211, 153, 0.4); }
-
-    .micro {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--dim);
-    }
-
-    .micro a {
-      color: var(--green);
-      text-decoration: none;
-    }
-
-    .micro a:hover { text-decoration: underline; }
-
-    /* Video Container */
-    .video-box {
-      margin: 42px auto 0;
-      aspect-ratio: 16 / 9;
-      background: #0b0c0f;
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 36px 90px rgba(0, 0, 0, 0.72);
-    }
-
-    .video-box iframe { width: 100%; height: 100%; border: 0; display: block; }
-
-    /* Interactive On-Air Simulator */
-    .sim-section {
-      margin: 56px 0 48px;
-    }
-
-    .sim-shell {
-      background: linear-gradient(180deg, #13161d 0%, #0d0f14 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    .sim-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .sim-file {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 12.5px;
-      color: #d1d5db;
-    }
-
-    .sim-dots { display: inline-flex; gap: 6px; }
-    .sim-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.16); display: block; }
-
-    .sim-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      background: rgba(52, 211, 153, 0.12);
-      color: #6ee7b7;
-      transition: all 150ms ease;
-    }
-
-    .sim-toggle.exposed {
-      border-color: rgba(251, 113, 133, 0.45);
-      background: rgba(251, 113, 133, 0.12);
-      color: #fda4af;
-    }
-
-    .sim-toggle .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 8px currentColor;
-    }
-
-    .sim-code {
-      padding: 20px 22px;
-      font-family: var(--mono);
-      font-size: 13.5px;
-      line-height: 1.9;
-      overflow-x: auto;
-    }
-
-    .code-line {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      white-space: nowrap;
-    }
-
-    .ln { color: #4b5563; user-select: none; width: 18px; text-align: right; flex-shrink: 0; }
-    .k { color: #93c5fd; }
-    .eq { color: #6b7280; }
-    .val {
-      padding: 2px 9px;
-      border-radius: 6px;
-      transition: all 160ms ease;
-    }
-    .val.shielded {
-      background: rgba(249, 115, 22, 0.14);
-      border: 1px solid rgba(249, 115, 22, 0.4);
-      color: #fdba74;
-    }
-    .val.exposed {
-      background: rgba(251, 113, 133, 0.12);
-      border: 1px solid rgba(251, 113, 133, 0.35);
-      color: #fda4af;
-    }
-    .val.safe { color: #9ca3af; padding-left: 0; }
-
-    .sim-foot {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px 16px;
-      padding: 11px 20px;
-      border-top: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.25);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--dim);
-    }
-
-    .sim-foot strong { color: #cbd5e1; font-weight: 500; }
-
-    /* Feature Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin: 20px 0 56px;
-    }
-
-    .card {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
-      transition: border-color 160ms ease;
-    }
-
-    .card:hover { border-color: var(--border-strong); }
-
-    .card-ico {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: rgba(249, 115, 22, 0.1);
-      border: 1px solid rgba(249, 115, 22, 0.24);
-      color: var(--accent-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .card h3 {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      margin-bottom: 8px;
-      color: #ffffff;
-    }
-
-    .card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
-
-    /* Proof Block */
-    .proof {
-      background: linear-gradient(180deg, rgba(16, 26, 20, 0.9) 0%, rgba(10, 15, 12, 0.95) 100%);
-      border: 1px solid rgba(52, 211, 153, 0.26);
-      border-radius: 16px;
-      padding: 28px;
-      margin: 24px 0 64px;
-      box-shadow: 0 1px 0 rgba(52, 211, 153, 0.08) inset;
-    }
-
-    .proof-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .proof h2 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #6ee7b7;
-    }
-
-    .proof-tabs {
-      display: inline-flex;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(52, 211, 153, 0.22);
-      border-radius: 8px;
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .proof-tab {
-      background: transparent;
-      border: 0;
-      color: #9ca3af;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 5px 11px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background 140ms ease, color 140ms ease;
-    }
-
-    .proof-tab.active {
-      background: rgba(52, 211, 153, 0.16);
-      color: #a7f3d0;
-    }
-
-    .proof-desc {
-      color: #a7f3d0;
-      opacity: 0.9;
-      font-size: 14.5px;
-      margin-bottom: 14px;
-    }
-
-    .proof-desc a {
-      color: #34d399;
-      font-weight: 600;
-    }
-
-    .pre-wrap {
-      position: relative;
-    }
-
-    pre {
-      background: #080b09;
-      border: 1px solid rgba(52, 211, 153, 0.18);
-      border-radius: 10px;
-      padding: 16px 82px 16px 18px;
-      overflow-x: auto;
-      font-family: var(--mono);
-      font-size: 13px;
-      line-height: 1.65;
-      color: #d1fae5;
-    }
-
-    .pre-copy {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-    }
-
-    /* Section Headings */
-    .sec-head {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .sec-kicker {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-soft);
-      margin-bottom: 8px;
-    }
-
-    .sec-title {
-      font-size: clamp(24px, 3.2vw, 32px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-    }
-
-    /* Pricing */
-    .pricing {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin: 24px 0 68px;
-    }
-
-    .tier {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
-    }
-
-    .tier.featured {
-      border-color: rgba(249, 115, 22, 0.55);
-      background:
-        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(249, 115, 22, 0.12), transparent 65%),
-        var(--bg-elev);
-      box-shadow: 0 1px 0 rgba(249, 115, 22, 0.25) inset, 0 24px 56px rgba(0, 0, 0, 0.45);
-    }
-
-    .tier-badge {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--dim);
-      margin-bottom: 10px;
-    }
-
-    .tier.featured .tier-badge {
-      color: var(--accent-soft);
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .price {
-      font-size: 38px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-      line-height: 1;
-    }
-
-    .price-note {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--dim);
-    }
-
-    .tier-desc {
-      color: var(--muted);
-      font-size: 13.8px;
-      line-height: 1.55;
-      margin-bottom: 18px;
-    }
-
-    .tier ul {
-      list-style: none;
-      margin: 0 0 24px;
-      color: #cbd5e1;
-      font-size: 13.8px;
-    }
-
-    .tier li {
-      position: relative;
-      padding-left: 22px;
-      margin-bottom: 9px;
-      line-height: 1.45;
-    }
-
-    .tier li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--green);
-      font-weight: 700;
-      font-size: 13px;
-    }
-
-    .tier .btn { width: 100%; }
-
-    /* FAQ */
-    .faq {
-      max-width: 780px;
-      margin: 0 auto 64px;
-    }
-
-    .faq details {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 10px;
-      transition: border-color 140ms ease;
-    }
-
-    .faq details[open] { border-color: var(--border-strong); }
-
-    .faq summary {
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-weight: 600;
-      font-size: 15px;
-      color: #ffffff;
-    }
-
-    .faq summary::-webkit-details-marker { display: none; }
-
-    .faq summary::after {
-      content: "+";
-      font-family: var(--mono);
-      font-size: 18px;
-      color: var(--dim);
-      flex-shrink: 0;
-    }
-
-    .faq details[open] summary::after {
-      content: "−";
-      color: var(--accent-soft);
-    }
-
-    .faq details p {
-      margin-top: 12px;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 42px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      font-size: 13.5px;
-      color: var(--dim);
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 140ms ease;
-    }
-
-    footer a:hover { color: #ffffff; }
-
-    @media (max-width: 860px) {
-      .grid, .pricing { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 640px) {
-      header { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
-      nav { gap: 16px; flex-wrap: wrap; font-size: 13px; }
-      .hero { padding: 48px 0 28px; }
-      .brew-pill { width: 100%; justify-content: space-between; }
-      .proof { padding: 20px; }
-      pre { padding: 14px; font-size: 12px; }
-      .pre-copy { position: static; margin-top: 10px; }
-    }
+    .mail-chat { padding: 20px; background: #1e1f29; font-size: 16px; } .mail-chat p { margin: 0; padding: 12px 0; } .mail-chat b { display: block; color: var(--accent); font-size: 15px; } .mail-chat code { background: none; padding: 0; } .mail-chat s { text-decoration: none; }
+    .tiers { display: grid; grid-template-columns: 1fr 1.25fr 1fr; margin-top: 36px; }
+    .tiers > div { padding: 32px; border: 1px solid var(--line); margin: 20px 0; display: flex; flex-direction: column; } .tiers > :first-child { border-right: 0; border-radius: 16px 0 0 16px; } .tiers > :last-child { border-left: 0; border-radius: 0 16px 16px 0; }
+    .tiers .main { margin: 0; border: 2px solid var(--fill); border-radius: 18px; background: var(--surface); }
+    .tiers ul { margin: 18px 0 auto; padding-bottom: 28px; font-size: 16px; }
+    .price { color: var(--text); font-size: 48px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; margin: 6px 0; } .price small { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+    .crowd { display: flex; justify-content: center; } .crowd svg { width: 25%; max-width: 132px; border-radius: 50%; margin: 0 -6px; border: 5px solid var(--bg); }
+    @media (max-width: 960px) { .tiers { grid-template-columns: 1fr; gap: 16px; } .tiers > div, .tiers > :first-child, .tiers > :last-child { margin: 0; border: 1px solid var(--line); border-radius: 16px; padding: 26px; } .tiers .main { order: -1; border: 2px solid var(--fill); } }
+      td, th[scope=col] { min-width: 110px; }
   </style>
 </head>
-<body>
-  <div class="bg-layer" aria-hidden="true"></div>
-  <div class="bg-dots" aria-hidden="true"></div>
-
-  <div class="topbar">
-    <div class="wrap">
-      <header>
-        <div class="brand-group">
-          <a class="brand" href="/">
-            <span class="mark"><span>{</span>V<span>}</span></span>
-            <span>GHOSTKEY</span>
-          </a>
-          <a class="studio-crumb" href="https://apmlabs.dev/">by APM Labs</a>
-        </div>
-        <nav>
-          <a href="#demo">Live Demo</a>
-          <a href="/play">Game</a>
-          <a href="#proof">Proof</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-      </header>
-    </div>
-  </div>
-
+<body class="gk">
+  <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
-    <section class="hero">
-      <div class="kicker">0 NETWORK DLLS &middot; 0 DISK SECRETS &middot; NATIVE RUST</div>
-      <h1>Never rotate a prod key<br /><span class="grad">after a call again.</span></h1>
-      <p class="sub">
-        GhostKey hides live API keys right inside VS Code, Cursor, JetBrains, Visual Studio &amp; Neovim while you share your screen, auto-masks secrets pasted into Slack or AI chats, and runs 100% offline in RAM.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary not-win not-mob" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download Free 14-Day Trial (v0.2.2)</a>
-        <a class="btn btn-primary only-win" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download Free 14-Day Trial (v0.2.2)</a>
-        <button class="btn btn-primary only-mob" id="send-link" type="button" aria-live="polite">Send the link to my computer</button>
-        <a class="btn btn-secondary not-mob" href="#pricing">Buy Personal Pro &mdash; $15 Once</a>
-        <a class="btn btn-secondary only-mob" href="/play">Play Spot the Leak</a>
-      </div>
-      <p class="micro hero-note only-win">
-        This build is not signed yet, so Windows SmartScreen may warn: choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;.
-        <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Other systems and checksums</a>
-      </p>
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">Questions</a>
+        <a href="/play">Game</a>
+        <a class="btn" href="#install">Install</a>
+      </nav>
+    </header>
 
-      <div class="install-strip">
-        <div class="brew-pill not-win not-mob">
-          <span class="os">macOS</span>
-          <code id="brew-cmd">brew install --cask apmlabsdev/tap/ghostkey</code>
-          <button class="copy-mini" type="button" data-copy="brew-cmd">Copy</button>
-        </div>
-        <div class="micro">
-          Windows &middot; macOS &amp; Linux (early builds) &nbsp;&middot;&nbsp;
-          <a href="https://www.virustotal.com/gui/file/17817617afb699aea273b0dd6a26094b2cfd12de9a364af8bccdfedd438437b9" target="_blank" rel="noopener">0/54 VirusTotal</a>
-          &nbsp;&middot;&nbsp; No account required
-        </div>
-      </div>
-
-      <div class="video-box">
-        <iframe src="https://www.youtube-nocookie.com/embed/C10N_1oKsnA?rel=0" title="GhostKey Launch Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
-    </section>
-
-    <!-- Interactive On-Air Simulator -->
-    <section id="demo" class="sim-section">
-      <div class="sim-shell">
-        <div class="sim-bar">
-          <div class="sim-file">
-            <span class="sim-dots"><i></i><i></i><i></i></span>
-            <span>.env.production &mdash; VS Code / Cursor / JetBrains</span>
+    <main id="main">
+      <section class="hero" id="demo">
+        <div>
+          <h1>Share your screen, not your API keys.</h1>
+          <p class="lead">GhostKey is a desktop app for developers. While you are on a call, it covers the keys in your code editor so nobody else can read them. It also masks the ones you paste into Slack or an AI chat.</p>
+          <div class="row">
+            <a class="btn not-win not-mob" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download free trial</a>
+            <a class="btn only-win" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download for Windows, free trial</a>
+            <button class="btn only-mob" id="send-link" type="button" aria-live="polite">Send the link to my computer</button>
+            <a class="btn quiet only-mob" href="/play">Play Spot the Leak</a>
           </div>
-          <button id="sim-toggle" class="sim-toggle" type="button" aria-pressed="true">
-            <span class="dot"></span>
-            <span id="sim-status">ON-AIR SHIELD: ACTIVE</span>
-          </button>
+          <p class="note">14 days with everything, no account. Then $15 once, or keep the free version. Works offline on Windows, with early builds for macOS and Linux.</p>
         </div>
-        <div class="sim-code" aria-live="polite">
-          <div class="code-line"><span class="ln">1</span><span class="k">NODE_ENV</span><span class="eq">=</span><span class="val safe">production</span></div>
-          <div class="code-line"><span class="ln">2</span><span class="k">STRIPE_SECRET_KEY</span><span class="eq">=</span><span class="val shielded" data-real="sk_live_51NxYzQ9aBcDeFgH9K2a" data-mask="{{STRIPE_KEY_1}}">{{STRIPE_KEY_1}}</span></div>
-          <div class="code-line"><span class="ln">3</span><span class="k">OPENAI_API_KEY</span><span class="eq">=</span><span class="val shielded" data-real="sk-proj-8vQpR2mTzLwK9x4fRx" data-mask="{{OPENAI_KEY_1}}">{{OPENAI_KEY_1}}</span></div>
-          <div class="code-line"><span class="ln">4</span><span class="k">DATABASE_URL</span><span class="eq">=</span><span class="val shielded" data-real="postgres://admin:p9xK7vQ2@db.prod:5432/app" data-mask="{{DB_URL_1}}">{{DB_URL_1}}</span></div>
-        </div>
-        <div class="sim-foot">
-          <span id="sim-note"><strong>3 secrets masked inline</strong> &middot; 0 bytes modified on disk &middot; zero git diffs</span>
-          <span>Click the toggle above to preview On-Air vs. Normal</span>
-        </div>
-      </div>
-    </section>
 
-    <section class="grid">
-      <div class="card">
-        <div class="card-ico" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div class="win call">
+          <div class="win-top"><span>You are sharing your screen</span><b>● Recording</b></div>
+          <div class="stage">
+            <div class="env">
+              <div class="tabbar"><span>.env.production</span><span>server.js</span></div>
+              <div data-n="1"><span><i>NODE_ENV</i>=production</span></div>
+              <div data-n="2"><span><i>STRIPE_SECRET_KEY</i>=<s class="on mask">{{STRIPE_KEY_1}}</s><s class="off key">sk_live_51NxYzQ9aBcDeFgH9K2a</s></span></div>
+              <div data-n="3"><span><i>OPENAI_API_KEY</i>=<s class="on mask">{{OPENAI_KEY_1}}</s><s class="off key">sk-proj-8vQpR2mTzLwK9x4fRx</s></span></div>
+              <div data-n="4"><span><i>PORT</i>=4000</span></div>
+              <div data-n="5"><span><i>DATABASE_URL</i>=<s class="on mask">{{DB_URL_1}}</s><s class="off key">postgres://admin:p9xK7vQ2@db</s></span></div>
+              <div data-n="6"><span><i>LOG_LEVEL</i>=info</span></div>
+              <div data-n="7"><span><i>REGION</i>=eu-west-1</span></div>
+              <div data-n="8"><span><i>CACHE_TTL</i>=300</span></div>
+            </div>
+            <div class="faces on" id="calm" aria-hidden="true"></div>
+            <div class="faces off" id="shock" aria-hidden="true"></div>
+          </div>
+          <p class="say" aria-live="polite"><span class="on"><b>Nora:</b> Looks good. Can you scroll down?</span><span class="off"><b>Marcus:</b> Uh, is that the live Stripe key?</span></p>
+          <div class="win-bot">
+            <label class="switch"><input type="checkbox" id="shield" checked /><span>GhostKey is <span class="on">on</span><span class="off">off</span></span></label>
+            <span>Try it. These keys are made up.</span>
+          </div>
         </div>
-        <h3>On-Air Live IDE File Shield</h3>
-        <p>Turns on by itself for OBS, Zoom &amp; Loom, and on Windows for Teams, Discord &amp; Google Meet calls that use your microphone. Hides live secret values inline inside VS Code, Cursor, Windsurf, JetBrains, Visual Studio &amp; Neovim (0 bytes modified on disk), plus a native FOIA Veil for browsers &amp; other apps.</p>
-      </div>
-      <div class="card">
-        <div class="card-ico" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-        </div>
-        <h3>AI Round-Trip Redaction</h3>
-        <p>Localhost &amp; dev tabs pass straight through. AI chats (Claude, ChatGPT) &amp; Slack auto-mask into <code>{{STRIPE_KEY_1}}</code>. Hit <code>Ctrl+Alt+V</code> back in your editor to restore real values locally from RAM.</p>
-      </div>
-      <div class="card">
-        <div class="card-ico" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <h3>Capture Cloak &amp; Restore Lock</h3>
-        <p>Excludes GhostKey's own window from OS screen capture (<code>WDA_EXCLUDEFROMCAPTURE</code>) and hard-blocks <code>Ctrl+Alt+V</code> while you are On-Air so muscle memory can never leak a key live.</p>
-      </div>
-    </section>
+      </section>
 
-    <section id="proof" class="proof">
-      <div class="proof-top">
-        <h2>Don't trust us &mdash; verify 0 network DLLs yourself.</h2>
-        <div class="proof-tabs" role="tablist">
-          <button class="proof-tab active" type="button" data-os="win">Windows</button>
-          <button class="proof-tab" type="button" data-os="mac">macOS</button>
-          <button class="proof-tab" type="button" data-os="linux">Linux</button>
-        </div>
-      </div>
-      <p class="proof-desc">
-        GhostKey compiles with zero networking crates. Inspect the binary imports or check the running PID yourself (plus public SHA-256 checksums &amp;
-        <a href="https://www.virustotal.com/gui/file/17817617afb699aea273b0dd6a26094b2cfd12de9a364af8bccdfedd438437b9" target="_blank" rel="noopener">0/54 clean VirusTotal report</a>):
-      </p>
-      <div class="pre-wrap">
-        <pre id="proof-code"># Windows — confirm zero ws2_32.dll / winhttp.dll imports
-dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"
+      <section class="block" id="how">
+        <h2>What it does in a working day</h2>
 
-# Note on v0.2.2 signing: unsigned indie build with public SHA256SUMS.txt + VirusTotal scan.
-# Click "More info -> Run anyway" on SmartScreen until Azure Trusted Signing activates.</pre>
-        <button class="copy-mini pre-copy" type="button" data-copy="proof-code">Copy</button>
-      </div>
-    </section>
-
-    <section id="pricing">
-      <div class="sec-head">
-        <div class="sec-kicker">ONE-TIME OFFLINE LICENSING</div>
-        <h2 class="sec-title">No subscriptions. Verify offline with Ed25519.</h2>
-      </div>
-
-      <div class="pricing">
-        <div class="tier">
+        <div class="pair">
           <div>
-            <div class="tier-badge">FREE FOREVER</div>
-            <div class="price-row"><span class="price">$0</span><span class="price-note">forever</span></div>
-            <p class="tier-desc">Starts with a 14-day full Pro trial, then gracefully steps down &mdash; never locks you out.</p>
-            <ul>
-              <li>Local clipboard secret detection</li>
-              <li>Manual redacted paste (<code>Ctrl+Shift+V</code>)</li>
-              <li>RAM-only vault + panic wipe</li>
-              <li>0 network DLLs, 0 account</li>
-            </ul>
+            <h3>You join a call</h3>
+            <p>On Windows, GhostKey notices when OBS, Zoom or Loom is open, and when Teams, Discord or a browser call such as Google Meet uses your microphone. It then covers secret values in VS Code, Cursor, Windsurf, JetBrains, Visual Studio and Neovim.</p>
+            <p>If you join without a microphone, you turn it on with one click.</p>
           </div>
-          <a class="btn btn-secondary" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download Free</a>
+          <div class="win"><div class="env">
+            <div data-n="12"><span>const stripe = new Stripe(</span></div>
+            <div data-n="13"><span>&nbsp; <s class="mask">{{STRIPE_KEY_1}}</s></span></div>
+            <div data-n="14"><span>);</span></div>
+          </div><div class="win-bot"><span>The file on your disk does not change.</span></div></div>
         </div>
 
-        <div class="tier featured">
+        <div class="pair">
           <div>
-            <div class="tier-badge">MOST POPULAR &middot; ONE-TIME</div>
-            <div class="price-row"><span class="price">$15</span><span class="price-note">one-time</span></div>
-            <p class="tier-desc">Offline Ed25519 Personal Pro key for all your machines (v1.x).</p>
-            <ul>
-              <li>On-Air IDE File Shield (VS Code, Cursor, JetBrains, VS, Neovim)</li>
-              <li>Native FOIA Veil &amp; Capture Cloak</li>
-              <li>AI Round-Trip local restore (<code>Ctrl+Alt+V</code>)</li>
-              <li>JIT per-tab Autopilot (<code>localhost</code> vs AI tabs)</li>
-            </ul>
+            <h3>You paste into Slack or an AI chat</h3>
+            <p>Real keys are replaced with readable names, so the question still makes sense. Localhost and developer tabs are left alone.</p>
+            <p>On Windows, copy the answer and press <kbd>Ctrl+Alt+V</kbd> in your editor. The real values are put back. This shortcut is blocked while you are on a call.</p>
           </div>
-          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener">Buy Personal Pro ($15)</a>
+          <div class="win"><div class="mail-chat">
+            <p><b>You</b>Why does this fail?<br /><code>curl -u <s class="mask">{{STRIPE_KEY_1}}</s>: api.stripe.com</code></p>
+            <p><b>AI chat</b>The colon is fine. Add <code>-d amount=500</code> after <code><s class="mask">{{STRIPE_KEY_1}}</s></code>.</p>
+          </div><div class="win-bot"><span>The chat only ever sees the name.</span></div></div>
         </div>
 
-        <div class="tier">
+        <div class="pair">
           <div>
-            <div class="tier-badge">5 SEATS &middot; ONE-TIME</div>
-            <div class="price-row"><span class="price">$49</span><span class="price-note">5 seats</span></div>
-            <p class="tier-desc">For small engineering teams sharing custom policies &amp; internal tools.</p>
-            <ul>
-              <li>5 Personal Pro seats (offline Ed25519)</li>
-              <li>Shareable <code>.ghostkey-profile.json</code></li>
-              <li>Custom internal app &amp; regex rules</li>
-              <li>Priority support via APM Labs</li>
-            </ul>
+            <h3>You close it</h3>
+            <p>Secrets are kept in memory only. They are never written to disk and never sent anywhere, because the app has no network code at all. You can check that yourself, below.</p>
           </div>
-          <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_JjXFoLOhjhSAlqX1V8VJ7hlLssw6an75v69TU2Vi8C9" target="_blank" rel="noopener">Buy Team Pack ($49)</a>
+          <button class="video" type="button" data-yt="C10N_1oKsnA" data-title="GhostKey demo video"><img src="/assets/ghostkey-video.webp" alt="" width="1120" height="630" loading="lazy" /><span>Watch the 80 second demo</span></button>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="faq" class="faq">
-      <div class="sec-head">
-        <div class="sec-kicker">QUESTIONS</div>
-        <h2 class="sec-title">Frequently Asked Questions</h2>
-      </div>
-      <details open>
-        <summary>How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?</summary>
-        <p>On Windows, GhostKey turns On-Air Shield on by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its bundled local IDE companions mask live secret values inline inside VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without modifying a single byte on disk.</p>
-      </details>
-      <details>
-        <summary>Does GhostKey send my API keys or clipboard contents to any server?</summary>
-        <p>No. GhostKey is a native Rust binary compiled with zero networking crates and zero network DLLs (verifiable with <code>dumpbin /imports</code> on Windows or <code>lsof</code> on macOS/Linux). Detected secrets stay strictly in volatile RAM and paid licenses verify 100% offline using Ed25519 signatures.</p>
-      </details>
-      <details>
-        <summary>How does GhostKey stop me from leaking secrets into ChatGPT, Claude, or Slack?</summary>
-        <p>GhostKey inspects the active window and browser tab title locally. Localhost and dev tabs pass straight through, while AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) automatically receive readable placeholders like <code>{{STRIPE_KEY_1}}</code>. Back in your editor, press <code>Ctrl+Alt+V</code> to restore the real values locally from RAM.</p>
-      </details>
-      <details>
-        <summary>Can I install GhostKey on macOS with Homebrew?</summary>
-        <p>Yes. macOS Apple Silicon and Intel users can install GhostKey in one command: <code>brew install --cask apmlabsdev/tap/ghostkey</code>. The macOS build is early: clipboard masking and the editor shield work, but global hotkeys, the FOIA Veil, and window cloaking are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow, and CleanShot X are detected automatically.</p>
-      </details>
-    </section>
+      <section class="block" id="proof">
+        <h2>Do not take our word for it</h2>
+        <p class="lead">GhostKey cannot send your keys anywhere, because it is built without network code. One command shows you.</p>
+        <div class="tabs" role="group" aria-label="Your system" style="margin-top:28px">
+          <button type="button" data-os="win" aria-pressed="true">Windows</button>
+          <button type="button" data-os="mac" aria-pressed="false">macOS</button>
+          <button type="button" data-os="linux" aria-pressed="false">Linux</button>
+        </div>
+        <pre id="proof-code" tabindex="0" style="margin-top:12px"># No output means no network libraries (ws2_32, winhttp, wininet)
+dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
+        <div class="row" style="margin-top:14px">
+          <button class="btn quiet small" type="button" data-copy="proof-code">Copy command</button>
+          <a href="https://www.virustotal.com/gui/file/17817617afb699aea273b0dd6a26094b2cfd12de9a364af8bccdfedd438437b9" target="_blank" rel="noopener">VirusTotal scan of v0.2.2: 0 of 54</a>
+          <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA-256 checksums</a>
+        </div>
+      </section>
 
-    <footer>
+      <section class="block" id="install">
+        <h2>Install it in a minute</h2>
+        <div class="facts">
+          <div>
+            <h3>Windows</h3>
+            <div>
+              <p>Unzip the download and open <code>ghostkey.exe</code>. It is one file, with no installer. The app is not signed yet, so Windows may show a warning: choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;.</p>
+              <p style="margin-top:12px"><a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download ghostkey-windows-x64.zip</a></p>
+            </div>
+          </div>
+          <div>
+            <h3>macOS, early build</h3>
+            <div>
+              <p><code id="brew-cmd">brew install --cask apmlabsdev/tap/ghostkey</code></p>
+              <p style="margin-top:12px"><button class="btn quiet small" type="button" data-copy="brew-cmd">Copy command</button></p>
+            </div>
+          </div>
+          <div>
+            <h3>Linux, early build</h3>
+            <p><a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download ghostkey-linux-x64.tar.gz</a> from the release page.</p>
+          </div>
+          <div>
+            <h3>Then, in GhostKey</h3>
+            <p>Open Settings, then IDE Companions, and click your editor. Open a file with a key in it, turn On-Air on, and check that you see a name instead of the key.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:56px">What works where</h3>
+        <div class="scroll" tabindex="0" role="region" aria-label="Features by system"><table>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Windows</th><th scope="col">macOS</th><th scope="col">Linux</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Covers keys in your editor</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Masks keys you copy</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Turns on by itself</th><td>OBS, Zoom, Loom, and calls in Teams, Discord or a browser that use your microphone</td><td>OBS, Zoom, Loom, ScreenFlow, CleanShot X</td><td>OBS</td></tr>
+            <tr><th scope="row">Keyboard shortcuts in any app</th><td class="yes">Yes</td><td class="no">Not yet</td><td class="no">Not yet</td></tr>
+            <tr><th scope="row">Covers other windows, hides its own</th><td class="yes">Yes</td><td class="no">Not yet</td><td class="no">Not yet</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="block" id="pricing">
+        <h2>Pay once, or not at all</h2>
+        <p class="lead">Every install starts with 14 days of Personal Pro. No card, no account, no subscription.</p>
+        <div class="tiers">
+          <div>
+            <h3>Free</h3>
+            <p class="price">$0</p>
+            <p>What you keep after the trial.</p>
+            <ul class="ticks">
+              <li>Finds secrets on your clipboard</li>
+              <li>Paste them masked with <kbd>Ctrl+Shift+V</kbd></li>
+              <li>Secrets in memory only, with a quick wipe</li>
+            </ul>
+            <a class="btn quiet" href="#install">Download</a>
+          </div>
+          <div class="main">
+            <h3>Personal Pro</h3>
+            <p class="price">$15 <small>once</small></p>
+            <p>One person, all your machines, every v1.x version.</p>
+            <ul class="ticks">
+              <li>Covers keys in your editor during calls</li>
+              <li>Covers other windows, and hides its own</li>
+              <li>Puts real values back with <kbd>Ctrl+Alt+V</kbd></li>
+              <li>Tells localhost apart from AI and chat tabs</li>
+            </ul>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener">Buy Personal Pro, $15</a>
+          </div>
+          <div>
+            <h3>Team Pack</h3>
+            <p class="price">$49 <small>once, 5 people</small></p>
+            <p>Five Personal Pro licenses that share the same rules.</p>
+            <ul class="ticks">
+              <li>One shared <code>.ghostkey-profile.json</code></li>
+              <li>Rules for your internal apps and key formats</li>
+              <li>Priority support</li>
+            </ul>
+            <a class="btn quiet" href="https://buy.polar.sh/polar_cl_JjXFoLOhjhSAlqX1V8VJ7hlLssw6an75v69TU2Vi8C9" target="_blank" rel="noopener">Buy Team Pack, $49</a>
+          </div>
+        </div>
+        <p class="note" style="margin-top:20px">The license is a key that the app checks offline. It arrives by email a few seconds after you pay.</p>
+      </section>
+
+      <section class="block aside" id="faq">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details open>
+            <summary>How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?</summary>
+            <p>On Windows, GhostKey turns On-Air Shield on by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its bundled local IDE companions mask live secret values inline inside VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without modifying a single byte on disk.</p>
+          </details>
+          <details>
+            <summary>Does GhostKey send my API keys or clipboard contents to any server?</summary>
+            <p>No. GhostKey is a native Rust binary compiled with zero networking crates and zero network DLLs (verifiable with <code>dumpbin /imports</code> on Windows or <code>lsof</code> on macOS/Linux). Detected secrets stay strictly in volatile RAM and paid licenses verify 100% offline using Ed25519 signatures.</p>
+          </details>
+          <details>
+            <summary>How does GhostKey stop me from leaking secrets into ChatGPT, Claude, or Slack?</summary>
+            <p>GhostKey inspects the active window and browser tab title locally. Localhost and dev tabs pass straight through, while AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) automatically receive readable placeholders like <code>{{STRIPE_KEY_1}}</code>. Back in your editor, press <code>Ctrl+Alt+V</code> to restore the real values locally from RAM.</p>
+          </details>
+          <details>
+            <summary>Can I install GhostKey on macOS with Homebrew?</summary>
+            <p>Yes. macOS Apple Silicon and Intel users can install GhostKey in one command: <code>brew install --cask apmlabsdev/tap/ghostkey</code>. The macOS build is early: clipboard masking and the editor shield work, but global hotkeys, the FOIA Veil, and window cloaking are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow, and CleanShot X are detected automatically.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="block pair">
+        <div>
+          <h2>Think you would notice?</h2>
+          <p class="lead">Spot the Leak puts you on a call where someone shares their screen. Find the secret before everyone else does.</p>
+          <div class="row"><a class="btn quiet" href="/play">Play in the browser</a></div>
+        </div>
+        <a class="crowd" id="crowd" href="/play" tabindex="-1" aria-hidden="true"></a>
+      </section>
+    </main>
+
+    <footer class="foot">
       <span>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></span>
-      <div class="footer-links">
-        <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy Notice</a>
-        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms of Use</a>
-        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases &amp; Checksums</a>
+      <nav aria-label="More">
         <a href="/hide-env-while-screen-sharing">Hide .env while screen sharing</a>
+        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a>
         <a href="https://apmlabs.dev/changelog/">Changelog</a>
+        <a href="https://apmlabs.dev/umbramail/">UmbraMail</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a>
         <a href="https://apmlabs.dev/contact/">Feedback</a>
-      </div>
+      </nav>
     </footer>
   </div>
 
+  <script src="/assets/site.js"></script>
+  <script src="/play-art.js"></script>
   <script>
-    // Interactive On-Air Shield toggle
-    const toggle = document.getElementById('sim-toggle');
-    const statusText = document.getElementById('sim-status');
-    const simNote = document.getElementById('sim-note');
-    const secrets = document.querySelectorAll('.val[data-real]');
-    let onAir = true;
+    // The cast from Spot the Leak watches the call.
+    const cast = [
+      { skin: '#a86f4b', hair: '#2b1d16', shirt: '#3f5f8f', cut: 2, bg: '#28303f' },
+      { skin: '#f5d7bd', hair: '#c98a3b', shirt: '#c08a2d', cut: 3, bg: '#2a3a36' },
+      { skin: '#7a4b32', hair: '#111318', shirt: '#b3563c', cut: 0, bg: '#3d3428' },
+      { skin: '#d8a583', hair: '#5a3520', shirt: '#7b4b94', cut: 1, glasses: true, bg: '#3a2d3f' },
+    ];
+    const draw = (id, moods) => { document.getElementById(id).innerHTML = cast.map((p, i) => portrait(p, moods[i])).join(''); };
+    draw('calm', ['calm', 'happy', 'calm', 'happy']);
+    draw('shock', ['shock', 'sus', 'shock', 'shock']);
+    draw('crowd', ['sus', 'calm', 'shock', 'happy']);
 
-    toggle.addEventListener('click', () => {
-      onAir = !onAir;
-      toggle.setAttribute('aria-pressed', String(onAir));
-      toggle.classList.toggle('exposed', !onAir);
-      statusText.textContent = onAir ? 'ON-AIR SHIELD: ACTIVE' : 'ON-AIR SHIELD: OFF (EXPOSED)';
-      simNote.innerHTML = onAir
-        ? '<strong>3 secrets masked inline</strong> &middot; 0 bytes modified on disk &middot; zero git diffs'
-        : '<strong style="color:#fda4af">3 live production secrets visible</strong> on Zoom / Meet / OBS';
-      secrets.forEach((el) => {
-        el.textContent = onAir ? el.dataset.mask : el.dataset.real;
-        el.className = 'val ' + (onAir ? 'shielded' : 'exposed');
-      });
-    });
+    // Show the problem first, then switch the shield on once. Any click stops that.
+    const shield = document.getElementById('shield');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      shield.checked = false;
+      const timer = setTimeout(() => { shield.checked = true; }, 2600);
+      shield.addEventListener('change', () => clearTimeout(timer));
+    }
 
-    // OS proof tabs
     const snippets = {
-      win: '# Windows — confirm zero ws2_32.dll / winhttp.dll imports\ndumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"\n\n# Note on v0.2.2 signing: unsigned indie build with public SHA256SUMS.txt + VirusTotal scan.\n# Click "More info -> Run anyway" on SmartScreen until Azure Trusted Signing activates.',
-      mac: '# macOS — confirm zero networking frameworks or open sockets\notool -L /Applications/GhostKey.app/Contents/MacOS/ghostkey | grep -iE "network|cfnetwork|curl"\nlsof -i -a -p $(pgrep ghostkey)',
-      linux: '# Linux — confirm zero libcurl / libssl / socket activity\nldd ./ghostkey | grep -iE "curl|ssl|http"\nss -tp | grep ghostkey'
+      win: document.getElementById('proof-code').textContent,
+      mac: '# No output means no network libraries and no open connections\notool -L /Applications/GhostKey.app/Contents/MacOS/ghostkey | grep -iE "network|cfnetwork|curl"\nlsof -i -a -p $(pgrep ghostkey)',
+      linux: '# No output means no network libraries and no open connections\nldd ./ghostkey | grep -iE "curl|ssl|http"\nss -tp | grep ghostkey',
     };
-    const proofCode = document.getElementById('proof-code');
-    document.querySelectorAll('.proof-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.proof-tab').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        proofCode.textContent = snippets[btn.dataset.os];
-      });
-    });
-
-    // Copy buttons
-    document.querySelectorAll('[data-copy]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const target = document.getElementById(btn.dataset.copy);
-        if (!target) return;
-        try {
-          await navigator.clipboard.writeText(target.textContent.trim());
-          const orig = btn.textContent;
-          btn.textContent = 'Copied';
-          btn.classList.add('copied');
-          setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
-        } catch {}
-      });
-    });
+    document.querySelectorAll('[data-os]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-os]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      document.getElementById('proof-code').textContent = snippets[b.dataset.os];
+    }));
   </script>
   <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>

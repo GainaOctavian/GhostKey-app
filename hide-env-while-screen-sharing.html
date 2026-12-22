@@ -5,16 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>How to Hide .env and API Keys While Screen Sharing in VS Code</title>
   <meta name="description" content="Free manual ways to keep .env files and API keys off a VS Code screen share, what to do if a key was already shown, and how GhostKey masks values automatically." />
-  <meta name="theme-color" content="#07080a" />
+  <meta name="theme-color" content="#09090b" />
   <link rel="canonical" href="https://ghostkey.apmlabs.dev/hide-env-while-screen-sharing" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" href="/favicon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta property="og:site_name" content="GhostKey by APM Labs" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://ghostkey.apmlabs.dev/hide-env-while-screen-sharing" />
@@ -25,234 +22,26 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "Article", "headline": "How to hide .env files and API keys while screen sharing in VS Code", "description": "Before you share, close every tab that holds a secret, share only the window you need, and demo from a project that contains placeholder values. No VS Code setting can promise that a key on your disk will never appear on screen. If one was already shown, rotate it.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://ghostkey.apmlabs.dev/hide-env-while-screen-sharing", "image": "https://ghostkey.apmlabs.dev/assets/og-card.png", "author": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}, "publisher": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}}
   </script>
-  <style>
-    :root {
-      --bg: #07080a;
-      --bg-elev: #0e1014;
-      --surface: #121419;
-      --surface-hover: #171a21;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f5f5f3;
-      --muted: #9ca3af;
-      --dim: #6b7280;
-      --accent: #f97316;
-      --accent-soft: #fb923c;
-      --green: #34d399;
-      --red: #fb7185;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-    .bg-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background:
-        radial-gradient(ellipse 68% 40% at 50% -10%, rgba(249, 115, 22, 0.13), transparent 68%),
-        radial-gradient(ellipse 40% 30% at 85% 20%, rgba(52, 211, 153, 0.06), transparent 62%);
-    }
-    code {
-      font-family: var(--mono);
-      font-size: 0.9em;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 1px 6px;
-      border-radius: 5px;
-      color: #e5e7eb;
-    }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      border-bottom: 1px solid var(--border);
-      background: rgba(7, 8, 10, 0.8);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    header {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .mark span { color: var(--accent); }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.09em;
-      text-decoration: none;
-      color: #fff;
-      white-space: nowrap;
-    }
-    .mark {
-      font-family: var(--mono);
-      font-weight: 600;
-      font-size: 14px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: #14161b;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      letter-spacing: 0;
-    }
-    .studio-crumb {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--dim);
-      text-decoration: none;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.025);
-      white-space: nowrap;
-      transition: color 140ms ease, border-color 140ms ease;
-    }
-    .studio-crumb:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 140ms ease;
-    }
-    nav a:hover { color: #fff; }
-    h1 {
-      font-size: clamp(36px, 5.2vw, 58px);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      margin-bottom: 20px;
-      color: #ffffff;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14.5px;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 150ms ease, opacity 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary {
-      background: var(--accent);
-      color: #09090b;
-      box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 12px 30px rgba(249, 115, 22, 0.25);
-    }
-    .btn-primary:hover { background: #fb822c; }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.035);
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(255, 255, 255, 0.24);
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 42px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      font-size: 13.5px;
-      color: var(--dim);
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 140ms ease;
-    }
-    footer a:hover { color: #ffffff; }
-    main { max-width: 720px; margin: 0 auto; padding: 48px 0 56px; overflow-wrap: break-word; }
-    h1 { font-size: clamp(28px, 4.4vw, 40px); line-height: 1.15; }
-    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 40px 0 12px; }
-    h3 { font-size: 16.5px; margin: 26px 0 8px; }
-    p, ul, ol { margin-bottom: 12px; color: #cbd5e1; }
-    ul, ol { padding-left: 22px; }
-    li { margin-bottom: 8px; }
-    main a:not(.btn) { color: var(--accent-soft); }
-    .lede { font-size: 17.5px; color: var(--text); }
-    .limit { color: var(--muted); }
-    pre { background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; overflow-x: auto; font-family: var(--mono); font-size: 13px; }
-    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    @media (max-width: 640px) {
-      header { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
-      nav { gap: 16px; flex-wrap: wrap; font-size: 13px; }
-    }
-  </style>
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
 </head>
-<body>
-  <div class="bg-layer" aria-hidden="true"></div>
-
-  <div class="topbar">
-    <div class="wrap">
-      <header>
-        <div class="brand-group">
-          <a class="brand" href="/">
-            <span class="mark"><span>{</span>V<span>}</span></span>
-            <span>GHOSTKEY</span>
-          </a>
-          <a class="studio-crumb" href="https://apmlabs.dev/">by APM Labs</a>
-        </div>
-        <nav>
-          <a href="/#demo">Live Demo</a>
-          <a href="/play">Game</a>
-          <a href="/#proof">Proof</a>
-          <a href="/#pricing">Pricing</a>
-          <a href="/#faq">FAQ</a>
-        </nav>
-      </header>
-    </div>
-  </div>
-
+<body class="gk">
+  <a class="skip" href="/#main">Skip to content</a>
   <div class="wrap">
-    <main>
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">Questions</a>
+        <a href="/play">Game</a>
+        <a class="btn" href="/#install">Install</a>
+      </nav>
+    </header>
+
+    <main id="main" class="prose">
       <h1>How to hide .env files and API keys while screen sharing in VS Code</h1>
-      <p class="lede">Before you share, close every tab that holds a secret, share only the window you need, and demo from a project that contains placeholder values. No VS Code setting can promise that a key on your disk will never appear on screen. If one was already shown, rotate it.</p>
+      <p class="lead" style="margin:0 0 16px">Before you share, close every tab that holds a secret, share only the window you need, and demo from a project that contains placeholder values. No VS Code setting can promise that a key on your disk will never appear on screen. If one was already shown, rotate it.</p>
 
       <h2>Free manual methods, and where each one stops</h2>
 
@@ -299,18 +88,20 @@
         <li>Masking changes what you see, not where the key is stored. It is not a secret manager and does not undo a leak.</li>
         <li>No detector should be trusted blind. Open your own files with the shield on and check them before a live call.</li>
       </ul>
-      <p class="cta"><a class="btn btn-primary" href="/">Get GhostKey</a> <a class="btn btn-secondary" href="/play">Play Spot the Leak</a></p>
+      <p class="row"><a class="btn" href="/">Get GhostKey</a> <a class="btn quiet" href="/play">Play Spot the Leak</a></p>
     </main>
 
-    <footer>
+    <footer class="foot">
       <span>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></span>
-      <div class="footer-links">
-        <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy Notice</a>
-        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms of Use</a>
-        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases &amp; Checksums</a>
+      <nav aria-label="More">
+        <a href="/hide-env-while-screen-sharing">Hide .env while screen sharing</a>
+        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a>
         <a href="https://apmlabs.dev/changelog/">Changelog</a>
+        <a href="https://apmlabs.dev/umbramail/">UmbraMail</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a>
         <a href="https://apmlabs.dev/contact/">Feedback</a>
-      </div>
+      </nav>
     </footer>
   </div>
   <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
