@@ -79,7 +79,7 @@
             "name": "How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On Windows, GhostKey starts its editor shield (On-Air) by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its editor companions then cover ten common kinds of secrets, such as Stripe, OpenAI and AWS keys, in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without changing the file on your disk."
+              "text": "On Windows, GhostKey starts its editor shield (On-Air) by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its editor companions then cover ten common kinds of secrets, such as Stripe, OpenAI and AWS keys, in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim (in Neovim, all except database addresses) without changing the file on your disk."
             }
           },
           {
@@ -195,7 +195,7 @@
           <div>
             <h3>You join a call</h3>
             <p>On Windows, GhostKey notices when OBS, Zoom or Loom is open, and when Teams, Discord or a browser call such as Google Meet uses your microphone. It then covers ten common kinds of secrets in VS Code, Cursor, Windsurf, JetBrains, Visual Studio and Neovim.</p>
-            <p>The ten kinds: Stripe keys and webhook secrets, Anthropic, OpenAI and AWS keys, GitHub and Slack tokens, database addresses with a password, and JWT (GitHub and Stripe have two each). Masking what you copy knows many more. Any other key can stay visible in the editor, so close that file first.</p>
+            <p>The ten kinds: Stripe keys and webhook secrets, Anthropic, OpenAI and AWS keys, GitHub and Slack tokens, database addresses with a password, and JWT (GitHub and Stripe have two each). In Neovim, version 0.2.2 does not cover database addresses. Masking what you copy knows many more. Any other key can stay visible in the editor, so close that file first.</p>
             <p>If you join without a microphone, you turn it on with one click.</p>
           </div>
           <div class="win"><div class="env">
@@ -356,7 +356,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
         <div class="faq">
           <details open>
             <summary>How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?</summary>
-            <p>On Windows, GhostKey starts its editor shield (On-Air) by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its editor companions then cover ten common kinds of secrets, such as Stripe, OpenAI and AWS keys, in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without changing the file on your disk.</p>
+            <p>On Windows, GhostKey starts its editor shield (On-Air) by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its editor companions then cover ten common kinds of secrets, such as Stripe, OpenAI and AWS keys, in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim (in Neovim, all except database addresses) without changing the file on your disk.</p>
           </details>
           <details>
             <summary>Does GhostKey send my API keys or clipboard contents to any server?</summary>
