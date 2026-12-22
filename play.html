@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spot the Leak: find the secret before the call does | GhostKey</title>
+  <meta name="description" content="A free browser game for developers. Someone is sharing their screen. Find the leaked secret before the call does. New screens every game, no sign-up." />
+  <meta name="theme-color" content="#07080a" />
+  <link rel="canonical" href="https://ghostkey.apmlabs.dev/play" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ghostkey.apmlabs.dev/play" />
+  <meta property="og:title" content="Spot the Leak" />
+  <meta property="og:description" content="Someone is sharing their screen. Find the leaked secret before the call does." />
+  <meta property="og:image" content="https://ghostkey.apmlabs.dev/assets/play-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/play.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header><a href="/">GhostKey</a><button class="quiet" id="sound" type="button" aria-pressed="true">Sound: on</button></header>
+
+    <main>
+      <section class="center" id="intro">
+        <div class="crowd" id="crowd"></div>
+        <h1>Spot the Leak</h1>
+        <p>You're on a call. Someone is sharing their screen. Click the secret before everyone else sees it.</p>
+        <div class="row"><button class="btn main" id="start" type="button">Join the call</button><button class="btn" id="startHard" type="button">Hard mode, double points</button></div>
+        <p style="font-size:14px;margin-top:20px">10 screens, 3 lives. Sometimes nothing leaked at all. Every game is different, and every secret is made up.</p>
+      </section>
+
+      <section id="game" hidden>
+        <div class="hud"><span id="lvl"></span><span id="lives" role="img"></span><span id="pts"></span><span id="secs"></span></div>
+        <div class="bar"><i id="time"></i></div>
+        <div class="call">
+          <div class="cap"><span id="who"></span><b>● REC <span id="clock"></span></b></div>
+          <div class="stage">
+            <div class="share" id="share"><div id="screen"></div></div>
+            <div class="side"><div id="tiles" aria-hidden="true"></div><div class="chat" id="chat"></div></div>
+          </div>
+          <div class="tools"><i aria-hidden="true">🎙️</i><i aria-hidden="true">📷</i><button class="btn" id="clear" type="button">Nothing leaked here</button><i aria-hidden="true">✋</i><i aria-hidden="true">📞</i></div>
+        </div>
+        <div id="say"><div aria-live="polite" id="msg"></div><button class="btn main" id="next" type="button" hidden>Next</button></div>
+      </section>
+
+      <section class="center" id="end" hidden>
+        <div class="crowd" id="crowdEnd"></div>
+        <p id="best"></p>
+        <div id="score"></div>
+        <h1 id="rank" style="font-size:clamp(30px,7vw,48px)" tabindex="-1"></h1>
+        <p id="rankText"></p>
+        <div class="grid" id="grid"></div>
+        <ul id="missed"></ul>
+        <div class="row"><button class="btn main" id="shareBtn" type="button">Share my score</button><button class="btn" id="again" type="button">Play again</button><button class="btn" id="againHard" type="button">Hard mode</button></div>
+        <div class="cta"><p>In real life nobody gives you 9 seconds. GhostKey hides API keys in your editor while you share your screen. The sticky note is still your problem.</p><a class="btn" href="/">See how it works</a></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/play-rounds.js"></script>
+  <script src="/play-art.js"></script>
+  <script src="/play.js"></script>
+  <!-- Cloudflare Web Analytics: cookie-free page counts. -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
+</body>
+</html>
