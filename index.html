@@ -76,7 +76,7 @@
             "name": "How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On Windows, GhostKey turns On-Air Shield on by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its bundled local IDE companions mask live secret values inline inside VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without modifying a single byte on disk."
+              "text": "On Windows, GhostKey starts its editor shield (On-Air) by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its editor companions then cover secret values in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without changing the file on your disk."
             }
           },
           {
@@ -84,7 +84,7 @@
             "name": "Does GhostKey send my API keys or clipboard contents to any server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. GhostKey is a native Rust binary compiled with zero networking crates and zero network DLLs (verifiable with dumpbin /imports on Windows or lsof on macOS/Linux). Detected secrets stay strictly in volatile RAM and paid licenses verify 100% offline using Ed25519 signatures."
+              "text": "No. The app is built without any network code, and you can check that with dumpbin /imports on Windows or lsof on macOS and Linux. Secrets it finds stay in memory only, and paid licenses are checked offline."
             }
           },
           {
@@ -92,7 +92,7 @@
             "name": "How does GhostKey stop me from leaking secrets into ChatGPT, Claude, or Slack?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GhostKey inspects the active window and browser tab title locally. Localhost and dev tabs pass straight through, while AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) automatically receive readable placeholders like {{STRIPE_KEY_1}}. Back in your editor, press Ctrl+Alt+V to restore the real values locally from RAM."
+              "text": "GhostKey looks at the active window and the browser tab title, on your computer. Localhost and developer tabs are left alone, while AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) get readable names like {{STRIPE_KEY_1}}. Back in your editor, press Ctrl+Alt+V to put the real values back."
             }
           },
           {
@@ -100,7 +100,7 @@
             "name": "Can I install GhostKey on macOS with Homebrew?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. macOS Apple Silicon and Intel users can install GhostKey via Homebrew with: brew install --cask apmlabsdev/tap/ghostkey. The macOS build is early: clipboard masking and the editor shield work, but global hotkeys, the FOIA Veil, and window cloaking are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow, and CleanShot X are detected automatically."
+              "text": "Yes. macOS Apple Silicon and Intel users can install GhostKey via Homebrew with: brew install --cask apmlabsdev/tap/ghostkey. The macOS build is early: clipboard masking and the editor shield work, but global hotkeys, covering other windows, and hiding its own window are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow, and CleanShot X are detected automatically."
             }
           }
         ]
@@ -112,6 +112,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <style>
     html:not(.win) .only-win, html:not(.mob) .only-mob, html.win .not-win, html.mob .not-mob { display: none !important; }
+    #terms { margin-top: 16px; } .next { margin: 20px 0 0 22px; color: var(--text); } .next li { padding: 4px 0; } .next li::marker { color: var(--accent); font-weight: 700; }
     .mail-chat { padding: 20px; background: #1e1f29; font-size: 16px; } .mail-chat p { margin: 0; padding: 12px 0; } .mail-chat b { display: block; color: var(--accent); font-size: 15px; } .mail-chat code { background: none; padding: 0; } .mail-chat s { text-decoration: none; }
     .tiers { display: grid; grid-template-columns: 1fr 1.25fr 1fr; margin-top: 36px; }
     .tiers > div { padding: 32px; border: 1px solid var(--line); margin: 20px 0; display: flex; flex-direction: column; } .tiers > :first-child { border-right: 0; border-radius: 16px 0 0 16px; } .tiers > :last-child { border-left: 0; border-radius: 0 16px 16px 0; }
@@ -131,7 +132,7 @@
       <nav aria-label="Main">
         <a href="#how">How it works</a>
         <a href="#pricing">Pricing</a>
-        <a href="#faq">Questions</a>
+        <a class="wide" href="#faq">Questions</a>
         <a href="/play">Game</a>
         <a class="btn" href="#install">Install</a>
       </nav>
@@ -144,11 +145,16 @@
           <p class="lead">GhostKey is a desktop app for developers. While you are on a call, it covers the keys in your code editor so nobody else can read them. It also masks the ones you paste into Slack or an AI chat.</p>
           <div class="row">
             <a class="btn not-win not-mob" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download free trial</a>
-            <a class="btn only-win" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download for Windows, free trial</a>
+            <a class="btn only-win" id="get" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download for Windows, free trial</a>
             <button class="btn only-mob" id="send-link" type="button" aria-live="polite">Send the link to my computer</button>
             <a class="btn quiet only-mob" href="/play">Play Spot the Leak</a>
           </div>
-          <p class="note">14 days with everything, no account. Then $15 once, or keep the free version. Works offline on Windows, with early builds for macOS and Linux.</p>
+          <ol class="next" id="next" role="status" hidden>
+            <li>Unzip the file from your Downloads folder.</li>
+            <li>Open <b>ghostkey.exe</b>. The app is not signed yet, so if Windows warns you, choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;.</li>
+            <li>In Settings, open IDE Companions and click your editor.</li>
+          </ol>
+          <p class="note" id="terms">14 days with everything, no account. Then $15 once, or keep the free version. Works offline on Windows, with early builds for macOS and Linux.</p>
         </div>
 
         <div class="win call">
@@ -213,7 +219,7 @@
         </div>
       </section>
 
-      <section class="block" id="proof">
+      <section class="block band" id="proof">
         <h2>Do not take our word for it</h2>
         <p class="lead">GhostKey cannot send your keys anywhere, because it is built without network code. One command shows you.</p>
         <div class="tabs" role="group" aria-label="Your system" style="margin-top:28px">
@@ -253,19 +259,19 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           </div>
           <div>
             <h3>Then, in GhostKey</h3>
-            <p>Open Settings, then IDE Companions, and click your editor. Open a file with a key in it, turn On-Air on, and check that you see a name instead of the key.</p>
+            <p>Open Settings, then IDE Companions, and click your editor. Open a file with a key in it, turn On-Air on, and check that you see a name instead of the key. New versions: Settings has a button that opens the download page, or follow the <a href="https://github.com/apmlabsdev/GhostKey-app/releases.atom">release feed</a>.</p>
           </div>
         </div>
 
         <h3 style="margin-top:56px">What works where</h3>
-        <div class="scroll" tabindex="0" role="region" aria-label="Features by system"><table>
+        <div class="scroll"><table class="stack">
           <thead><tr><th scope="col">Feature</th><th scope="col">Windows</th><th scope="col">macOS</th><th scope="col">Linux</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Covers keys in your editor</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-            <tr><th scope="row">Masks keys you copy</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-            <tr><th scope="row">Turns on by itself</th><td>OBS, Zoom, Loom, and calls in Teams, Discord or a browser that use your microphone</td><td>OBS, Zoom, Loom, ScreenFlow, CleanShot X</td><td>OBS</td></tr>
-            <tr><th scope="row">Keyboard shortcuts in any app</th><td class="yes">Yes</td><td class="no">Not yet</td><td class="no">Not yet</td></tr>
-            <tr><th scope="row">Covers other windows, hides its own</th><td class="yes">Yes</td><td class="no">Not yet</td><td class="no">Not yet</td></tr>
+            <tr><th scope="row">Covers keys in your editor</th><td data-l="Windows" class="yes">Yes</td><td data-l="macOS" class="yes">Yes</td><td data-l="Linux" class="yes">Yes</td></tr>
+            <tr><th scope="row">Masks keys you copy</th><td data-l="Windows" class="yes">Yes</td><td data-l="macOS" class="yes">Yes</td><td data-l="Linux" class="yes">Yes</td></tr>
+            <tr><th scope="row">Turns on by itself</th><td data-l="Windows">OBS, Zoom, Loom, and calls in Teams, Discord or a browser that use your microphone</td><td data-l="macOS">OBS, Zoom, Loom, ScreenFlow, CleanShot X</td><td data-l="Linux">OBS</td></tr>
+            <tr><th scope="row">Keyboard shortcuts in any app</th><td data-l="Windows" class="yes">Yes</td><td data-l="macOS" class="no">Not yet</td><td data-l="Linux" class="no">Not yet</td></tr>
+            <tr><th scope="row">Covers other windows, hides its own</th><td data-l="Windows" class="yes">Yes</td><td data-l="macOS" class="no">Not yet</td><td data-l="Linux" class="no">Not yet</td></tr>
           </tbody>
         </table></div>
       </section>
@@ -317,19 +323,19 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
         <div class="faq">
           <details open>
             <summary>How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?</summary>
-            <p>On Windows, GhostKey turns On-Air Shield on by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its bundled local IDE companions mask live secret values inline inside VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without modifying a single byte on disk.</p>
+            <p>On Windows, GhostKey starts its editor shield (On-Air) by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its editor companions then cover secret values in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without changing the file on your disk.</p>
           </details>
           <details>
             <summary>Does GhostKey send my API keys or clipboard contents to any server?</summary>
-            <p>No. GhostKey is a native Rust binary compiled with zero networking crates and zero network DLLs (verifiable with <code>dumpbin /imports</code> on Windows or <code>lsof</code> on macOS/Linux). Detected secrets stay strictly in volatile RAM and paid licenses verify 100% offline using Ed25519 signatures.</p>
+            <p>No. The app is built without any network code, and you can check that with <code>dumpbin /imports</code> on Windows or <code>lsof</code> on macOS and Linux. Secrets it finds stay in memory only, and paid licenses are checked offline.</p>
           </details>
           <details>
             <summary>How does GhostKey stop me from leaking secrets into ChatGPT, Claude, or Slack?</summary>
-            <p>GhostKey inspects the active window and browser tab title locally. Localhost and dev tabs pass straight through, while AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) automatically receive readable placeholders like <code>{{STRIPE_KEY_1}}</code>. Back in your editor, press <code>Ctrl+Alt+V</code> to restore the real values locally from RAM.</p>
+            <p>GhostKey looks at the active window and the browser tab title, on your computer. Localhost and developer tabs are left alone, while AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) get readable names like <code>{{STRIPE_KEY_1}}</code>. Back in your editor, press <code>Ctrl+Alt+V</code> to put the real values back.</p>
           </details>
           <details>
             <summary>Can I install GhostKey on macOS with Homebrew?</summary>
-            <p>Yes. macOS Apple Silicon and Intel users can install GhostKey in one command: <code>brew install --cask apmlabsdev/tap/ghostkey</code>. The macOS build is early: clipboard masking and the editor shield work, but global hotkeys, the FOIA Veil, and window cloaking are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow, and CleanShot X are detected automatically.</p>
+            <p>Yes. macOS Apple Silicon and Intel users can install GhostKey in one command: <code>brew install --cask apmlabsdev/tap/ghostkey</code>. The macOS build is early: clipboard masking and the editor shield work, but global hotkeys, covering other windows, and hiding its own window are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow, and CleanShot X are detected automatically.</p>
           </details>
         </div>
       </section>
@@ -380,6 +386,9 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
       const timer = setTimeout(() => { shield.checked = true; }, 2600);
       shield.addEventListener('change', () => clearTimeout(timer));
     }
+
+    // After the download click, the next steps take the place of the small print.
+    document.getElementById('get').addEventListener('click', () => { document.getElementById('next').hidden = false; document.getElementById('terms').hidden = true; });
 
     const snippets = {
       win: document.getElementById('proof-code').textContent,

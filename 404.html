@@ -6,15 +6,43 @@
   <title>404 — Page Not Found | GhostKey</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <style>.lost { display: flex; margin: 0 0 32px; } .lost svg { width: 92px; border-radius: 50%; margin-right: -12px; border: 4px solid var(--bg); }</style>
 </head>
 <body class="gk">
+  <a class="skip" href="/#main">Skip to content</a>
   <div class="wrap">
-    <main class="page-head">
-      <p class="note">404</p>
-      <h1>Nothing here. At least nothing leaked.</h1>
-      <p class="lead">The page has moved or never existed.</p>
-      <div class="row"><a class="btn" href="/">Go to GhostKey</a><a class="btn quiet" href="https://apmlabs.dev/contact/">Report a broken link</a></div>
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a class="wide" href="/#faq">Questions</a>
+        <a href="/play">Game</a>
+        <a class="btn" href="/#install">Install</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <div class="lost" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#28303f"/><g><path d="M12 104q2-26 38-26t38 26z" fill="#3f5f8f"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#a86f4b"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#a86f4b"/><circle cx="74" cy="48" r="5" fill="#a86f4b"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#a86f4b"/><path d="M28 30q8-12 22-12t22 12q-22-6-44 0z" fill="#2b1d16" opacity=".55"/><ellipse cx="40" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="40" cy="46" r="2.4" fill="#23160f"/><ellipse cx="60" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="60" cy="46" r="2.4" fill="#23160f"/><path d="M33 33q6-5 12-2M55 31q6-3 12 2" stroke="#2b1d16" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><ellipse cx="50" cy="63" rx="5" ry="7" fill="#5e2b1d"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2a3a36"/><g><circle cx="50" cy="12" r="11" fill="#c98a3b"/><path d="M12 104q2-26 38-26t38 26z" fill="#c08a2d"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#f5d7bd"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#f5d7bd"/><circle cx="74" cy="48" r="5" fill="#f5d7bd"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#f5d7bd"/><path d="M27 40q0-24 23-24t23 24q-10-12-23-12t-23 12z" fill="#c98a3b"/><ellipse cx="40" cy="46" rx="2.8" ry="1.5" fill="#23160f"/><ellipse cx="60" cy="46" rx="2.8" ry="1.5" fill="#23160f"/><path d="M34 40l11 1M55 36l11-4" stroke="#c98a3b" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><path d="M44 62q6-4 12-1" fill="none" stroke="#5e2b1d" stroke-width="2.4" stroke-linecap="round"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3d3428"/><g><path d="M12 104q2-26 38-26t38 26z" fill="#b3563c"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#7a4b32"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#7a4b32"/><circle cx="74" cy="48" r="5" fill="#7a4b32"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#7a4b32"/><path d="M26 42q-2-28 24-28t24 28q-6-14-20-15-18 0-28 15z" fill="#111318"/><ellipse cx="40" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="40" cy="46" r="2.4" fill="#23160f"/><ellipse cx="60" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="60" cy="46" r="2.4" fill="#23160f"/><path d="M33 33q6-5 12-2M55 31q6-3 12 2" stroke="#111318" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><ellipse cx="50" cy="63" rx="5" ry="7" fill="#5e2b1d"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a2d3f"/><g><path d="M22 46q0-34 28-34t28 34v32H22z" fill="#5a3520"/><path d="M12 104q2-26 38-26t38 26z" fill="#7b4b94"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#d8a583"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#d8a583"/><circle cx="74" cy="48" r="5" fill="#d8a583"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#d8a583"/><path d="M25 46q0-32 25-32t25 32q-10-18-25-20-15 2-25 20z" fill="#5a3520"/><ellipse cx="40" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="40" cy="46" r="2.4" fill="#23160f"/><ellipse cx="60" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="60" cy="46" r="2.4" fill="#23160f"/><path d="M33 33q6-5 12-2M55 31q6-3 12 2" stroke="#5a3520" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><ellipse cx="50" cy="63" rx="5" ry="7" fill="#5e2b1d"/><g fill="#fff2" stroke="#1d2027" stroke-width="1.8"><circle cx="40" cy="46" r="8"/><circle cx="60" cy="46" r="8"/><path d="M48 46h4"/></g></g></svg></div>
+        <h1>This page is not here.</h1>
+        <p class="lead">It moved, or it never existed. At least nothing leaked.</p>
+        <div class="row"><a class="btn" href="/">Go to GhostKey</a><a class="btn quiet" href="/play">Play Spot the Leak</a></div>
+      </div>
     </main>
+
+    <footer class="foot">
+      <span>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></span>
+      <nav aria-label="More">
+        <a href="/hide-env-while-screen-sharing">Hide .env while screen sharing</a>
+        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a>
+        <a href="https://apmlabs.dev/changelog/">Changelog</a>
+        <a href="https://apmlabs.dev/umbramail/">UmbraMail</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a>
+        <a href="https://apmlabs.dev/contact/">Feedback</a>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>

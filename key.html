@@ -7,399 +7,81 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="apple-touch-icon" href="/assets/ghostkey-icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
   <style>
-    @font-face { font-family: Onest; src: url(/assets/onest.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-    :focus-visible { outline: 3px solid #ffa15c; outline-offset: 3px; }
-    .footer a { display: inline-block; padding: 5px 0; }
-    :root {
-      --bg: #09090b;
-      --surface: #141418;
-      --surface-2: #1c1c22;
-      --border: #2a2a32;
-      --border-strong: #44444f;
-      --text: #ffffff;
-      --muted: #b4b4bd;
-      --dim: #a1a1aa;
-      --accent: #f97316;
-      --accent-soft: #fb923c;
-      --green: #4ade80;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Onest, "Segoe UI", system-ui, sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 16px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 620px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
-    }
-
-    .topbar {
-      background: #0f0f0e;
-      border-bottom: 1px solid var(--border);
-      padding: 18px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.6px;
-    }
-
-    .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: block;
-    }
-
-    .safe-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      color: var(--green);
-      background: rgba(74, 222, 128, 0.1);
-      border: 1px solid rgba(74, 222, 128, 0.28);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-
-    .body {
-      padding: 28px 26px 26px;
-    }
-
-    h1 {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-
-    .lead {
-      font-size: 14.5px;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    /* Key Box */
-    .key-box {
-      background: #0c0c0b;
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--accent);
-      border-radius: 11px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-    }
-
-    .key-box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .key-label {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: var(--accent-soft);
-    }
-
-    .key-state {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 11px;
-      color: var(--dim);
-    }
-
-    .key-value {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--text);
-      word-break: break-all;
-      user-select: all;
-      transition: filter 160ms ease;
-    }
-
-    .key-value.masked {
-      color: var(--muted);
-      letter-spacing: 1.2px;
-      user-select: none;
-    }
-
-    /* Action Row */
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 11px 18px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 0;
-      text-decoration: none;
-      transition: opacity 140ms ease, background-color 140ms ease, border-color 140ms ease;
-    }
-
-    .btn:hover { opacity: 0.92; }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0c0c0b;
-      flex: 1 1 200px;
-    }
-
-    .btn-primary.copied {
-      background: var(--green);
-      color: #06210f;
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      border-color: #52524a;
-    }
-
-    /* Metadata Table */
-    .meta {
-      background: #10100e;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 22px;
-      font-size: 13px;
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 5px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    }
-
-    .meta-row:last-child { border-bottom: 0; }
-    .meta-k { color: var(--dim); }
-    .meta-v {
-      font-weight: 600;
-      color: var(--text);
-      text-align: right;
-      word-break: break-word;
-    }
-    .meta-v.mono {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 12px;
-    }
-    .meta-v.green { color: var(--green); }
-
-    /* Steps */
-    .steps {
-      border-top: 1px solid var(--border);
-      padding-top: 18px;
-      margin-bottom: 20px;
-    }
-
-    .steps h2 {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
-    .steps ol {
-      margin-left: 18px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    .steps li { margin-bottom: 5px; }
-    .steps li strong { color: var(--text); }
-
-    .privacy-note {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 11.5px;
-      color: var(--dim);
-      background: rgba(74, 222, 128, 0.05);
-      border: 1px solid rgba(74, 222, 128, 0.16);
-      border-radius: 8px;
-      padding: 10px 12px;
-      line-height: 1.5;
-    }
-
-    /* Empty / Error state */
-    .empty-state {
-      display: none;
-      text-align: center;
-      padding: 12px 6px 6px;
-    }
-
-    .empty-state h2 {
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-
-    .empty-state p {
-      color: var(--muted);
-      font-size: 14.5px;
-      margin-bottom: 20px;
-    }
-
-    .footer {
-      background: #0f0f0e;
-      border-top: 1px solid var(--border);
-      padding: 14px 26px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--dim);
-    }
-
-    .footer a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .footer a:hover { color: var(--text); }
+    #vaultView, #emptyView { max-width: 760px; } #emptyView { display: none; }
+    .key-box { margin-top: 32px; background: var(--surface); border: 2px solid var(--green); border-radius: 16px; padding: 20px 22px; } .key-box:has(.key-value:not(.masked)) { border-color: var(--red); }
+    .key-state { color: var(--text); font-weight: 650; } .key-value { font: 15px/1.6 var(--mono); color: var(--text); margin-top: 8px; overflow-wrap: anywhere; user-select: all; } .key-value.masked { color: var(--muted); user-select: none; }
+    dl { margin-top: 40px; display: grid; grid-template-columns: 160px minmax(0, 1fr); } dt, dd { padding: 11px 0; border-top: 1px solid var(--line); } dt { color: var(--muted); } dd { color: var(--text); overflow-wrap: anywhere; }
+    #vaultView h2 { font-size: 28px; margin: 48px 0 12px; } #vaultView ol { margin-left: 22px; } #vaultView li { padding: 4px 0; }
+    @media (max-width: 600px) { dl { grid-template-columns: 110px minmax(0, 1fr); } }
   </style>
 </head>
-<body>
-  <main class="card">
-    <div class="topbar">
-      <a class="brand" href="/">
-        <img src="/assets/ghostkey-icon.png" alt="GhostKey" />
-        <span>GhostKey license</span>
-      </a>
-      <span class="safe-pill">Stays in this browser</span>
-    </div>
+<body class="gk">
+  <a class="skip" href="/#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a class="wide" href="/#faq">Questions</a>
+        <a href="/play">Game</a>
+        <a class="btn" href="/#install">Install</a>
+      </nav>
+    </header>
 
-    <div class="body">
+    <main id="main" class="page-head">
       <div id="vaultView">
-        <h1 id="headline">Your GhostKey License Key</h1>
-        <p class="lead">
-          Hidden by default so you can safely copy it even while sharing your screen. Paste it into GhostKey to activate offline.
-        </p>
-
+        <h1 id="headline">Your GhostKey license key</h1>
+        <p class="lead">It stays hidden until you ask for it, so you can open this page and copy the key even while you share your screen.</p>
         <div class="key-box">
-          <div class="key-box-head">
-            <span class="key-label">Offline Ed25519 License Key</span>
-            <span class="key-state" id="keyState">HIDDEN (SCREEN-SHARE SAFE)</span>
-          </div>
-          <div class="key-value masked" id="keyDisplay">GK1-••••••••••••••••••••••••••••••••••••••••••••••••••••</div>
+          <div class="key-state" id="keyState" role="status">HIDDEN (SCREEN-SHARE SAFE)</div>
+          <div class="key-value masked" id="keyDisplay">GK1-••••••••••••••••••••••••••••</div>
+        </div>
+        <div class="row">
+          <button class="btn" id="copyBtn" type="button">Copy License Key</button>
+          <button class="btn quiet" id="toggleBtn" type="button">Reveal Key</button>
+          <button class="btn quiet" id="downloadBtn" type="button">Save .txt</button>
         </div>
 
-        <div class="actions">
-          <button class="btn btn-primary" id="copyBtn" type="button">Copy License Key</button>
-          <button class="btn btn-secondary" id="toggleBtn" type="button">Reveal Key</button>
-          <button class="btn btn-secondary" id="downloadBtn" type="button">Save .txt</button>
-        </div>
+        <h2>Activate it</h2>
+        <ol>
+          <li>Open GhostKey, then Settings, then Team &amp; License.</li>
+          <li>Paste the key and click Activate. This works offline.</li>
+          <li>Open Settings, then IDE Companions, and click your editor.</li>
+        </ol>
 
-        <div class="meta">
-          <div class="meta-row">
-            <span class="meta-k">Plan</span>
-            <span class="meta-v" id="metaPlan">GhostKey Pro</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-k">Licensed To</span>
-            <span class="meta-v mono" id="metaEmail">-</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-k">Order ID</span>
-            <span class="meta-v mono" id="metaOrder">-</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-k">Issued</span>
-            <span class="meta-v mono" id="metaIssued">-</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-k">Verification</span>
-            <span class="meta-v green">Offline Ed25519 (0 network calls)</span>
-          </div>
-        </div>
-
-        <div class="steps">
-          <h2>Activate in 30 seconds</h2>
-          <ol>
-            <li>Open <strong>GhostKey</strong> and go to <strong>Settings &rarr; Team &amp; License</strong>.</li>
-            <li>Paste the copied key and click <strong>Activate</strong>.</li>
-            <li>Open <strong>Settings &rarr; IDE Companions</strong> for 1-click On-Air Shield setup in VS Code, Cursor, JetBrains, Visual Studio, or Neovim.</li>
-          </ol>
-        </div>
-
-        <div class="privacy-note">
-          Privacy guarantee: your key was passed strictly in the browser URL #fragment (never sent over HTTP to any server) and scrubbed from your address bar automatically.
-        </div>
+        <dl>
+          <dt>Plan</dt><dd id="metaPlan">GhostKey Pro</dd>
+          <dt>Licensed to</dt><dd id="metaEmail">-</dd>
+          <dt>Order</dt><dd id="metaOrder">-</dd>
+          <dt>Issued</dt><dd id="metaIssued">-</dd>
+        </dl>
+        <p class="note" style="margin-top:24px">Your key was in the part of the link after the # sign. Browsers do not send that part to a server, and this page has already removed it from the address bar. This page does not count visits.</p>
       </div>
 
-      <div class="empty-state" id="emptyView">
-        <h2>No license key loaded in this tab</h2>
-        <p>
-          Open the <strong>Reveal &amp; Copy License Key</strong> button directly from your APM Labs email (from <code>keys@apmlabs.dev</code>). Need a fresh link? Contact <a href="mailto:support@apmlabs.dev" style="color:#fb923c;">support@apmlabs.dev</a>.
-        </p>
-        <a class="btn btn-primary" href="/" style="display:inline-flex;">Back to ghostkey.apmlabs.dev</a>
+      <div id="emptyView">
+        <h1>Open this page from your email.</h1>
+        <p class="lead">Your key is inside the button in the message from <strong>keys@apmlabs.dev</strong>. The page forgets the key when you close the tab, so it is empty without that link.</p>
+        <p style="margin-top:16px">No message? Look in Spam, or write to <a href="mailto:support@apmlabs.dev">support@apmlabs.dev</a> with your order email and we send a new link.</p>
+        <div class="row"><a class="btn" href="/">Go to GhostKey</a></div>
       </div>
-    </div>
+    </main>
 
-    <div class="footer">
-      <div>
-        <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download GhostKey (Win / Mac / Linux)</a>
-      </div>
-      <div>
-        <a href="mailto:support@apmlabs.dev">support@apmlabs.dev</a> &middot;
+    <footer class="foot">
+      <span>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></span>
+      <nav aria-label="More">
+        <a href="/hide-env-while-screen-sharing">Hide .env while screen sharing</a>
+        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a>
+        <a href="https://apmlabs.dev/changelog/">Changelog</a>
+        <a href="https://apmlabs.dev/umbramail/">UmbraMail</a>
         <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a>
-      </div>
-    </div>
-  </main>
-
+        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a>
+        <a href="https://apmlabs.dev/contact/">Feedback</a>
+      </nav>
+    </footer>
+  </div>
   <script>
     (function () {
       const STORAGE_KEY = 'ghostkey_license_vault_current';
