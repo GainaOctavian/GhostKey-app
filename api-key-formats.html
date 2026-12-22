@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- The browser blocks every connection from this page, and there is no visit counter on it. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <title>API Key Formats: What sk-, AKIA, ghp_ and Other Prefixes Mean</title>
+  <meta name="description" content="What does an API key look like? Prefixes for OpenAI, Anthropic, AWS, Stripe, GitHub, Google, Slack and more, which ones are secret, and a checker that runs in your browser." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://ghostkey.apmlabs.dev/api-key-formats" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="apple-touch-icon" href="/favicon-192.png" />
+  <meta property="og:site_name" content="GhostKey by APM Labs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ghostkey.apmlabs.dev/api-key-formats" />
+  <meta property="og:title" content="API Key Formats: What sk-, AKIA, ghp_ and Other Prefixes Mean" />
+  <meta property="og:description" content="What does an API key look like? Prefixes for OpenAI, Anthropic, AWS, Stripe, GitHub, Google, Slack and more, which ones are secret, and a checker that runs in your browser." />
+  <meta property="og:image" content="https://ghostkey.apmlabs.dev/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "API key format checker", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "url": "https://ghostkey.apmlabs.dev/api-key-formats", "description": "What does an API key look like? Prefixes for OpenAI, Anthropic, AWS, Stripe, GitHub, Google, Slack and more, which ones are secret, and a checker that runs in your browser.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}}
+  </script>
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <style>.which { display: block; max-width: 640px; color: var(--text); font-weight: 650; } .which input { display: block; width: 100%; margin-top: 10px; min-height: 60px; padding: 12px 18px; font: 20px var(--mono); background: var(--surface); border: 1px solid #6b6b76; border-radius: 12px; } #answer { margin-top: 18px; font-size: 20px; min-height: 60px; max-width: 34em; } #answer b { color: var(--text); } #formats code { white-space: nowrap; } #formats tr.hit { background: var(--raised); } @media (max-width: 600px) { #formats code { white-space: normal; } }</style>
+</head>
+<body class="gk">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
+      <nav id="nav" popover aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">Questions</a>
+        <a href="/play">Game</a>
+        <a class="btn" href="/#install">Install</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <h1>Which API key is this?</h1>
+        <p class="lead">Many services start their keys with a fixed prefix, so you can tell where a key comes from. Type the first few characters, or look it up in the table.</p>
+      </div>
+      <label class="which"><span>The start of the key</span><input id="which" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="For example ghp_" /></label>
+      <p id="answer" role="status">The first characters are enough. Nothing you type leaves this page.</p>
+
+      <section class="block" style="margin-top:56px">
+        <h2>API key prefixes</h2>
+        <div class="scroll" style="margin-top:20px"><table class="stack" id="formats">
+          <thead><tr><th scope="col">Starts with</th><th scope="col">What it is</th><th scope="col">Secret?</th><th scope="col">Good to know</th></tr></thead>
+          <tbody>
+            <tr data-p="sk-ant-"><th scope="row"><code>sk-ant-</code></th><td data-l="What it is">Anthropic (Claude) API key</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Usually starts with <code>sk-ant-api03-</code>. Admin keys start with <code>sk-ant-admin01-</code>.</span></td></tr>
+            <tr data-p="sk-proj-"><th scope="row"><code>sk-proj-</code></th><td data-l="What it is">OpenAI project key</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>The most common OpenAI key.</span></td></tr>
+            <tr data-p="sk-svcacct-"><th scope="row"><code>sk-svcacct-</code></th><td data-l="What it is">OpenAI service account key</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Belongs to a project, not a person.</span></td></tr>
+            <tr data-p="sk-admin-"><th scope="row"><code>sk-admin-</code></th><td data-l="What it is">OpenAI admin key</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Manages the whole organization.</span></td></tr>
+            <tr data-p="sk-or-v1-"><th scope="row"><code>sk-or-v1-</code></th><td data-l="What it is">OpenRouter API key</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Followed by 64 characters, 0 to 9 and a to f.</span></td></tr>
+            <tr data-p="sk-"><th scope="row"><code>sk-</code></th><td data-l="What it is">OpenAI key, older format</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Other AI services use a plain <code>sk-</code> too, so this alone does not prove it.</span></td></tr>
+            <tr data-p="AIza"><th scope="row"><code>AIza</code></th><td data-l="What it is">Google API key</td><td data-l="Secret?" class="">It depends</td><td data-l="Good to know"><span>Used for Maps, Firebase, Gemini and more. Keys in web pages are visible, so restrict them.</span></td></tr>
+            <tr data-p="GOCSPX-"><th scope="row"><code>GOCSPX-</code></th><td data-l="What it is">Google OAuth client secret</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="hf_"><th scope="row"><code>hf_</code></th><td data-l="What it is">Hugging Face access token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="AKIA"><th scope="row"><code>AKIA</code></th><td data-l="What it is">AWS access key ID</td><td data-l="Secret?" class="">Half</td><td data-l="Good to know"><span>The name of a long-term key. The secret part is separate: 40 characters, with no prefix.</span></td></tr>
+            <tr data-p="ASIA"><th scope="row"><code>ASIA</code></th><td data-l="What it is">AWS temporary access key ID</td><td data-l="Secret?" class="">Half</td><td data-l="Good to know"><span>From AWS STS. It expires, and needs a secret and a session token.</span></td></tr>
+            <tr data-p="sk_live_"><th scope="row"><code>sk_live_</code></th><td data-l="What it is">Stripe secret key, live</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Real money.</span></td></tr>
+            <tr data-p="sk_test_"><th scope="row"><code>sk_test_</code></th><td data-l="What it is">Stripe secret key, test</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Test data only, but still replace it if it leaks.</span></td></tr>
+            <tr data-p="rk_live_"><th scope="row"><code>rk_live_</code></th><td data-l="What it is">Stripe restricted key, live</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Limited to the permissions you chose.</span></td></tr>
+            <tr data-p="rk_test_"><th scope="row"><code>rk_test_</code></th><td data-l="What it is">Stripe restricted key, test</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="pk_live_"><th scope="row"><code>pk_live_</code></th><td data-l="What it is">Stripe publishable key, live</td><td data-l="Secret?" class="no">No</td><td data-l="Good to know"><span>Made to be in your web page.</span></td></tr>
+            <tr data-p="pk_test_"><th scope="row"><code>pk_test_</code></th><td data-l="What it is">Stripe publishable key, test</td><td data-l="Secret?" class="no">No</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="whsec_"><th scope="row"><code>whsec_</code></th><td data-l="What it is">Stripe webhook signing secret</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Proves that a webhook came from Stripe. Some other services use the same prefix.</span></td></tr>
+            <tr data-p="ghp_"><th scope="row"><code>ghp_</code></th><td data-l="What it is">GitHub personal access token, classic</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="github_pat_"><th scope="row"><code>github_pat_</code></th><td data-l="What it is">GitHub personal access token, fine-grained</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="gho_"><th scope="row"><code>gho_</code></th><td data-l="What it is">GitHub OAuth access token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="ghu_"><th scope="row"><code>ghu_</code></th><td data-l="What it is">GitHub App user token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="ghs_"><th scope="row"><code>ghs_</code></th><td data-l="What it is">GitHub App installation token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="ghr_"><th scope="row"><code>ghr_</code></th><td data-l="What it is">GitHub App refresh token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="glpat-"><th scope="row"><code>glpat-</code></th><td data-l="What it is">GitLab access token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Personal, project and group tokens.</span></td></tr>
+            <tr data-p="gldt-"><th scope="row"><code>gldt-</code></th><td data-l="What it is">GitLab deploy token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="glrt-"><th scope="row"><code>glrt-</code></th><td data-l="What it is">GitLab runner token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="xoxb-"><th scope="row"><code>xoxb-</code></th><td data-l="What it is">Slack bot token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="xoxp-"><th scope="row"><code>xoxp-</code></th><td data-l="What it is">Slack user token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Acts as that person.</span></td></tr>
+            <tr data-p="xapp-"><th scope="row"><code>xapp-</code></th><td data-l="What it is">Slack app-level token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="https://hooks.slack.com/services/"><th scope="row"><code>https://hooks.slack.com/services/</code></th><td data-l="What it is">Slack webhook address</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Anyone who has it can post to the channel.</span></td></tr>
+            <tr data-p="SG."><th scope="row"><code>SG.</code></th><td data-l="What it is">SendGrid API key</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Three parts with dots between them.</span></td></tr>
+            <tr data-p="npm_"><th scope="row"><code>npm_</code></th><td data-l="What it is">npm access token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="pypi-"><th scope="row"><code>pypi-</code></th><td data-l="What it is">PyPI upload token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="dop_v1_"><th scope="row"><code>dop_v1_</code></th><td data-l="What it is">DigitalOcean personal access token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="shpat_"><th scope="row"><code>shpat_</code></th><td data-l="What it is">Shopify admin access token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="lin_api_"><th scope="row"><code>lin_api_</code></th><td data-l="What it is">Linear API key</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="ATATT3"><th scope="row"><code>ATATT3</code></th><td data-l="What it is">Atlassian API token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>&ndash;</span></td></tr>
+            <tr data-p="dapi"><th scope="row"><code>dapi</code></th><td data-l="What it is">Databricks access token</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Followed by 32 characters, 0 to 9 and a to f.</span></td></tr>
+            <tr data-p="eyJ"><th scope="row"><code>eyJ</code></th><td data-l="What it is">JWT (JSON Web Token)</td><td data-l="Secret?" class="">Yes</td><td data-l="Good to know"><span>Not encrypted: anyone can read what is inside. Has two dots.</span></td></tr>
+            <tr data-p="-----BEGIN"><th scope="row"><code>-----BEGIN</code></th><td data-l="What it is">Private key or certificate</td><td data-l="Secret?" class="">It depends</td><td data-l="Good to know"><span><code>PRIVATE KEY</code> is a secret. <code>CERTIFICATE</code> and <code>PUBLIC KEY</code> are not.</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" style="margin-top:20px">A prefix tells you what a key looks like, not whether it works. Services can change their formats. Checked on 22 December 2026 against the documentation of <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github">GitHub</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">AWS</a>, <a href="https://docs.gitlab.com/security/tokens/">GitLab</a> and <a href="https://docs.slack.dev/authentication/tokens">Slack</a>, and the <a href="https://openrouter.ai/docs/guides/features/guardrails/secret-formats">secret formats list by OpenRouter</a>.</p>
+      </section>
+
+      <section class="block">
+        <h2>Good to know</h2>
+        <div class="facts">
+          <div><h3>Why keys have prefixes</h3><p>So that people and tools can recognize them. GitHub, for example, can stop a push that contains a known kind of key.</p></div>
+          <div><h3>&ldquo;Invalid API key format&rdquo;</h3><p>Usually the key was cut off, has a space or quotes around it, or belongs to another service. Copy it again, and check the start of it here.</p></div>
+          <div><h3>You found a key in public</h3><p>If it is yours, <a href="/leaked-api-key">replace it now</a>. If it is not, tell the owner and do not try it.</p></div>
+          <div><h3>You need to share a file with keys in it</h3><p><a href="/mask">Mask the keys</a> first, or <a href="/har-cleaner">clean a HAR file</a>. Both run in your browser.</p></div>
+        </div>
+      </section>
+      <section class="block pair">
+        <div><h2>Would you spot one on a call?</h2><p class="lead">GhostKey is our desktop app. It covers common API keys in your code editor while you share your screen.</p><div class="row"><a class="btn" href="/">See GhostKey</a><a class="btn quiet" href="/play">Play Spot the Leak</a></div></div>
+        <div class="win"><div class="env">
+          <div data-n="1"><span><i>STRIPE_SECRET_KEY</i>=<s class="mask">{{STRIPE_KEY_1}}</s></span></div>
+          <div data-n="2"><span><i>OPENAI_API_KEY</i>=<s class="mask">{{OPENAI_KEY_1}}</s></span></div>
+          <div data-n="3"><span><i>PORT</i>=4000</span></div>
+        </div><div class="win-bot"><span>What people on the call see, with GhostKey on</span></div></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></span>
+      <nav aria-label="More">
+        <a href="/#free">Free tools</a>
+        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a>
+        <a href="https://apmlabs.dev/changelog/">Changelog</a>
+        <a href="https://apmlabs.dev/umbramail/">UmbraMail</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a>
+        <a href="https://apmlabs.dev/contact/">Feedback</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="/assets/site.js"></script>
+  <script src="/assets/formats.js"></script>
+</body>
+</html>

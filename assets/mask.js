@@ -52,7 +52,7 @@ function restore(text, names) {
 }
 
 if (typeof module !== 'undefined') module.exports = { mask, restore };
-else {
+else if (document.getElementById('in')) {
   const $ = (id) => document.getElementById(id);
   let last = mask('');
   const run = () => {

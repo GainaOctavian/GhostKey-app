@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Hide .env From Claude Code and Cursor</title>
+  <meta name="description" content="Stop AI coding agents from reading your .env file: the exact Claude Code deny rule, the .cursorignore line, what each one misses, and a safer setup." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://ghostkey.apmlabs.dev/hide-env-from-claude-code" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="apple-touch-icon" href="/favicon-192.png" />
+  <meta property="og:site_name" content="GhostKey by APM Labs" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ghostkey.apmlabs.dev/hide-env-from-claude-code" />
+  <meta property="og:title" content="How to Hide .env From Claude Code and Cursor" />
+  <meta property="og:description" content="Stop AI coding agents from reading your .env file: the exact Claude Code deny rule, the .cursorignore line, what each one misses, and a safer setup." />
+  <meta property="og:image" content="https://ghostkey.apmlabs.dev/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to hide .env files from Claude Code and Cursor", "description": "Stop AI coding agents from reading your .env file: the exact Claude Code deny rule, the .cursorignore line, what each one misses, and a safer setup.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://ghostkey.apmlabs.dev/hide-env-from-claude-code", "image": "https://ghostkey.apmlabs.dev/assets/og-card.png", "author": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}, "publisher": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}}
+  </script>
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body class="gk">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
+      <nav id="nav" popover aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">Questions</a>
+        <a href="/play">Game</a>
+        <a class="btn" href="/#install">Install</a>
+      </nav>
+    </header>
+
+    <main id="main" class="prose">
+      <h1>How to hide .env files from Claude Code and Cursor</h1>
+      <p class="lead" style="margin:0 0 16px">In Claude Code, add a <code>Read</code> deny rule for <code>.env</code>. In Cursor, add <code>.env</code> to <code>.cursorignore</code>. Neither is a complete wall, because the agent can also run commands. The sure way is to keep real keys out of the project folder.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <b>On this page</b>
+        <a href="#claude-code">Claude Code</a>
+        <a href="#cursor">Cursor</a>
+        <a href="#gitignore">Does .gitignore help?</a>
+        <a href="#safer">A safer setup</a>
+        <a href="#already-read">If an agent already read a key</a>
+      </nav>
+
+      <h2 id="claude-code">Claude Code</h2>
+      <p>Put this in <code>.claude/settings.json</code> in your project, so that everyone who works on it gets the rule:</p>
+      <pre id="cc-rule">{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}</pre>
+      <div class="row" style="margin:14px 0 22px"><button class="btn quiet small" type="button" data-copy="cc-rule">Copy</button></div>
+      <p>To block <code>.env</code> everywhere on your computer, use <code>Read(//**/.env)</code> in your own settings, <code>~/.claude/settings.json</code>.</p>
+      <p>The second line also blocks <code>.env.example</code>. If the agent should read that one, add <code>"Read(!.env.example)"</code> <em>after</em> the other two, in the same file.</p>
+      <p class="limit">Limit: the rule covers Claude's own file tools, and shell commands it recognizes, such as <code>cat</code>. The <a href="https://code.claude.com/docs/en/permissions">documentation</a> says that some commands can still get through: <code>grep -r</code> over the whole folder, or a script that opens the file itself.</p>
+      <p>On macOS, Linux and WSL2, <a href="https://code.claude.com/docs/en/sandboxing">the sandbox</a> closes most of that gap. The operating system then applies your <code>Read</code> rules to every command that runs inside it. Commands that you allow outside the sandbox are not covered.</p>
+      <p>A <code>.claudeignore</code> file does nothing. Claude Code does not read it, so move its lines into deny rules.</p>
+
+      <h2 id="cursor">Cursor</h2>
+      <p>Create a file named <code>.cursorignore</code> in the top folder of the project. It works like <code>.gitignore</code>:</p>
+      <pre id="cur-rule">.env
+.env.*
+!.env.example</pre>
+      <div class="row" style="margin:14px 0 22px"><button class="btn quiet small" type="button" data-copy="cur-rule">Copy</button></div>
+      <p class="limit">Limit: Cursor's <a href="https://cursor.com/docs/reference/ignore-file">documentation</a> says that terminal commands and MCP tools can still reach ignored files, and that complete protection is not guaranteed. Read a command before you approve it.</p>
+
+      <h2 id="gitignore">Does .gitignore help?</h2>
+      <p>It keeps <code>.env</code> out of your repository, and you need it. It is not a lock: the file is still in the folder, and a program that runs as you can open it.</p>
+
+      <h2 id="safer">A safer setup</h2>
+      <ol>
+        <li><strong>Give the agent keys that do not matter.</strong> Use test keys and a local database in the project's <code>.env</code>. Then a leak costs nothing.</li>
+        <li><strong>Keep production keys somewhere else.</strong> A secret manager can hand them to your app when it starts, so they are never in a file next to your code.</li>
+        <li><strong>Limit each key.</strong> Give it only the permissions it needs, and set a spending limit where the service has one.</li>
+        <li><strong>Commit a <code>.env.example</code></strong> with the names and no values. The agent can see which settings exist without seeing the secrets.</li>
+      </ol>
+      <h3>Test your rule</h3>
+      <p>Put a made-up value in <code>.env</code>, for example <code>TEST_SECRET=blue-elephant</code>, and ask the agent what <code>TEST_SECRET</code> is. If it answers &ldquo;blue-elephant&rdquo;, the rule does not work.</p>
+
+      <h2 id="already-read">If an agent already read a key</h2>
+      <p>The value was sent to the AI provider as part of the conversation, and it may be in the chat history on your computer. That is not the same as a public leak, but if the key opens production or money, replace it. <a href="/leaked-api-key">Here is how, in the right order</a>.</p>
+
+      <h2 id="ghostkey">Where GhostKey fits</h2>
+      <p>GhostKey is a desktop app from APM Labs, who also wrote this page. It does <strong>not</strong> stop an agent from reading a file, so use the rules above for that. It covers two other leaks: keys that you paste into an AI chat, which it swaps for names such as <code>{{STRIPE_KEY_1}}</code>, and common keys in your editor while you share your screen. Both are part of the 14-day trial and Personal Pro ($15, one time).</p>
+      <p>To mask one text right now, use the free <a href="/mask">key masker</a>. It runs in your browser.</p>
+      <p class="row"><a class="btn" href="/">See GhostKey</a> <a class="btn quiet" href="/mask">Mask a text, free</a></p>
+      <p class="note">Checked against the Claude Code and Cursor documentation on 22 December 2026.</p>
+    </main>
+
+    <footer class="foot">
+      <span>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></span>
+      <nav aria-label="More">
+        <a href="/#free">Free tools</a>
+        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a>
+        <a href="https://apmlabs.dev/changelog/">Changelog</a>
+        <a href="https://apmlabs.dev/umbramail/">UmbraMail</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a>
+        <a href="https://apmlabs.dev/contact/">Feedback</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="/assets/site.js"></script>
+  <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
+</body>
+</html>

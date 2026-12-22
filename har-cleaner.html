@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- The browser blocks every connection from this page, and there is no visit counter on it. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <title>HAR File Cleaner: Remove Cookies and Tokens Before You Share</title>
+  <meta name="description" content="Free HAR file sanitizer. Removes cookies, authorization headers, tokens and passwords from a HAR file before you send it to support. Runs in your browser, no upload." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://ghostkey.apmlabs.dev/har-cleaner" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="apple-touch-icon" href="/favicon-192.png" />
+  <meta property="og:site_name" content="GhostKey by APM Labs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ghostkey.apmlabs.dev/har-cleaner" />
+  <meta property="og:title" content="HAR File Cleaner: Remove Cookies and Tokens Before You Share" />
+  <meta property="og:description" content="Free HAR file sanitizer. Removes cookies, authorization headers, tokens and passwords from a HAR file before you send it to support. Runs in your browser, no upload." />
+  <meta property="og:image" content="https://ghostkey.apmlabs.dev/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "HAR File Cleaner", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "url": "https://ghostkey.apmlabs.dev/har-cleaner", "description": "Free HAR file sanitizer. Removes cookies, authorization headers, tokens and passwords from a HAR file before you send it to support. Runs in your browser, no upload.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}}
+  </script>
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <style>.cleaner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; } .drop { position: relative; display: block; border: 2px dashed #6b6b76; border-radius: 14px; padding: 40px 24px; text-align: center; cursor: pointer; color: var(--text); font-weight: 650; } .drop span { display: block; color: var(--muted); font-weight: 400; font-size: 16px; } .drop:hover, .drop.drag { border-color: var(--accent); background: var(--surface); } .drop:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; } .drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; } #status { color: var(--text); font-size: 21px; font-weight: 650; line-height: 1.35; } #found { margin-top: 16px; } @media (max-width: 800px) { .cleaner { grid-template-columns: minmax(0, 1fr); } }</style>
+</head>
+<body class="gk">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
+      <nav id="nav" popover aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">Questions</a>
+        <a href="/play">Game</a>
+        <a class="btn" href="/#install">Install</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <h1>Clean a HAR file before you send it</h1>
+        <p class="lead">A HAR file is a recording of your browser's network traffic, often with the cookies that keep you signed in. Open it here, and download a copy without them. Nothing is uploaded.</p>
+      </div>
+      <div class="cleaner">
+        <div>
+          <label class="drop" id="drop">Choose a HAR file, or drop it here<span>.har or .json</span><input id="file" type="file" accept=".har,.json,application/json" /></label>
+          <label class="switch" style="margin-top:20px"><input type="checkbox" id="bodies" checked /><span>Remove page contents too</span></label>
+          <p class="note">Safest. Request and response bodies often hold names, emails and tokens. Turn it off only if support needs to see them: known secrets in them are still removed.</p>
+          <div class="row"><button class="btn quiet small" id="sample" type="button">Show me an example</button></div>
+        </div>
+        <div>
+          <p id="status" role="status">The result shows up here.</p>
+          <ul class="ticks" id="found"></ul>
+          <div class="row"><button class="btn" id="save" type="button" disabled>Download the clean copy</button></div>
+        </div>
+      </div>
+
+      <section class="block">
+        <h2>Good to know</h2>
+        <div class="facts">
+          <div><h3>Why it matters</h3><p>Someone who has your session cookie may be able to use your account without your password. In 2023, attackers took session tokens from HAR files that customers had sent to Okta support.</p></div>
+          <div><h3>What it removes</h3><p>All cookies, sign-in headers, values in links and forms that are named like a token, password, key or session, and known formats such as JWT, AWS, GitHub, Stripe, OpenAI and Slack keys.</p></div>
+          <div><h3>What stays</h3><p>Addresses, status codes, timings and other headers, so support can still see what went wrong. Email addresses, names and IP addresses inside links also stay.</p></div>
+          <div><h3>What it can miss</h3><p>A secret with an unusual name or format. Open the clean copy in a text editor and search for your email and your company name before you send it.</p></div>
+          <div><h3>Does Chrome not do this?</h3><p>By default, Chrome leaves out the <code>Cookie</code>, <code>Set-Cookie</code> and <code>Authorization</code> headers <a href="https://developer.chrome.com/docs/devtools/network/reference">when it saves a HAR file</a>. Tokens in links, forms and page contents are not on that list.</p></div>
+          <div><h3>Already sent one?</h3><p>Sign out of that site on all devices, so the old session stops working, and ask for the file to be deleted. If it held an API key, <a href="/leaked-api-key">replace the key</a>.</p></div>
+          <div><h3>Nothing is sent</h3><p>This page tells your browser to block every connection (<code>connect-src 'none'</code>), and it does not count visits. Load it, go offline, and it still works.</p></div>
+        </div>
+        <p style="margin-top:28px">Sharing a log or a config instead? <a href="/mask">Mask the keys in any text</a>.</p>
+      </section>
+      <section class="block pair">
+        <div><h2>And on a call?</h2><p class="lead">GhostKey is our desktop app. It covers common API keys in your code editor while you share your screen.</p><div class="row"><a class="btn" href="/">See GhostKey</a><a class="btn quiet" href="/play">Play Spot the Leak</a></div></div>
+        <div class="win"><div class="env">
+          <div data-n="1"><span><i>STRIPE_SECRET_KEY</i>=<s class="mask">{{STRIPE_KEY_1}}</s></span></div>
+          <div data-n="2"><span><i>OPENAI_API_KEY</i>=<s class="mask">{{OPENAI_KEY_1}}</s></span></div>
+          <div data-n="3"><span><i>PORT</i>=4000</span></div>
+        </div><div class="win-bot"><span>What people on the call see, with GhostKey on</span></div></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></span>
+      <nav aria-label="More">
+        <a href="/#free">Free tools</a>
+        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a>
+        <a href="https://apmlabs.dev/changelog/">Changelog</a>
+        <a href="https://apmlabs.dev/umbramail/">UmbraMail</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a>
+        <a href="https://apmlabs.dev/contact/">Feedback</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="/assets/site.js"></script>
+  <script src="/assets/mask.js"></script>
+  <script src="/assets/har.js"></script>
+</body>
+</html>

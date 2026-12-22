@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leaked an API Key? What to Do in the First 10 Minutes</title>
+  <meta name="description" content="You pushed, pasted or showed an API key. What to do now, in order, for OpenAI, Anthropic, Stripe, AWS, GitHub, Google and Slack, and why deleting the commit is not enough." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://ghostkey.apmlabs.dev/leaked-api-key" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="apple-touch-icon" href="/favicon-192.png" />
+  <meta property="og:site_name" content="GhostKey by APM Labs" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ghostkey.apmlabs.dev/leaked-api-key" />
+  <meta property="og:title" content="Leaked an API Key? What to Do in the First 10 Minutes" />
+  <meta property="og:description" content="You pushed, pasted or showed an API key. What to do now, in order, for OpenAI, Anthropic, Stripe, AWS, GitHub, Google and Slack, and why deleting the commit is not enough." />
+  <meta property="og:image" content="https://ghostkey.apmlabs.dev/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "What to do when you leak an API key", "description": "You pushed, pasted or showed an API key. What to do now, in order, for OpenAI, Anthropic, Stripe, AWS, GitHub, Google and Slack, and why deleting the commit is not enough.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://ghostkey.apmlabs.dev/leaked-api-key", "image": "https://ghostkey.apmlabs.dev/assets/og-card.png", "author": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}, "publisher": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}}
+  </script>
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body class="gk">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
+      <nav id="nav" popover aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">Questions</a>
+        <a href="/play">Game</a>
+        <a class="btn" href="/#install">Install</a>
+      </nav>
+    </header>
+
+    <main id="main" class="prose">
+      <h1>You leaked an API key. Do this now.</h1>
+      <p class="lead" style="margin:0 0 16px">Turn the key off at the service that made it. Do that first, before you delete the commit, the message or the video. A key that no longer works cannot hurt you, wherever the copies are.</p>
+
+      <h2 id="now">The first 10 minutes</h2>
+      <ol>
+        <li><strong>Decide: revoke or replace.</strong> If the key can spend money or open customer data, revoke it now and accept a short outage. If not, make a new key, update your app, then revoke the old one.</li>
+        <li><strong>Make the new key smaller.</strong> Give it only the permissions it needs, and an end date if the service offers one.</li>
+        <li><strong>Look at the usage and the logs.</strong> Look for requests, places or costs that you do not recognize, from the moment of the leak until now.</li>
+        <li><strong>Look for things it left behind.</strong> With an AWS or GitHub key, someone could have made new users, keys or servers. Revoking your key does not remove those.</li>
+        <li><strong>Then clean up the copies.</strong> Delete the message, cut the video, fix the code.</li>
+      </ol>
+
+      <h2 id="where">Where to turn it off</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th scope="col">Service</th><th scope="col">Open</th><th scope="col">Check after</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">OpenAI</th><td data-l="Open"><a href="https://platform.openai.com/api-keys">API keys</a></td><td data-l="Check after">Usage and costs</td></tr>
+          <tr><th scope="row">Anthropic (Claude)</th><td data-l="Open"><a href="https://platform.claude.com/settings/keys">API keys</a></td><td data-l="Check after">Usage and costs</td></tr>
+          <tr><th scope="row">Stripe</th><td data-l="Open"><a href="https://dashboard.stripe.com/apikeys">API keys</a></td><td data-l="Check after">Request logs, refunds and payouts</td></tr>
+          <tr><th scope="row">AWS</th><td data-l="Open"><span><a href="https://console.aws.amazon.com/iam/">IAM</a>, then the user, then security credentials</span></td><td data-l="Check after">CloudTrail, new users and keys, servers in every region</td></tr>
+          <tr><th scope="row">GitHub</th><td data-l="Open"><a href="https://github.com/settings/tokens">Personal access tokens</a></td><td data-l="Check after">Security log, new deploy keys</td></tr>
+          <tr><th scope="row">Google Cloud</th><td data-l="Open"><a href="https://console.cloud.google.com/apis/credentials">Credentials</a></td><td data-l="Check after">Billing, and the limits on the key</td></tr>
+          <tr><th scope="row">Slack</th><td data-l="Open"><a href="https://api.slack.com/apps">Your apps</a></td><td data-l="Check after">Messages sent by the app</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:18px">Not sure which service it is from? <a href="/api-key-formats">Look up the first characters</a>.</p>
+
+      <h2 id="git">If you pushed it to GitHub</h2>
+      <p>A new commit that removes the key is not enough, because the old commit still has it. Making the repository private does not help either: someone may already have a copy.</p>
+      <p>So revoke the key. After that, you generally do not need to rewrite the history, <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">says GitHub</a>. Rewriting is for things that you cannot revoke, such as personal data.</p>
+      <p>To stop the next one, turn on <a href="https://docs.github.com/en/code-security/concepts/secret-security/push-protection">push protection</a>. It blocks a push that contains a known kind of key.</p>
+
+      <h2 id="call">If you showed it on a call or in a video</h2>
+      <p>One clear frame is enough to read it, and calls are often recorded. Treat it like a public leak: revoke first, then cut or blur that part. Here is <a href="/hide-env-while-screen-sharing">how to hide .env files before you share your screen</a>.</p>
+
+      <h2 id="chat">If you pasted it into an AI chat, Slack or a ticket</h2>
+      <p>Fewer people can see it, but you do not control how long it is kept, and deleting the message may not delete every copy. Replace the key. Next time, <a href="/mask">mask the text first</a>, or <a href="/har-cleaner">clean the HAR file</a>. Both tools are free and run in your browser.</p>
+
+      <h2 id="test">Does a test key matter?</h2>
+      <p>Less, but replace it too. It takes a minute, and test accounts sometimes hold real names and emails.</p>
+
+      <h2 id="ghostkey">Stop the next one on your screen</h2>
+      <p>GhostKey is a desktop app from APM Labs, who also wrote this page. While you share your screen, it covers ten common kinds of secrets in your code editor. It also masks the ones that you paste into Slack or an AI chat. It does not scan repositories and cannot undo a leak. There is a 14-day trial, then $15 once, or a smaller free version.</p>
+      <p class="row"><a class="btn" href="/">See GhostKey</a> <a class="btn quiet" href="/play">Play Spot the Leak</a></p>
+    </main>
+
+    <footer class="foot">
+      <span>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></span>
+      <nav aria-label="More">
+        <a href="/#free">Free tools</a>
+        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a>
+        <a href="https://apmlabs.dev/changelog/">Changelog</a>
+        <a href="https://apmlabs.dev/umbramail/">UmbraMail</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a>
+        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a>
+        <a href="https://apmlabs.dev/contact/">Feedback</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="/assets/site.js"></script>
+  <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
+</body>
+</html>
