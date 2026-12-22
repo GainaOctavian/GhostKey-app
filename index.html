@@ -113,7 +113,7 @@
   <style>
     html:not(.win) .only-win, html:not(.mob) .only-mob, html.win .not-win, html.mob .not-mob { display: none !important; }
     @media (min-width: 961px) { .hero { align-items: start; } .hero > div:first-child { padding-top: 24px; } }
-    #terms { margin-top: 16px; } .next { margin: 20px 0 0 22px; color: var(--text); } .next li { padding: 4px 0; } .next li::marker { color: var(--accent); font-weight: 700; }
+    #terms { margin-top: 12px; } #unsigned { margin-top: 16px; } #unsigned b { color: var(--text); } .warn h4 { font-size: 19px; color: var(--text); } .next { margin: 20px 0 0 22px; color: var(--text); } .next li { padding: 4px 0; } .next li::marker { color: var(--accent); font-weight: 700; }
     .mail-chat { padding: 20px; background: #1e1f29; font-size: 16px; } .mail-chat p { margin: 0; padding: 12px 0; } .mail-chat b { display: block; color: var(--accent); font-size: 15px; } .mail-chat code { background: none; padding: 0; } .mail-chat s { text-decoration: none; }
     .tiers { display: grid; grid-template-columns: 1fr 1.25fr 1fr; margin-top: 36px; }
     .tiers > div { padding: 32px; border: 1px solid var(--line); margin: 20px 0; display: flex; flex-direction: column; } .tiers > :first-child { border-right: 0; border-radius: 16px 0 0 16px; } .tiers > :last-child { border-left: 0; border-radius: 0 16px 16px 0; }
@@ -153,9 +153,10 @@
           </div>
           <ol class="next" id="next" role="status" hidden>
             <li>Unzip the file from your Downloads folder.</li>
-            <li>Open <b>ghostkey.exe</b>. The app is not signed yet, so if Windows warns you, choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;. To check the file first, see the <a href="https://www.virustotal.com/gui/file/17817617afb699aea273b0dd6a26094b2cfd12de9a364af8bccdfedd438437b9" target="_blank" rel="noopener">VirusTotal scan</a> and the <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest" target="_blank" rel="noopener">checksums</a>.</li>
+            <li>Open <b>ghostkey.exe</b>. The app is not signed yet, so if Windows warns you, choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;. <a href="#windows-warning">See the steps</a>, or how to check the file first.</li>
             <li>In Settings, open IDE Companions and click your editor.</li>
           </ol>
+          <p class="note not-mob" id="unsigned"><b>Good to know:</b> the Windows file is not signed yet, so Windows may show a warning. Choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;. <a href="#windows-warning">See the steps</a></p>
           <p class="note" id="terms">14 days with everything, no account. Then $15 once, or a free version that masks what you copy, without the editor cover. Works offline on Windows, with early builds for macOS and Linux.</p>
         </div>
 
@@ -165,8 +166,8 @@
             <div class="env">
               <div class="tabbar"><span>.env.production</span><span>server.js</span></div>
               <div data-n="1"><span><i>NODE_ENV</i>=production</span></div>
-              <div data-n="2"><span><i>STRIPE_SECRET_KEY</i>=<s class="on mask">{{STRIPE_KEY_1}}</s><s class="off key">sk_live_51NxYzQ9aBcD</s></span></div>
-              <div data-n="3"><span><i>OPENAI_API_KEY</i>=<s class="on mask">{{OPENAI_KEY_1}}</s><s class="off key">sk-proj-8vQpR2mTzLw</s></span></div>
+              <div data-n="2"><span><i>STRIPE_SECRET_KEY</i>=<s class="on mask">{{STRIPE_KEY_1}}</s><s class="off key">sk_live_51NxYzQ9a…</s></span></div>
+              <div data-n="3"><span><i>OPENAI_API_KEY</i>=<s class="on mask">{{OPENAI_KEY_1}}</s><s class="off key">sk-proj-8vQpR2mT…</s></span></div>
               <div data-n="4"><span><i>PORT</i>=4000</span></div>
               <div data-n="5"><span><i>DATABASE_URL</i>=<s class="on mask">{{DB_URL_1}}</s><s class="off key">postgres://app:p9xK7v@db</s></span></div>
               <div data-n="6"><span><i>LOG_LEVEL</i>=info</span></div>
@@ -246,8 +247,18 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           <div>
             <h3>Windows</h3>
             <div>
-              <p>Unzip the download and open <code>ghostkey.exe</code>. It is one file, with no installer. The app is not signed yet, so Windows may show a warning: choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;.</p>
+              <p>Unzip the download and open <code>ghostkey.exe</code>. It is one file, with no installer.</p>
               <p style="margin-top:12px"><a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download ghostkey-windows-x64.zip</a></p>
+              <div class="warn" id="windows-warning">
+                <h4>If Windows shows a warning</h4>
+                <p>GhostKey is not signed yet, so Windows does not know who made it, and says so the first time you open it. This is a normal warning for unsigned apps. It does not mean that Windows found a virus.</p>
+                <ol>
+                  <li><svg viewBox="0 0 320 180" aria-hidden="true" font-family="Onest, sans-serif"><rect x="1" y="1" width="318" height="178" rx="10" fill="#1c1c22" stroke="#5b5b68" stroke-width="2"/><rect x="22" y="24" width="150" height="12" rx="6" fill="#b4b4bf"/><rect x="22" y="52" width="250" height="8" rx="4" fill="#4a4a56"/><rect x="22" y="68" width="210" height="8" rx="4" fill="#4a4a56"/><text x="22" y="105" font-size="15" font-weight="700" fill="#fff" text-decoration="underline">More info</text><rect x="13" y="84" width="89" height="32" rx="16" fill="none" stroke="#f97316" stroke-width="3"/><rect x="214" y="136" width="84" height="28" rx="6" fill="#33333d"/></svg><b>1. Click &ldquo;More info&rdquo;.</b> The button to open the app is hidden until you do.</li>
+                  <li><svg viewBox="0 0 320 180" aria-hidden="true" font-family="Onest, sans-serif"><rect x="1" y="1" width="318" height="178" rx="10" fill="#1c1c22" stroke="#5b5b68" stroke-width="2"/><rect x="22" y="24" width="150" height="12" rx="6" fill="#b4b4bf"/><rect x="22" y="52" width="250" height="8" rx="4" fill="#4a4a56"/><text x="22" y="88" font-size="13" fill="#c9c9d1">App: <tspan fill="#fff" font-weight="700">ghostkey.exe</tspan></text><text x="22" y="108" font-size="13" fill="#c9c9d1">Publisher: unknown</text><rect x="96" y="134" width="106" height="30" rx="6" fill="#33333d"/><text x="149" y="154" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Run anyway</text><rect x="90" y="128" width="118" height="42" rx="12" fill="none" stroke="#f97316" stroke-width="3"/><rect x="214" y="134" width="84" height="30" rx="6" fill="#33333d"/></svg><b>2. Check the name, then click &ldquo;Run anyway&rdquo;.</b> The app should be ghostkey.exe.</li>
+                </ol>
+                <p class="note">These are drawings, so your screen looks a little different. On a work computer the second button can be missing: ask your IT team.</p>
+                <p><b>Want to check the file first?</b> Run <code>Get-FileHash ghostkey-windows-x64.zip</code> in PowerShell and compare the result with <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA256SUMS.txt</a> on the download page, or open its <a href="https://www.virustotal.com/gui/file/17817617afb699aea273b0dd6a26094b2cfd12de9a364af8bccdfedd438437b9" target="_blank" rel="noopener">VirusTotal scan</a>. If Windows names a specific threat, do not open the file, and <a href="mailto:support@apmlabs.dev">write to us</a>.</p>
+              </div>
             </div>
           </div>
           <div>
@@ -392,7 +403,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
     }
 
     // After the download click, the next steps take the place of the small print.
-    document.getElementById('get').addEventListener('click', () => { document.getElementById('next').hidden = false; document.getElementById('terms').hidden = true; });
+    document.getElementById('get').addEventListener('click', () => { document.getElementById('next').hidden = false; document.getElementById('terms').hidden = document.getElementById('unsigned').hidden = true; });
 
     const snippets = {
       win: document.getElementById('proof-code').textContent,

@@ -2,7 +2,7 @@
 @font-face { font-family: Onest; src: url(/assets/onest.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   --bg: #09090b; --surface: #141418; --raised: #1c1c22; --line: #2a2a32; --line-strong: #44444f;
-  --text: #fff; --body: #c9c9d1; --muted: #a1a1aa;
+  --text: #fff; --body: #c9c9d1; --muted: #b4b4bf;
   --violet: #8b5cf6; --violet-soft: #b9a2ff; --orange: #f97316; --orange-soft: #ffa15c; --green: #4ade80; --red: #ff6b81;
   --accent: var(--violet-soft); --fill: #7a45f0; --on-fill: #fff;
   --sans: Onest, "Segoe UI", system-ui, sans-serif;
@@ -28,7 +28,7 @@ h1 { font-size: clamp(38px, 5.4vw, 68px); font-weight: 800; line-height: 1.02; l
 h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 750; }
 h3 { font-size: 21px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; }
 .lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; max-width: 34em; margin-top: 24px; text-wrap: pretty; }
-.note { font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 40em; }
+.note { font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 40em; }
 code, kbd, pre { font-family: var(--mono); font-size: .88em; }
 code, kbd { color: var(--text); background: var(--raised); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
 pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; overflow-x: auto; color: var(--body); line-height: 1.65; font-size: 14px; }
@@ -138,7 +138,7 @@ input[type=range] { width: 100%; height: 28px; accent-color: var(--fill); }
   .facts > div { grid-template-columns: minmax(0, 1fr); } .row .btn { width: 100%; } .block { margin-top: 76px; }
   .call .stage { grid-template-columns: minmax(0, 1fr); } .faces { grid-template-columns: repeat(4, 1fr); } .env { font-size: 12px; } .band { padding: 52px 0; } pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; } .env > div[data-n] { gap: 6px; } .env > div[data-n]::before { width: 16px; }
   .split .grip { left: calc(var(--x) - 4%); } .split .dark { clip-path: polygon(calc(var(--x) + 5%) 0, 100% 0, 100% 100%, calc(var(--x) - 5%) 100%); } .split .edge { clip-path: polygon(calc(var(--x) + 4.4%) 0, calc(var(--x) + 5.6%) 0, calc(var(--x) - 4.4%) 100%, calc(var(--x) - 5.6%) 100%); }
-  table.stack { min-width: 0; } .stack thead { display: none; } .stack tr { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); } .stack th, .stack td { display: block; border: 0; padding: 0 0 4px; } .stack td { display: grid; grid-template-columns: 92px 1fr; } .stack td::before { content: attr(data-l); color: var(--muted); }
+  table.stack { min-width: 0; } .stack thead { display: none; } .stack tr { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); } .stack th, .stack td { display: block; border: 0; padding: 0 0 4px; } .stack td { display: grid; grid-template-columns: var(--label, 92px) 1fr; } .stack td::before { content: attr(data-l); color: var(--muted); }
   .faq details p { padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
@@ -158,3 +158,8 @@ input[type=range] { width: 100%; height: 28px; accent-color: var(--fill); }
 /* Guides: contents list, beside the text when there is room */
 .toc { margin: 28px 0; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); } .toc b { display: block; margin-bottom: 6px; color: var(--text); } .toc a { display: block; padding: 8px 0; color: var(--body); text-decoration: none; } .toc a:hover { color: var(--text); text-decoration: underline; }
 @media (min-width: 1160px) { .toc { float: right; position: sticky; top: 32px; width: 290px; margin: 0 -400px 0 0; padding: 4px 0 4px 24px; border: 0; border-left: 1px solid var(--line-strong); font-size: 16px; } }
+
+/* Drawn steps for the Windows warning */
+.warn { margin-top: 24px; padding: 24px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; } .warn p { margin-top: 10px; }
+.warn ol { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; } .warn li > svg { width: 100%; height: auto; margin-bottom: 12px; } .warn li b { color: var(--text); }
+@media (max-width: 600px) { .warn { padding: 20px 18px; } .warn ol { grid-template-columns: minmax(0, 1fr); } }

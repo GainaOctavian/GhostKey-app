@@ -24,6 +24,10 @@
   </script>
   <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
+  <style>
+    .twin { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; } .twin .env { font-size: 13px; } .twin figcaption { margin-top: 8px; font-size: 16px; color: var(--muted); }
+    @media (max-width: 700px) { .twin { grid-template-columns: minmax(0, 1fr); } }
+  </style>
 </head>
 <body class="gk">
   <a class="skip" href="/#main">Skip to content</a>
@@ -43,6 +47,11 @@
     <main id="main" class="prose">
       <h1>How to hide .env files and API keys while screen sharing in VS Code</h1>
       <p class="lead" style="margin:0 0 16px">Before you share, close every tab that holds a secret, share only the window you need, and demo from a project that contains placeholder values. No VS Code setting can promise that a key on your disk will never appear on screen. If one was already shown, rotate it.</p>
+
+      <div class="twin">
+        <figure><div class="win"><div class="env"><div data-n="1"><span><i>STRIPE_SECRET_KEY</i>=<s class="key">sk_live_51NxYzQ9a…</s></span></div><div data-n="2"><span><i>PORT</i>=4000</span></div></div></div><figcaption>What the call sees when the tab is open</figcaption></figure>
+        <figure><div class="win"><div class="env"><div data-n="1"><span><i>STRIPE_SECRET_KEY</i>=<s class="mask">{{STRIPE_KEY_1}}</s></span></div><div data-n="2"><span><i>PORT</i>=4000</span></div></div></div><figcaption>What it sees when the value is covered</figcaption></figure>
+      </div>
 
       <nav class="toc" aria-label="On this page">
         <b>On this page</b>
