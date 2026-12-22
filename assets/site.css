@@ -40,6 +40,8 @@ pre code { background: none; padding: 0; font-size: inherit; color: inherit; ove
 .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line-strong); }
 .id { display: flex; align-items: center; gap: 12px; } .by { color: var(--muted); font-size: 15px; text-decoration: none; padding: 10px 0; }
 .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; font-size: 16px; font-weight: 500; }
+.btn.menu { display: none; }
+.top nav[popover] { position: static; inset: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; width: auto; height: auto; overflow: visible; }
 .top nav a { color: var(--body); text-decoration: none; padding: 9px 0; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--text); }
 .top nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 7px; }
@@ -132,11 +134,27 @@ input[type=range] { width: 100%; height: 28px; accent-color: var(--fill); }
   .hero { padding-top: 28px; } .block { margin-top: 88px; }
 }
 @media (max-width: 600px) {
-  body { font-size: 16.5px; } .pair { margin-top: 56px; gap: 24px; } .wrap { padding: 0 20px; } .top { padding: 10px 0; } .top nav { gap: 0 20px; } .top nav .btn { display: none; }
+  body { font-size: 16.5px; } .pair { margin-top: 56px; gap: 24px; } .wrap { padding: 0 20px; } .top { padding: 10px 0; }
   .facts > div { grid-template-columns: minmax(0, 1fr); } .row .btn { width: 100%; } .block { margin-top: 76px; }
-  .call .stage { grid-template-columns: minmax(0, 1fr); } .faces { grid-template-columns: repeat(4, 1fr); } .env { font-size: 13px; } .band { padding: 52px 0; } pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; } .top nav .wide { display: none; } .env > div[data-n] { gap: 10px; } .env > div[data-n]::before { width: 22px; }
+  .call .stage { grid-template-columns: minmax(0, 1fr); } .faces { grid-template-columns: repeat(4, 1fr); } .env { font-size: 12px; } .band { padding: 52px 0; } pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; } .env > div[data-n] { gap: 6px; } .env > div[data-n]::before { width: 14px; }
   .split .grip { left: calc(var(--x) - 4%); } .split .dark { clip-path: polygon(calc(var(--x) + 5%) 0, 100% 0, 100% 100%, calc(var(--x) - 5%) 100%); } .split .edge { clip-path: polygon(calc(var(--x) + 4.4%) 0, calc(var(--x) + 5.6%) 0, calc(var(--x) - 4.4%) 100%, calc(var(--x) - 5.6%) 100%); }
   table.stack { min-width: 0; } .stack thead { display: none; } .stack tr { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); } .stack th, .stack td { display: block; border: 0; padding: 0 0 4px; } .stack td { display: grid; grid-template-columns: 92px 1fr; } .stack td::before { content: attr(data-l); color: var(--muted); }
   .faq details p { padding-right: 0; } .video > span { font-size: 16px; padding: 12px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Phones: the links open from a Menu button. Browsers without popover keep the plain list. */
+@supports selector(:popover-open) {
+  @media (max-width: 600px) {
+    .btn.menu { display: inline-flex; min-height: 44px; padding: 8px 18px; }
+    .top { flex-wrap: nowrap; }
+    .top nav[popover]:not(:popover-open) { display: none; }
+    .top nav[popover]:popover-open { position: fixed; inset: 70px 12px auto; display: grid; padding: 10px 20px 20px; background: #1c1c21; border: 1px solid var(--line-strong); border-radius: 16px; font-size: 19px; }
+    .top nav a { padding: 13px 0; } .top nav a:not(.btn) { border-bottom: 1px solid var(--line); } .top nav .btn { margin-top: 16px; padding: 13px; font-size: 17px; }
+    .top nav::backdrop { background: rgb(0 0 0 / .6); }
+  }
+}
+
+/* Guides: contents list, beside the text when there is room */
+.toc { margin: 28px 0; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); } .toc b { display: block; margin-bottom: 6px; color: var(--text); } .toc a { display: block; padding: 8px 0; color: var(--body); text-decoration: none; } .toc a:hover { color: var(--text); text-decoration: underline; }
+@media (min-width: 1160px) { .toc { float: right; position: sticky; top: 32px; width: 290px; margin: 0 -400px 0 0; padding: 4px 0 4px 24px; border: 0; border-left: 1px solid var(--line-strong); font-size: 16px; } }

@@ -129,10 +129,11 @@
   <div class="wrap">
     <header class="top">
       <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
-      <nav aria-label="Main">
+      <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
+      <nav id="nav" popover aria-label="Main">
         <a href="#how">How it works</a>
         <a href="#pricing">Pricing</a>
-        <a class="wide" href="#faq">Questions</a>
+        <a href="#faq">Questions</a>
         <a href="/play">Game</a>
         <a class="btn" href="#install">Install</a>
       </nav>
@@ -151,10 +152,10 @@
           </div>
           <ol class="next" id="next" role="status" hidden>
             <li>Unzip the file from your Downloads folder.</li>
-            <li>Open <b>ghostkey.exe</b>. The app is not signed yet, so if Windows warns you, choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;.</li>
+            <li>Open <b>ghostkey.exe</b>. The app is not signed yet, so if Windows warns you, choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;. To check the file first, see the <a href="https://www.virustotal.com/gui/file/17817617afb699aea273b0dd6a26094b2cfd12de9a364af8bccdfedd438437b9" target="_blank" rel="noopener">VirusTotal scan</a> and the <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest" target="_blank" rel="noopener">checksums</a>.</li>
             <li>In Settings, open IDE Companions and click your editor.</li>
           </ol>
-          <p class="note" id="terms">14 days with everything, no account. Then $15 once, or keep the free version. Works offline on Windows, with early builds for macOS and Linux.</p>
+          <p class="note" id="terms">14 days with everything, no account. Then $15 once, or a free version that masks what you copy, without the editor cover. Works offline on Windows, with early builds for macOS and Linux.</p>
         </div>
 
         <div class="win call">
@@ -163,10 +164,10 @@
             <div class="env">
               <div class="tabbar"><span>.env.production</span><span>server.js</span></div>
               <div data-n="1"><span><i>NODE_ENV</i>=production</span></div>
-              <div data-n="2"><span><i>STRIPE_SECRET_KEY</i>=<s class="on mask">{{STRIPE_KEY_1}}</s><s class="off key">sk_live_51NxYzQ9aBcDeFgH9K2a</s></span></div>
-              <div data-n="3"><span><i>OPENAI_API_KEY</i>=<s class="on mask">{{OPENAI_KEY_1}}</s><s class="off key">sk-proj-8vQpR2mTzLwK9x4fRx</s></span></div>
+              <div data-n="2"><span><i>STRIPE_SECRET_KEY</i>=<s class="on mask">{{STRIPE_KEY_1}}</s><s class="off key">sk_live_51NxYzQ9aBcD</s></span></div>
+              <div data-n="3"><span><i>OPENAI_API_KEY</i>=<s class="on mask">{{OPENAI_KEY_1}}</s><s class="off key">sk-proj-8vQpR2mTzLw</s></span></div>
               <div data-n="4"><span><i>PORT</i>=4000</span></div>
-              <div data-n="5"><span><i>DATABASE_URL</i>=<s class="on mask">{{DB_URL_1}}</s><s class="off key">postgres://admin:p9xK7vQ2@db</s></span></div>
+              <div data-n="5"><span><i>DATABASE_URL</i>=<s class="on mask">{{DB_URL_1}}</s><s class="off key">postgres://app:p9xK7v@db</s></span></div>
               <div data-n="6"><span><i>LOG_LEVEL</i>=info</span></div>
               <div data-n="7"><span><i>REGION</i>=eu-west-1</span></div>
               <div data-n="8"><span><i>CACHE_TTL</i>=300</span></div>
@@ -283,7 +284,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           <div>
             <h3>Free</h3>
             <p class="price">$0</p>
-            <p>What you keep after the trial.</p>
+            <p>What you keep after the trial. It does not cover your editor.</p>
             <ul class="ticks">
               <li>Finds secrets on your clipboard</li>
               <li>Paste them masked with <kbd>Ctrl+Shift+V</kbd></li>

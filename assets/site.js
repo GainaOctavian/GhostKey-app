@@ -17,3 +17,5 @@ document.addEventListener('click', async (e) => {
   }
 });
 document.querySelectorAll('.split input').forEach((r) => r.addEventListener('input', () => r.parentElement.style.setProperty('--x', `${r.value}%`)));
+// A link to a section on the same page closes the phone menu.
+document.getElementById('nav')?.addEventListener('click', (e) => { if (e.target.closest('a') && e.currentTarget.matches('[popover]') && e.currentTarget.hidePopover) try { e.currentTarget.hidePopover(); } catch { /* not open */ } });

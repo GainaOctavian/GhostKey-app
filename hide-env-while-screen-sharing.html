@@ -30,10 +30,11 @@
   <div class="wrap">
     <header class="top">
       <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
-      <nav aria-label="Main">
+      <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
+      <nav id="nav" popover aria-label="Main">
         <a href="/#how">How it works</a>
         <a href="/#pricing">Pricing</a>
-        <a class="wide" href="/#faq">Questions</a>
+        <a href="/#faq">Questions</a>
         <a href="/play">Game</a>
         <a class="btn" href="/#install">Install</a>
       </nav>
@@ -43,7 +44,14 @@
       <h1>How to hide .env files and API keys while screen sharing in VS Code</h1>
       <p class="lead" style="margin:0 0 16px">Before you share, close every tab that holds a secret, share only the window you need, and demo from a project that contains placeholder values. No VS Code setting can promise that a key on your disk will never appear on screen. If one was already shown, rotate it.</p>
 
-      <h2>Free manual methods, and where each one stops</h2>
+      <nav class="toc" aria-label="On this page">
+        <b>On this page</b>
+        <a href="#free-manual-methods-and-where-each-one-stops">Free manual methods, and where each one stops</a>
+        <a href="#if-a-key-was-already-shown">If a key was already shown</a>
+        <a href="#how-ghostkey-does-it-automatically">How GhostKey does it automatically</a>
+      </nav>
+
+      <h2 id="free-manual-methods-and-where-each-one-stops">Free manual methods, and where each one stops</h2>
 
       <h3>1. Share one window, not the whole screen</h3>
       <p>Zoom, Google Meet, Teams and OBS can usually capture a single application window. This keeps your password manager, chat apps and second monitor out of the picture.</p>
@@ -70,7 +78,7 @@
       <p>A message preview can contain a token someone sent you. Turn on your operating system&rsquo;s Do Not Disturb or Focus mode. VS Code has its own <a href="https://code.visualstudio.com/docs/editing/userinterface">Do Not Disturb mode</a> too, which you can switch on from the Notifications area in the Status Bar.</p>
       <p class="limit">Limit: it does nothing about what is already open on screen.</p>
 
-      <h2>If a key was already shown</h2>
+      <h2 id="if-a-key-was-already-shown">If a key was already shown</h2>
       <p>Assume it was copied. A single video frame is enough to read it.</p>
       <ol>
         <li><strong>Rotate it.</strong> Create a new key at the provider, update your app, then revoke the old one. If the key guards production or money, revoke first and accept the short outage.</li>
@@ -78,13 +86,13 @@
         <li><strong>Remove it from the recording.</strong> Cut or blur the section, or take the recording down, and check copies, thumbnails and chat history. This limits further exposure but does not replace rotation.</li>
       </ol>
 
-      <h2>How GhostKey does it automatically</h2>
+      <h2 id="how-ghostkey-does-it-automatically">How GhostKey does it automatically</h2>
       <p>GhostKey is a desktop app from APM Labs, who also wrote this page. On Windows it turns On-Air Shield on by itself when OBS, Zoom or Loom is open, and while Microsoft Teams, Discord or a browser call such as Google Meet uses your microphone. If you join without a microphone, you turn it on with one click. Its local IDE companions then mask live secret values inline in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio and Neovim, without changing a byte of the file on disk. It runs offline and needs no account.</p>
 
       <h3>Its limits</h3>
       <ul>
         <li>The editor shield is part of the 14-day trial and Personal Pro ($15, one time). It is not part of the free tier, which keeps local clipboard secret detection and manual redacted paste.</li>
-        <li>macOS and Linux are early builds. On macOS, clipboard masking and the editor shield work, but global hotkeys, the FOIA Veil and window cloaking are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow and CleanShot X are detected automatically.</li>
+        <li>macOS and Linux are early builds. On macOS, clipboard masking and the editor shield work, but global hotkeys, covering other windows and hiding the GhostKey window are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow and CleanShot X are detected automatically.</li>
         <li>Masking changes what you see, not where the key is stored. It is not a secret manager and does not undo a leak.</li>
         <li>No detector should be trusted blind. Open your own files with the shield on and check them before a live call.</li>
       </ul>
@@ -106,5 +114,6 @@
   </div>
   <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
+  <script src="/assets/site.js"></script>
 </body>
 </html>
