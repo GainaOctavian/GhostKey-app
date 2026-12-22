@@ -147,7 +147,7 @@
       <section class="hero" id="demo">
         <div>
           <h1>Share your screen, not your API keys.</h1>
-          <p class="lead">GhostKey is a desktop app for developers. While you are on a call, it covers common API keys in your code editor so nobody else can read them. It also masks the ones you paste into Slack or an AI chat.</p>
+          <p class="lead">GhostKey is a desktop app for developers. While you are on a call, it covers common API keys in your code editor, so people see a name instead of the key. It also masks the ones you paste into Slack or an AI chat.</p>
           <div class="row">
             <a class="btn not-win not-mob" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download free trial</a>
             <a class="btn only-win" id="get" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download for Windows, free trial</a>
@@ -160,7 +160,7 @@
             <li>In Settings, open IDE Companions and click your editor.</li>
           </ol>
           <p class="note not-mob" id="unsigned"><b>Good to know:</b> the Windows file is not signed yet, so Windows may show a warning. Choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;. <a href="#windows-warning">See the steps</a></p>
-          <p class="note" id="terms">14 days with everything, no account. Then $15 once, or a free version that masks what you copy, without the editor cover. Works offline. Made for Windows, with early builds for macOS and Linux.</p>
+          <p class="note" id="terms">14 days with everything, no account. Then $15 once, or a free version without the automatic parts, where you paste masked with a shortcut on Windows. Works offline. Made for Windows, with early builds for macOS and Linux.</p>
         </div>
 
         <div class="win call">
@@ -248,7 +248,7 @@
           <button type="button" data-os="mac" aria-pressed="false">macOS</button>
           <button type="button" data-os="linux" aria-pressed="false">Linux</button>
         </div>
-        <pre id="proof-code" tabindex="0" style="margin-top:12px"># No output means no network libraries (ws2_32, winhttp, wininet)
+        <pre id="proof-code" tabindex="0" style="margin-top:12px"># No output means that the app does not link these network libraries (ws2_32, winhttp, wininet)
 dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
         <div class="row" style="margin-top:14px">
           <button class="btn quiet small" type="button" data-copy="proof-code">Copy command</button>
@@ -258,7 +258,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
       </section>
 
       <section class="block" id="install">
-        <h2>Install it in a minute</h2>
+        <h2>Install it</h2>
         <div class="facts">
           <div>
             <h3>Windows</h3>
@@ -316,7 +316,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           <div>
             <h3>Free</h3>
             <p class="price">$0</p>
-            <p>What you keep after the trial. It does not cover your editor.</p>
+            <p>What you keep after the trial. It does not cover your editor or mask by itself. On macOS and Linux, masking needs Pro.</p>
             <ul class="ticks">
               <li>Finds secrets on your clipboard</li>
               <li>On Windows, paste them masked with <kbd>Ctrl+Shift+V</kbd></li>
@@ -425,8 +425,8 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
 
     const snippets = {
       win: document.getElementById('proof-code').textContent,
-      mac: '# No output means no network libraries and no open connections\notool -L /Applications/GhostKey.app/Contents/MacOS/ghostkey | grep -iE "network|cfnetwork|curl"\nlsof -i -a -p $(pgrep ghostkey)',
-      linux: '# No output means no network libraries and no open connections\nldd ./ghostkey | grep -iE "curl|ssl|http"\nss -tp | grep ghostkey',
+      mac: '# No output means no linked network libraries and no open connections\notool -L /Applications/GhostKey.app/Contents/MacOS/ghostkey | grep -iE "network|cfnetwork|curl"\nlsof -i -a -p $(pgrep ghostkey)',
+      linux: '# No output means no linked network libraries and no open connections\nldd ./ghostkey | grep -iE "curl|ssl|http"\nss -tp | grep ghostkey',
     };
     document.querySelectorAll('[data-os]').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('[data-os]').forEach((x) => x.setAttribute('aria-pressed', x === b));
