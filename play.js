@@ -8,16 +8,23 @@ let isHard = false, cast = [], els = [], foundCount, startedAt, flashAt, typed, 
 let rounds, round, index, left, points, lives, streak, wrong, results, missed, playing = false, last = 0, chatAt, toastAt;
 
 // Sound. The files are from wyzowl/sfx-kit (CC0).
+// Phone speakers are quiet and lose the bass: play louder, with a heartbeat that they can reproduce.
+const touch = matchMedia("(pointer:coarse)").matches, LOUD = touch ? 2.2 : 1;
 let audio, master, soundOn = true;
 const buffers = {};
 try { soundOn = localStorage.spotTheLeakSound !== "off"; } catch { /* private mode */ }
 function initSound() {
+  if (navigator.audioSession) navigator.audioSession.type = soundOn ? "playback" : "auto"; // iPhone: play even with the silent switch on, there is a Sound button in the page
   if (audio) return audio.resume();
   try { audio = new AudioContext(); } catch { return; }
-  master = audio.createGain(); master.gain.value = soundOn ? 1 : 0; master.connect(audio.createDynamicsCompressor()).connect(audio.destination);
+  master = audio.createGain(); master.gain.value = soundOn ? LOUD : 0; master.connect(audio.createDynamicsCompressor()).connect(audio.destination);
   for (const n of ["join", "next", "chat", "toast", "wrong", "hit", "lost", "tick", "swap", "type", "win", "lose", "up1", "up2", "up3", "up4", "up5", "heart", "rumble"])
-    fetch(`/assets/sfx/${n}.mp3`).then((r) => r.arrayBuffer()).then((b) => audio.decodeAudioData(b)).then((b) => { buffers[n] = b; if (n === "join") sfx("join"); }).catch(() => { /* the game works without sound */ });
+    fetch(`/assets/sfx/${n === "heart" && touch ? "heart-phone" : n}.mp3`).then((r) => r.arrayBuffer()).then((b) => audio.decodeAudioData(b)).then((b) => { buffers[n] = b; if (n === "join") sfx("join"); }).catch(() => { /* the game works without sound */ });
 }
+// Phones pause the sound after a call, a locked screen or another app. The next tap brings it back.
+const wakeSound = () => { if (audio && audio.state !== "running") audio.resume().catch(() => {}); };
+for (const e of ["pointerup", "touchend", "click"]) addEventListener(e, wakeSound, true);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) wakeSound(); });
 function sfx(name, volume = .7, at = 0) {
   if (!buffers[name]) return;
   const s = audio.createBufferSource(), g = audio.createGain();
@@ -143,7 +150,7 @@ function finish(how) {
     lives--; streak = 0; results.push("🟥"); tiles(["shock", "shock", "shock", "sus"]);
     const why = leaked.length ? note : "Nothing leaked on this one. When you are sure, say so.";
     missed.push(why); say(how === "clear" ? "Something did leak. Life lost." : round.clean ? "Too slow. Life lost." : "Too late, everyone saw it. Life lost.", why);
-    sfx("lost"); again($("share"), "lose"); chat(pickOne(cast).name, pickOne(PANIC));
+    sfx("lost"); if (touch) sfx("wrong"); again($("share"), "lose"); chat(pickOne(cast).name, pickOne(PANIC));
   }
   hud(); again($(good ? "pts" : "lives"), "pop");
   $("clear").hidden = true; $("next").textContent = lives && index + 1 < rounds.length ? "Next" : "See my score"; $("next").hidden = false; $("next").focus({ preventScroll: true });
@@ -177,7 +184,7 @@ $("crowd").innerHTML = ["calm", "sus", "shock", "happy"].map((m, i) => portrait(
 $("clear").onclick = () => { if (playing) finish("clear"); };
 $("next").onclick = () => { sfx("next"); if (lives && index + 1 < rounds.length) play(index + 1); else end(); if (phone()) scrollTo(0, 0); };
 const drawSound = () => { $("sound").textContent = `Sound: ${soundOn ? "on" : "off"}`; $("sound").setAttribute("aria-pressed", soundOn); };
-$("sound").onclick = () => { soundOn = !soundOn; if (master) master.gain.value = soundOn ? 1 : 0; try { localStorage.spotTheLeakSound = soundOn ? "on" : "off"; } catch { /* private mode */ } drawSound(); };
+$("sound").onclick = () => { soundOn = !soundOn; if (audio) initSound(); if (master) master.gain.value = soundOn ? LOUD : 0; try { localStorage.spotTheLeakSound = soundOn ? "on" : "off"; } catch { /* private mode */ } drawSound(); };
 drawSound();
 $("shareBtn").onclick = async () => {
   const text = `Spot the Leak${isHard ? " (hard)" : ""}: ${points} points, ${$("rank").textContent}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play`;
