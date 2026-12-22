@@ -62,10 +62,10 @@ pre code { background: none; padding: 0; font-size: inherit; color: inherit; ove
 .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; padding: 52px 0 40px; }
 .page-head { padding: 56px 0 40px; } .page-head h1 { font-size: clamp(36px, 4.6vw, 56px); max-width: 17em; }
 .block { margin-top: 112px; } .block > h2 + .note, .block > h2 + .lead { margin-top: 14px; }
-.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; margin-top: 72px; }
+.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }
 .pair h3 { font-size: 28px; letter-spacing: -.025em; }
 .aside { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 12px 48px; }
-.pair p { margin-top: 14px; }
+.pair p { margin-top: 14px; } .pair > .video { margin-top: 0; }
 .facts { margin-top: 32px; border-top: 1px solid var(--line); }
 .facts > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 8px 48px; padding: 24px 0; border-bottom: 1px solid var(--line); }
 .facts p { max-width: 42em; }
@@ -134,9 +134,9 @@ input[type=range] { width: 100%; height: 28px; accent-color: var(--fill); }
   .hero { padding-top: 28px; } .block { margin-top: 88px; }
 }
 @media (max-width: 600px) {
-  body { font-size: 16.5px; } .by { white-space: nowrap; font-size: 14px; } .id { gap: 8px; } .pair { margin-top: 56px; gap: 24px; } .wrap { padding: 0 20px; } .top { padding: 10px 0; }
+  body { font-size: 16.5px; } .by { white-space: nowrap; font-size: 14px; } .id { gap: 8px; } .pair { margin-top: 48px; padding-top: 32px; gap: 24px; } .wrap { padding: 0 20px; } .top { padding: 10px 0; }
   .facts > div { grid-template-columns: minmax(0, 1fr); } .row .btn { width: 100%; } .block { margin-top: 76px; }
-  .call .stage { grid-template-columns: minmax(0, 1fr); } .faces { grid-template-columns: repeat(4, 1fr); } .env { font-size: 12px; } .band { padding: 52px 0; } pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; } .env > div[data-n] { gap: 6px; } .env > div[data-n]::before { width: 16px; }
+  .call .stage { grid-template-columns: minmax(0, 1fr); } .faces { grid-template-columns: repeat(4, 1fr); } .env { font-size: 12.8px; } .band { padding: 52px 0; } pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; } .env > div[data-n] { gap: 6px; } .env > div[data-n]::before { width: 16px; }
   .split .grip { left: calc(var(--x) - 4%); } .split .dark { clip-path: polygon(calc(var(--x) + 5%) 0, 100% 0, 100% 100%, calc(var(--x) - 5%) 100%); } .split .edge { clip-path: polygon(calc(var(--x) + 4.4%) 0, calc(var(--x) + 5.6%) 0, calc(var(--x) - 4.4%) 100%, calc(var(--x) - 5.6%) 100%); }
   table.stack { min-width: 0; } .stack thead { display: none; } .stack tr { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); } .stack th, .stack td { display: block; border: 0; padding: 0 0 4px; } .stack td { display: grid; grid-template-columns: var(--label, 92px) 1fr; } .stack td::before { content: attr(data-l); color: var(--muted); }
   .faq details p { padding-right: 0; }
@@ -163,3 +163,8 @@ input[type=range] { width: 100%; height: 28px; accent-color: var(--fill); }
 .warn { margin-top: 24px; padding: 24px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; } .warn p { margin-top: 10px; }
 .warn ol { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; } .warn li > svg { width: 100%; height: auto; margin-bottom: 12px; } .warn li b { color: var(--text); }
 @media (max-width: 600px) { .warn { padding: 20px 18px; } .warn ol { grid-template-columns: minmax(0, 1fr); } }
+
+/* Long tables fold on phones */
+.fold > summary { font-size: 28px; font-weight: 700; color: var(--text); cursor: pointer; padding: 8px 0; margin-bottom: 12px; }
+@media (min-width: 601px) { .fold > summary { list-style: none; pointer-events: none; } .fold > summary::-webkit-details-marker { display: none; } }
+@media (max-width: 600px) { .fold > summary { font-size: 22px; } }

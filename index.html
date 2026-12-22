@@ -160,7 +160,7 @@
             <li>In Settings, open IDE Companions and click your editor.</li>
           </ol>
           <p class="note not-mob" id="unsigned"><b>Good to know:</b> the Windows file is not signed yet, so Windows may show a warning. Choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;. <a href="#windows-warning">See the steps</a></p>
-          <p class="note" id="terms">14 days with everything, no account. Then $15 once, or a free version that masks what you copy, without the editor cover. Works offline on Windows, with early builds for macOS and Linux.</p>
+          <p class="note" id="terms">14 days with everything, no account. Then $15 once, or a free version that masks what you copy, without the editor cover. Works offline. Made for Windows, with early builds for macOS and Linux.</p>
         </div>
 
         <div class="win call">
@@ -169,10 +169,10 @@
             <div class="env">
               <div class="tabbar"><span>.env.production</span><span>server.js</span></div>
               <div data-n="1"><span><i>NODE_ENV</i>=production</span></div>
-              <div data-n="2"><span><i>STRIPE_SECRET_KEY</i>=<s class="on mask">{{STRIPE_KEY_1}}</s><s class="off key">sk_live_51NxYzQ9a…</s></span></div>
+              <div data-n="2"><span><i>STRIPE_KEY</i>=<s class="on mask">{{STRIPE_KEY_1}}</s><s class="off key">sk_live_51NxYzQ9a…</s></span></div>
               <div data-n="3"><span><i>OPENAI_API_KEY</i>=<s class="on mask">{{OPENAI_KEY_1}}</s><s class="off key">sk-proj-8vQpR2mT…</s></span></div>
               <div data-n="4"><span><i>PORT</i>=4000</span></div>
-              <div data-n="5"><span><i>DATABASE_URL</i>=<s class="on mask">{{DB_CREDS_1}}</s><s class="off key">postgres://app:p9xK7v@db</s></span></div>
+              <div data-n="5"><span><i>DATABASE_URL</i>=<s class="on mask">{{DB_CREDS_1}}</s><s class="off key">postgres://a:p9xK7v@db</s></span></div>
               <div data-n="6"><span><i>LOG_LEVEL</i>=info</span></div>
               <div data-n="7"><span><i>REGION</i>=eu-west-1</span></div>
               <div data-n="8"><span><i>CACHE_TTL</i>=300</span></div>
@@ -220,7 +220,19 @@
         <div class="pair">
           <div>
             <h3>You close it</h3>
-            <p>Secrets are kept in memory only. They are never written to disk and never sent anywhere, because the app has no network code at all. You can check that yourself, below.</p>
+            <p>GhostKey keeps its copy of your keys in memory only, so closing the app clears it. It never writes them to disk and never sends them anywhere, because it has no network code. Your own files stay as they are.</p>
+            <p>On Windows, <kbd>Ctrl+Shift+Alt+X</kbd> clears everything at once.</p>
+          </div>
+          <div class="win"><div class="mail-chat">
+            <p><b>In memory while it runs</b><s class="mask">{{STRIPE_KEY_1}}</s> <s class="mask">{{OPENAI_KEY_1}}</s></p>
+            <p><b>After you close it</b>Nothing.</p>
+          </div><div class="win-bot"><span>You can check the network part yourself, below.</span></div></div>
+        </div>
+
+        <div class="pair">
+          <div>
+            <h3>Watch the whole day</h3>
+            <p>A call, a paste into chat, and the answer back in the editor, in 80 seconds.</p>
           </div>
           <button class="video" type="button" data-yt="C10N_1oKsnA" data-title="GhostKey demo video"><img src="/assets/ghostkey-video.webp" alt="" width="1120" height="630" loading="lazy" /><span>Watch the 80 second demo</span></button>
         </div>
@@ -282,7 +294,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           </div>
         </div>
 
-        <h3 style="margin-top:56px">What works where</h3>
+        <details class="fold" id="where" open style="margin-top:56px"><summary>What works where</summary>
         <div class="scroll"><table class="stack">
           <thead><tr><th scope="col">Feature</th><th scope="col">Windows</th><th scope="col">macOS</th><th scope="col">Linux</th></tr></thead>
           <tbody>
@@ -293,6 +305,8 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
             <tr><th scope="row">Covers other windows, hides its own</th><td data-l="Windows" class="yes">Yes</td><td data-l="macOS" class="no">Not yet</td><td data-l="Linux" class="no">Not yet</td></tr>
           </tbody>
         </table></div>
+        </details>
+        <script>if (innerWidth <= 600) document.getElementById('where').open = false;</script>
       </section>
 
       <section class="block" id="pricing">
@@ -305,7 +319,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
             <p>What you keep after the trial. It does not cover your editor.</p>
             <ul class="ticks">
               <li>Finds secrets on your clipboard</li>
-              <li>Paste them masked with <kbd>Ctrl+Shift+V</kbd></li>
+              <li>On Windows, paste them masked with <kbd>Ctrl+Shift+V</kbd></li>
               <li>Secrets in memory only, with a quick wipe</li>
             </ul>
             <a class="btn quiet" href="#install">Download</a>
