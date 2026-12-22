@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Spot the Leak: find the secret before the call does | GhostKey</title>
-  <meta name="description" content="A free browser game for developers. Someone is sharing their screen. Find the leaked secret before the call does. New screens every game, no sign-up." />
+  <meta name="description" content="A free browser game for developers. Someone is sharing their screen. Find the leaked secret before the call does. A new daily challenge every day, no sign-up." />
   <meta name="theme-color" content="#07080a" />
   <link rel="canonical" href="https://ghostkey.apmlabs.dev/play" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
@@ -26,7 +26,8 @@
         <h1>Spot the Leak</h1>
         <p>You're on a call. Someone is sharing their screen. Click the secret before everyone else sees it.</p>
         <p id="dare" hidden></p>
-        <div class="row"><button class="btn main" id="start" type="button">Join the call</button><button class="btn" id="startHard" type="button">Hard mode, double points</button></div>
+        <div class="row"><button class="btn main" id="start" type="button">Join the call</button><button class="btn" id="daily" type="button">Daily challenge</button><button class="btn" id="startHard" type="button">Hard mode, double points</button></div>
+        <p id="dailyNote" style="margin-top:16px"></p>
         <p style="font-size:14px;margin-top:20px">10 screens, 3 lives, and less time as you go. Sometimes nothing leaked at all. Every game is different, and every secret is made up.</p>
       </section>
 
@@ -49,6 +50,7 @@
         <p id="best"></p>
         <div id="score"></div>
         <p id="versus" hidden></p>
+        <p id="dailyEnd" hidden></p>
         <h1 id="rank" style="font-size:clamp(30px,7vw,48px)" tabindex="-1"></h1>
         <p id="rankText"></p>
         <div class="grid" id="grid"></div>

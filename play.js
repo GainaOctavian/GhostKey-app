@@ -9,6 +9,17 @@ let isHard = false, cast = [], els = [], foundCount, startedAt, flashAt, typed, 
 const query = new URLSearchParams(location.search), qc = query.get("c") ?? "", qs = query.get("s") ?? "", qh = query.get("h");
 const dare = /^[0-9a-z]{1,7}$/.test(qc) && parseInt(qc, 36) < 2 ** 32 && /^\d{1,5}$/.test(qs) && (qh === null || qh === "1") ? { seed: parseInt(qc, 36), score: +qs, hard: qh === "1" } : null;
 let seed, target; // the seed of this game, and the challenge that it answers
+// The daily challenge: the same 10 screens for everyone, new at midnight UTC. #1 was 22 December 2026.
+// ponytail: the played mark is only in this browser, so clearing it gives a second try. Fine without a leaderboard.
+const today = () => Math.floor((Date.now() - Date.UTC(2026, 11, 22)) / 864e5) + 1;
+let daily = 0, dailyLog = null; // daily: the number of the challenge being played, 0 = a normal game
+try { dailyLog = JSON.parse(localStorage.spotTheLeakDaily ?? "null"); } catch { /* private mode */ }
+const days = (n) => n > 1 ? `, ${n} days in a row` : "";
+function drawDaily() {
+  const n = today(), done = dailyLog?.n === n, hours = Math.ceil((864e5 - Date.now() % 864e5) / 36e5);
+  $("daily").hidden = done; $("daily").textContent = `Daily challenge #${n}`;
+  $("dailyNote").textContent = done ? `Daily challenge #${n}: ${dailyLog.points} points${days(dailyLog.streak)}. A new one in ${hours} hour${hours === 1 ? "" : "s"}.` : "The daily challenge has the same 10 screens for everyone. One try a day.";
+}
 
 let rounds, round, index, left, points, lives, streak, wrong, results, missed, playing = false, last = 0, chatAt, toastAt;
 
@@ -172,6 +183,11 @@ function end() {
   $("best").textContent = `You cleared ${found} of ${rounds.length} screens. Best score: ${best}`; $("rank").textContent = rank; $("rankText").textContent = text;
   $("grid").textContent = results.join("") + "⬛".repeat(rounds.length - results.length);
   $("missed").replaceChildren(...missed.map((m) => { const li = document.createElement("li"); li.textContent = m; return li; }));
+  if (daily && dailyLog?.n !== daily) {
+    dailyLog = { n: daily, points, streak: dailyLog?.n === daily - 1 ? dailyLog.streak + 1 : 1 };
+    try { localStorage.spotTheLeakDaily = JSON.stringify(dailyLog); } catch { /* private mode */ }
+  }
+  $("dailyEnd").hidden = !daily; $("dailyEnd").textContent = daily ? `Daily challenge #${daily}${days(dailyLog.streak)}. Come back tomorrow for the next one.` : "";
   $("versus").hidden = $("retry").hidden = !target;
   if (target) { const by = points - target.score; $("versus").textContent = by > 0 ? `You beat ${target.score} by ${by} point${by > 1 ? "s" : ""}` : by < 0 ? `So close: ${target.score} to beat, you got ${points}` : `A draw at ${target.score}`; }
   show("end"); $("rank").focus({ preventScroll: true }); scrollTo(0, 0);
@@ -181,8 +197,8 @@ function end() {
   requestAnimationFrame(count);
 }
 
-function begin(hardMode, challenge = null) {
-  initSound(); isHard = hardMode; target = challenge; seed = target ? target.seed : Math.random() * 2 ** 32 >>> 0;
+function begin(hardMode, challenge = null, day = 0) {
+  initSound(); isHard = hardMode; target = challenge; daily = day; seed = day ? Math.imul(day, 0x9e3779b1) >>> 0 : target ? target.seed : Math.random() * 2 ** 32 >>> 0;
   rand = mulberry32(seed); rounds = makeGame(isHard); rand = Math.random; points = streak = 0; lives = isHard ? 2 : 3; startedAt = performance.now(); mood = null;
   const used = rounds.map((r) => r.person.name); cast = [...some(["Alex", "Bella", "Chris", "Dora", "Marcus", "Nora"].filter((x) => !used.includes(x)), 3), "HR"].map(makePerson);
   results = []; missed = []; show("game"); play(0); }
@@ -190,6 +206,8 @@ $("again").onclick = () => begin(false);
 $("againHard").onclick = () => begin(true);
 $("retry").onclick = () => begin(target.hard, target);
 $("start").onclick = () => begin(dare?.hard ?? false, dare);
+$("daily").onclick = () => { if (dailyLog?.n === today()) drawDaily(); else begin(false, null, today()); };
+drawDaily();
 $("startHard").onclick = () => begin(!dare?.hard);
 if (dare) {
   $("dare").textContent = `A friend scored ${dare.score}${dare.hard ? " in hard mode" : ""}. Same 10 screens, can you beat it?`; $("dare").hidden = false;
@@ -202,7 +220,7 @@ const drawSound = () => { $("sound").textContent = `Sound: ${soundOn ? "on" : "o
 $("sound").onclick = () => { soundOn = !soundOn; if (audio) initSound(); if (master) master.gain.value = soundOn ? LOUD : 0; try { localStorage.spotTheLeakSound = soundOn ? "on" : "off"; } catch { /* private mode */ } drawSound(); };
 drawSound();
 $("shareBtn").onclick = async () => {
-  const text = `Spot the Leak${isHard ? " (hard)" : ""}: ${points} points, ${$("rank").textContent}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play?c=${seed.toString(36)}&s=${points}${isHard ? "&h=1" : ""}\nSame screens. Can you beat me?`;
+  const text = daily ? `Spot the Leak, daily challenge #${daily}: ${points} points${dailyLog.streak > 1 ? ` 🔥${dailyLog.streak}` : ""}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play\nSame screens for everyone today.` : `Spot the Leak${isHard ? " (hard)" : ""}: ${points} points, ${$("rank").textContent}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play?c=${seed.toString(36)}&s=${points}${isHard ? "&h=1" : ""}\nSame screens. Can you beat me?`;
   try {
     if (navigator.share && matchMedia("(pointer:coarse)").matches) return await navigator.share({ text });
     await navigator.clipboard.writeText(text); $("shareBtn").textContent = "Copied!";
