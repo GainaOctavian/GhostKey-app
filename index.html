@@ -60,7 +60,7 @@
         "name": "GhostKey",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Windows, macOS, Linux",
-        "softwareVersion": "0.2.3",
+        "softwareVersion": "0.3.1",
         "url": "https://ghostkey.apmlabs.dev/",
         "downloadUrl": "https://github.com/apmlabsdev/GhostKey-app/releases/latest",
         "description": "100% offline native Rust clipboard and screen-share secret shield that hides common API keys inside VS Code, Cursor, Windsurf, JetBrains, Visual Studio, and Neovim while On-Air.",
@@ -190,7 +190,7 @@
           <div>
             <h3>You join a call</h3>
             <p>On Windows, GhostKey notices when OBS, Zoom or Loom is open, and when Teams, Discord or a browser call such as Google Meet uses your microphone. It then covers about 30 kinds of secrets in VS Code, Cursor, Windsurf, JetBrains, Visual Studio and Neovim.</p>
-            <p>For example: keys from Stripe, OpenAI, Anthropic, Google and AWS, tokens from GitHub, Slack and npm, database addresses with a password, and values with names like <code>password</code> or <code>token</code>. Emails, card numbers, and passwords that are short or have no digit stay visible, so close that file first. Private key blocks are covered in the VS Code family and JetBrains, not yet in Visual Studio and Neovim.</p>
+            <p>For example: keys from Stripe, OpenAI, Anthropic, Google and AWS, tokens from GitHub, Slack and npm, database addresses with a password, and values with names like <code>password</code> or <code>token</code>. Emails, card numbers, and passwords that are short or have no digit stay visible, so close that file first. Private key blocks are covered in the VS Code family, JetBrains and Neovim, not yet in Visual Studio.</p>
             <p>If you join without a microphone, you turn it on with one click.</p>
           </div>
           <div class="win"><div class="env">
@@ -247,7 +247,7 @@
 dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
         <div class="row" style="margin-top:14px">
           <button class="btn quiet small" type="button" data-copy="proof-code">Copy command</button>
-          <a href="https://www.virustotal.com/gui/file/c64476c38036098206b9de0fcabd531d07f9d4b703720acd687bd323b843139c" target="_blank" rel="noopener">VirusTotal scan of v0.2.3: no detections</a>
+          <a href="https://www.virustotal.com/gui/file/c927c97542420d41b25f631e816202df0ba8d0b47d96cae995d0dff40283b25b" target="_blank" rel="noopener">VirusTotal scan of v0.3.1: no detections</a>
           <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA-256 checksums</a>
         </div>
       </section>
@@ -268,7 +268,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
                   <li><svg viewBox="0 0 320 180" aria-hidden="true" font-family="Onest, sans-serif"><rect x="1" y="1" width="318" height="178" rx="10" fill="#1c1c22" stroke="#5b5b68" stroke-width="2"/><rect x="22" y="24" width="150" height="12" rx="6" fill="#b4b4bf"/><rect x="22" y="52" width="250" height="8" rx="4" fill="#4a4a56"/><text x="22" y="88" font-size="13" fill="#c9c9d1">App: <tspan fill="#fff" font-weight="700">ghostkey.exe</tspan></text><text x="22" y="108" font-size="13" fill="#c9c9d1">Publisher: unknown</text><rect x="96" y="134" width="106" height="30" rx="6" fill="#33333d"/><text x="149" y="154" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Run anyway</text><rect x="90" y="128" width="118" height="42" rx="12" fill="none" stroke="#f97316" stroke-width="3"/><rect x="214" y="134" width="84" height="30" rx="6" fill="#33333d"/></svg><b>2. Check the name, then click &ldquo;Run anyway&rdquo;.</b> The app should be ghostkey.exe.</li>
                 </ol>
                 <p class="note">These are drawings, so your screen looks a little different. On a work computer the second button can be missing: ask your IT team.</p>
-                <p><b>Want to check the file first?</b> Run <code>Get-FileHash ghostkey-windows-x64.zip</code> in PowerShell and compare the result with <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA256SUMS.txt</a> on the download page, or open its <a href="https://www.virustotal.com/gui/file/c64476c38036098206b9de0fcabd531d07f9d4b703720acd687bd323b843139c" target="_blank" rel="noopener">VirusTotal scan</a>. If Windows names a specific threat, do not open the file, and <a href="mailto:support@apmlabs.dev">write to us</a>.</p>
+                <p><b>Want to check the file first?</b> Run <code>Get-FileHash ghostkey-windows-x64.zip</code> in PowerShell and compare the result with <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA256SUMS.txt</a> on the download page, or open its <a href="https://www.virustotal.com/gui/file/c927c97542420d41b25f631e816202df0ba8d0b47d96cae995d0dff40283b25b" target="_blank" rel="noopener">VirusTotal scan</a>. If Windows names a specific threat, do not open the file, and <a href="mailto:support@apmlabs.dev">write to us</a>.</p>
               </div>
             </div>
           </div>
@@ -285,7 +285,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           </div>
           <div>
             <h3>Then, in GhostKey</h3>
-            <p>Open Settings, then IDE Companions, and click your editor. Open a file with a key in it, turn On-Air on, and check that you see a name instead of the key. New versions: Settings has a button that opens the download page, or follow the <a href="https://github.com/apmlabsdev/GhostKey-app/releases.atom">release feed</a>.</p>
+            <p>Open Settings, find Your editors, and click Connect next to yours. Restart the editor, open a file with a key in it, click Go On Air on the Vault page, and check that you see a name instead of the key. New versions: Settings has a button that opens the download page, or follow the <a href="https://github.com/apmlabsdev/GhostKey-app/releases.atom">release feed</a>.</p>
           </div>
         </div>
 
