@@ -39,7 +39,7 @@ lsof -nP -i -a -p $(pgrep ghostkey)
 
 ## Pricing
 - **14-Day Free Pro Trial** (offline, no account required)
-- **Free Shield Forever** after the trial (detection + `Ctrl+Shift+V` redacted paste)
+- **Free Shield Forever** after the trial (detection; on Windows also `Ctrl+Shift+V` redacted paste, the veil over sensitive windows, and hiding its own window)
 - **$15 One-Time Personal Pro** / **$49 Team Pack (5 seats)** — offline Ed25519 license, no subscription
 
 ---

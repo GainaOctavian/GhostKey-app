@@ -160,7 +160,7 @@
             <li>In Settings, open IDE Companions and click your editor.</li>
           </ol>
           <p class="note not-mob" id="unsigned"><b>Good to know:</b> the Windows file is not signed yet, so Windows may show a warning. Choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;. <a href="#windows-warning">See the steps</a></p>
-          <p class="note" id="terms">14 days with everything, no account. Then $15 once, or a free version without the automatic parts, where you paste masked with a shortcut on Windows. Works offline. Made for Windows, with early builds for macOS and Linux.</p>
+          <p class="note" id="terms">14 days with everything, no account. Then $15 once, or a smaller free version: it does not cover the keys in your editor, and on Windows you paste masked with a shortcut. Works offline. Made for Windows, with early builds for macOS and Linux.</p>
         </div>
 
         <div class="win call">
@@ -316,10 +316,11 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           <div>
             <h3>Free</h3>
             <p class="price">$0</p>
-            <p>What you keep after the trial. It does not cover your editor or mask by itself. On macOS and Linux, masking needs Pro.</p>
+            <p>What you keep after the trial. It does not mask by itself, or cover single keys in your editor. On macOS and Linux, masking needs Pro.</p>
             <ul class="ticks">
               <li>Finds secrets on your clipboard</li>
               <li>On Windows, paste them masked with <kbd>Ctrl+Shift+V</kbd></li>
+              <li>On Windows, covers windows with names like <code>.env</code> during calls, and hides its own</li>
               <li>Secrets in memory only, with a quick wipe</li>
             </ul>
             <a class="btn quiet" href="#install">Download</a>
@@ -329,8 +330,8 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
             <p class="price">$15 <small>once</small></p>
             <p>One person, all your machines, every v1.x version.</p>
             <ul class="ticks">
+              <li>Everything in Free</li>
               <li>Covers common keys in your editor during calls</li>
-              <li>Covers other windows, and hides its own</li>
               <li>Puts real values back with <kbd>Ctrl+Alt+V</kbd></li>
               <li>Tells localhost apart from AI and chat tabs</li>
             </ul>
