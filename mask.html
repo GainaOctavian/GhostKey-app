@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- The only connection this page may open is the visit counter. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'" />
+  <!-- The only connections this page may open are the two visit counters. assets/stats.js never reads what is typed or opened here. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://cloudflareinsights.com https://stats.apmlabs.dev; form-action 'none'; base-uri 'none'" />
   <title>Mask API Keys in Text, Logs and Code Before You Paste | GhostKey</title>
   <meta property="og:site_name" content="GhostKey by APM Labs" />
   <meta property="og:type" content="website" />
@@ -72,7 +72,7 @@
       <section class="block">
         <h2>Good to know</h2>
         <div class="facts">
-          <div><h3>What is sent</h3><p>Never your text. We count visits with Cloudflare, without cookies, and your browser blocks every other connection from this page (<code>connect-src</code>). Load it, go offline, and it still works.</p></div>
+          <div><h3>What is sent</h3><p>Never your text. We count visits, reading time and clicks on our links and buttons with Cloudflare, without cookies, and your browser blocks every other connection from this page (<code>connect-src</code>). Load it, go offline, and it still works.</p></div>
           <div><h3>What it finds</h3><p>Stripe, OpenAI, Anthropic, GitHub, GitLab, AWS, Google, Slack, SendGrid, npm and Hugging Face keys, JWTs, private keys, passwords in URLs, and values named like a secret.</p></div>
           <div><h3>What it can miss</h3><p>Keys without a known format or a telling name, customer data, and addresses. Always read the text once yourself.</p></div>
           <div><h3>Without the extra step</h3><p>GhostKey does this for you when you paste, and covers common keys in your editor during calls. <a href="/">See how it works</a>.</p></div>
@@ -95,6 +95,7 @@
   </div>
   <script src="/assets/mask.js"></script>
   <script src="/assets/site.js"></script>
+  <script src="/assets/stats.js" defer></script>
   <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
 </body>

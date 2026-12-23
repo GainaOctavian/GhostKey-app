@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- The only connection this page may open is the visit counter. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'" />
+  <!-- The only connections this page may open are the two visit counters. assets/stats.js never reads what is typed or opened here. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://cloudflareinsights.com https://stats.apmlabs.dev; form-action 'none'; base-uri 'none'" />
   <title>HAR File Cleaner: Remove Cookies and Tokens Before You Share</title>
   <meta name="description" content="Free HAR file sanitizer. Removes cookies, authorization headers, tokens and passwords from a HAR file before you send it to support. Runs in your browser, no upload." />
   <meta name="theme-color" content="#09090b" />
@@ -72,7 +72,7 @@
           <div><h3>What it can miss</h3><p>A secret with an unusual name or format. Open the clean copy in a text editor and search for your email and your company name before you send it.</p></div>
           <div><h3>Does Chrome not do this?</h3><p>By default, Chrome leaves out the <code>Cookie</code>, <code>Set-Cookie</code> and <code>Authorization</code> headers <a href="https://developer.chrome.com/docs/devtools/network/reference">when it saves a HAR file</a>. Tokens in links, forms and page contents are not on that list.</p></div>
           <div><h3>Already sent one?</h3><p>Sign out of that site on all devices, so the old session stops working, and ask for the file to be deleted. If it held an API key, <a href="/leaked-api-key">replace the key</a>.</p></div>
-          <div><h3>What is sent</h3><p>Never your file. We count visits with Cloudflare, without cookies, and your browser blocks every other connection from this page (<code>connect-src</code>). Load it, go offline, and it still works.</p></div>
+          <div><h3>What is sent</h3><p>Never your file. We count visits, reading time and clicks on our links and buttons with Cloudflare, without cookies, and your browser blocks every other connection from this page (<code>connect-src</code>). Load it, go offline, and it still works.</p></div>
         </div>
         <p style="margin-top:28px">Sharing a log or a config instead? <a href="/mask">Mask the keys in any text</a>.</p>
       </section>
@@ -102,6 +102,7 @@
   <script src="/assets/site.js"></script>
   <script src="/assets/mask.js"></script>
   <script src="/assets/har.js"></script>
+  <script src="/assets/stats.js" defer></script>
   <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
 </body>
