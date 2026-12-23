@@ -1,0 +1,62 @@
+@font-face { font-family:Onest; src:url(/assets/onest.woff2) format("woff2"); font-weight:100 900; font-display:swap; }
+* { box-sizing:border-box; margin:0; padding:0; }
+[hidden] { display:none !important; }
+:root { --ink:#22153a; }
+html,body { height:100%; overflow:hidden; }
+body { background:#6fd0ff; color:var(--ink); font:650 40px/1.3 Onest,"Segoe UI",sans-serif; }
+button { font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+:focus-visible { outline:10px solid #3d6bff; outline-offset:4px; }
+#board { position:absolute; left:50%; top:0; width:1080px; height:1600px; transform-origin:0 0; }
+#hills { position:fixed; left:0; bottom:0; width:100%; height:24vh; min-height:120px; }
+header { position:absolute; left:44px; right:44px; top:18px; }
+h1 { font-size:66px; font-weight:900; letter-spacing:-2.5px; line-height:1.1; }
+header p { font-size:41px; font-weight:700; letter-spacing:-.8px; }
+#sound { position:absolute; right:-14px; top:-10px; width:128px; height:128px; background:none; border:0; font-size:58px; }
+
+#room { position:absolute; left:40px; top:158px; width:1000px; height:400px; border:9px solid var(--ink); border-radius:26px; overflow:hidden; background:#6fd0ff; box-shadow:0 0 0 14px #fff,0 0 0 21px var(--ink); }
+#view { display:block; width:100%; height:100%; }
+
+.win { position:absolute; background:#fff; border:7px solid var(--ink); border-radius:24px; box-shadow:0 12px 0 #22153a44; padding:72px 26px 20px; overflow:hidden; text-align:left; }
+.win b { font-weight:850; }
+.win::before { content:""; position:absolute; left:0; right:0; top:0; height:52px; background:var(--bar,#ffd53d); border-bottom:6px solid var(--ink); }
+.win::after { content:""; position:absolute; left:20px; top:14px; width:20px; height:20px; border-radius:50%; background:#ff5d5d; box-shadow:32px 0 #ffb03a,64px 0 #3fc79a; }
+#todo { left:40px; top:592px; width:350px; height:262px; --bar:#ff9fbf; background:#fff3b0; }
+#chat { left:420px; top:592px; width:620px; height:262px; --bar:#a99bff; }
+#cam { position:absolute; left:18px; top:66px; width:210px; height:172px; border:5px solid var(--ink); border-radius:18px; overflow:hidden; background:#ffc845; } #cam svg { display:block; width:100%; height:100%; }
+.msg { position:absolute; left:252px; min-width:130px; height:78px; background:#dfe6ff; border:5px solid var(--ink); border-radius:22px; padding:0 24px 4px; font-weight:850; } #dan1 { top:68px; } #dan2 { top:160px; background:#ffd0d6; font-size:48px; }
+#login { left:40px; top:880px; width:1000px; height:532px; padding:60px 40px 0; --bar:#3d6bff; transition:transform .28s cubic-bezier(.5,0,.9,.5),opacity .28s; transform-origin:50% 100%; }
+#login b { font-size:50px; line-height:1.2; } #login span { display:block; line-height:1.15; }
+.in { display:block; width:100%; height:86px; text-align:left; border:5px solid var(--ink); border-radius:14px; padding:0 22px 4px; margin:2px 0 8px; background:#fff8e6; font-size:46px; font-weight:750; }
+#go { height:82px; background:#3d6bff; color:#fff; border:5px solid var(--ink); border-radius:14px; padding:0 34px 4px; margin-top:6px; } #login em { font-style:normal; color:#c01c34; font-weight:800; margin-left:26px; }
+#login.closed { transform:scale(.05); opacity:0; visibility:hidden; transition:transform .28s cubic-bezier(.5,0,.9,.5),opacity .28s,visibility 0s .28s; }
+
+/* The files stay under the login window until it closes. */
+#files { position:absolute; left:46px; top:886px; width:988px; height:518px; padding:8px; background:#c9eeff; border:7px solid var(--ink); border-radius:24px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+#files button { background:none; border:0; border-radius:24px; font-weight:800; letter-spacing:-.8px; line-height:1.1; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:12px 4px; text-align:center; } #files i { font-style:normal; font-size:120px; line-height:1.2; }
+
+/* The terminal that pops up when you think you are done. */
+#term { left:40px; top:592px; width:1000px; height:820px; padding:64px 12px 0; background:#1d1530; color:#efeaff; --bar:#6b5b95; transform-origin:50% 90%; animation:open .3s cubic-bezier(.2,1.3,.5,1); } @keyframes open { from { transform:scale(.7); opacity:0; } }
+#term button { display:block; width:100%; height:104px; padding:0 18px; text-align:left; background:none; border:0; border-radius:14px; font:600 37px/1.22 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:-.5px; white-space:nowrap; overflow:hidden; }
+#term b { color:#5ee0a0; } #term i { font-style:normal; color:#b9aed8; } #term button.found { background:#17603c !important; }
+
+/* Found so far: one box for each password. The third box drops in later. */
+#sub { height:46px; line-height:44px; white-space:nowrap; } #sub i { display:inline-block; vertical-align:top; width:44px; height:44px; margin-right:10px; border:6px solid var(--ink); border-radius:12px; background:#fff; font:900 32px/31px Onest,sans-serif; text-align:center; } #sub i.ok { background:#4fe08a; } #sub i.new { animation:pop .45s cubic-bezier(.2,1.8,.4,1); } #sub i.more { background:#d0213a; color:#fff; animation:drop .6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { from { transform:scale(2.4); } } @keyframes drop { from { transform:translateY(-160px) rotate(-90deg); } }
+
+/* The false ending, and the shock after it. */
+#stamp { position:absolute; left:110px; top:960px; width:860px; padding:20px 0 34px; text-align:center; background:#4fe08a; border:12px solid var(--ink); border-radius:40px; box-shadow:0 16px 0 var(--ink); font-size:128px; font-weight:900; letter-spacing:-5px; line-height:1.1; rotate:-5deg; animation:stamp .4s cubic-bezier(.2,1.6,.4,1); } @keyframes stamp { from { transform:scale(2.6); opacity:0; } }
+#big { position:absolute; left:40px; top:592px; width:1000px; height:820px; background:#ffc845; border:9px solid var(--ink); border-radius:26px; overflow:hidden; text-align:center; animation:stamp .25s ease-out; } #big svg { display:block; width:100%; height:100%; } #big strong { position:absolute; left:0; right:0; bottom:26px; font-size:118px; font-weight:900; letter-spacing:-4px; line-height:1; color:#fff; -webkit-text-stroke:26px var(--ink); paint-order:stroke fill; }
+#party { pointer-events:none; } #party i { position:absolute; top:-60px; width:26px; height:40px; border:5px solid var(--ink); border-radius:6px; animation:fall 2.6s linear both; } #party.stop i { animation-play-state:paused; } @keyframes fall { to { transform:translateY(1750px) rotate(900deg); } }
+#board.shake > * { animation:no .4s 2; }
+
+button.found { background:#c9f7d8 !important; box-shadow:0 0 0 9px #17a35a !important; }
+button.no { animation:no .35s; } @keyframes no { 25% { translate:-14px 0; } 50% { translate:12px 0; } 75% { translate:-7px 0; } }
+#say { position:absolute; left:40px; right:40px; top:1428px; height:160px; background:var(--ink); color:#fff; border-radius:28px; padding:0 34px; display:flex; flex-direction:column; justify-content:center; line-height:1.2; }
+#say strong { font-size:46px; font-weight:850; color:#ffd53d; letter-spacing:-1px; } #say span { font-size:40px; }
+
+#end { left:40px; top:592px; width:1000px; padding:84px 60px 44px; text-align:center; --bar:#f97316; }
+#end h2 { font-size:92px; font-weight:900; letter-spacing:-4px; line-height:1.1; outline:0; }
+#end p { font-size:44px; margin:14px 0 26px; } #end .small { font-size:38px; font-weight:600; margin:24px 0 0; }
+.btn { display:block; width:100%; height:122px; line-height:104px; border:7px solid var(--ink); border-radius:28px; background:#fff; color:var(--ink); font-size:48px; font-weight:850; text-decoration:none; margin-bottom:18px; }
+.btn.main { background:#f97316; box-shadow:0 9px 0 var(--ink); margin-bottom:28px; }
+@media (prefers-reduced-motion:reduce) { button.no,#board.shake > *,#sub i,#stamp,#big { animation:none !important; } #party { display:none; } #login,#login.closed { transition:none; } #term { animation:none; } }

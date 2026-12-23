@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>He just saw your password. Find both. | GhostKey</title>
+  <meta name="description" content="There are two passwords on this screen. Find both before everyone else sees them. A tiny free browser game." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#6fd0ff" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="stylesheet" href="/saw.css" />
+</head>
+<body>
+  <svg id="hills" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90Q250-50 500 80T1000 50V300H0z" fill="#3fc79a" stroke="#22153a" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M0 190Q280 80 570 200T1000 160V300H0z" fill="#2faa62" stroke="#22153a" stroke-width="5" vector-effect="non-scaling-stroke"/></svg>
+  <!-- Drawn on a 1080 x 1600 board that saw.js scales to the window. -->
+  <main id="board">
+    <header>
+      <h1 id="title">There are 2 passwords here.</h1>
+      <p id="sub">Tap them. Each wrong tap, one more person sees.</p>
+      <button id="sound" type="button" aria-pressed="true" aria-label="Sound">🔊</button>
+    </header>
+
+    <div id="room"><svg id="view" viewBox="0 0 1000 400" role="img" aria-label="A window. Nobody is there yet."></svg></div>
+
+    <section id="desk" aria-label="Dan's screen">
+      <div id="files" inert>
+        <button type="button" data-say="Empty. Too obvious, even for Dan."><i>📄</i>passwords.txt</button>
+        <button type="button" data-say="The .pub half of a key. It's public on purpose."><i>🔑</i>id_rsa.pub</button>
+        <button type="button" data-say="It only lists the names, with no values."><i>📄</i>.env.example</button>
+        <button type="button" data-say="41 photos of the same pigeon."><i>📁</i>pigeon pics</button>
+        <button type="button" data-leak="2"><i>📦</i>backup (pw Tulip-83).zip</button>
+        <button type="button" data-say="The plan is to buy milk."><i>📝</i>secret plan.doc</button>
+      </div>
+
+      <button type="button" class="win" id="todo" data-say="Milk is not a password. Hopefully."><b>To do</b><br /><s>buy milk</s><br />call mum</button>
+
+      <div class="win" id="chat">
+        <button type="button" id="cam" aria-label="The man on the call" data-say="That's the guy who saw it. He can't unsee it."><svg id="him" viewBox="-52 -52 104 86" aria-hidden="true"></svg></button>
+        <button type="button" class="msg" id="dan1" data-say="That's just your name, Dan.">Dan</button>
+        <button type="button" class="msg" id="dan2" data-say="He's only trying to help.">DAN!!</button>
+      </div>
+
+      <div class="win" id="login">
+        <b>Log in</b>
+        <span>Name</span><button type="button" class="in" data-leak="1">Maple-Rocket-58</button>
+        <span>Password</span><button type="button" class="in" aria-label="Password, hidden by dots" data-say="Only dots. That box did its job.">••••••••••••</button>
+        <button type="button" id="go" data-say="It says 'Wrong name'. Interesting.">Log in</button><em>Wrong name</em>
+      </div>
+
+      <div class="win" id="term" hidden>
+        <button type="button" data-say="A commit hash. It names a version of the code."><b>$</b> git log -1 --format=%H<br /><i>4f9a1c07be2d83aa61f05c9e7d12b8</i></button>
+        <button type="button" data-say="It asks the vault. The password itself never shows."><b>$</b> export DB_PASS=$(vault read db)</button>
+        <button type="button" data-say="The .pub half. It's public on purpose."><b>$</b> cat ~/.ssh/id_ed25519.pub<br /><i>ssh-ed25519 AAAAC3NzaC1lZDI1 dan@pc</i></button>
+        <button type="button" data-say="It counts the letters. It doesn't show them."><b>$</b> echo $API_TOKEN | wc -c<br /><i>41</i></button>
+        <button type="button" data-leak="3"><b>$</b> curl api.example/milk -H<br />"Authorization: Basic <span id="b64">ZGFuOnBpZ2Vvbi00NDcx</span>"</button>
+        <button type="button" data-say="A checksum. It only proves the file is whole."><b>$</b> sha256sum milk.zip<br /><i>e7c2a90b5d16f38c4ab1  milk.zip</i></button>
+        <button type="button" data-say="Nothing shows while you type it. Good."><b>$</b> sudo make milk<br /><i>[sudo] password for dan:</i></button>
+      </div>
+    </section>
+
+    <div id="say" aria-live="polite"><strong>He saw it. Do you?</strong><span>Nobody else is watching. Yet.</span></div>
+
+    <div id="big" hidden aria-hidden="true"><svg viewBox="-80 -57 160 131"></svg><strong>Oh god. Dan.<br />AGAIN??</strong></div>
+    <div id="stamp" hidden aria-hidden="true">Both found!</div>
+    <div id="party" aria-hidden="true"></div>
+
+    <section id="end" class="win" hidden>
+      <h2 tabindex="-1">You found all 3!</h2>
+      <p id="seen"></p>
+      <a class="btn main" href="/play">Play 10 more screens</a>
+      <a class="btn" href="/">See GhostKey</a>
+      <button class="btn" id="again" type="button">Play this one again</button>
+      <p class="small">GhostKey hides API keys in your code editor while you share your screen. A password in the name box is still on you, Dan.</p>
+    </section>
+  </main>
+
+  <script src="/saw-art.js"></script>
+  <script src="/saw.js"></script>
+  <script src="/assets/stats.js" defer></script>
+  <!-- Cloudflare Web Analytics: cookie-free page counts. -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
+</body>
+</html>
