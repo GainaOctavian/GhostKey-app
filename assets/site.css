@@ -159,10 +159,10 @@ input[type=range] { width: 100%; height: 28px; accent-color: var(--fill); }
 .toc { margin: 28px 0; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); } .toc b { display: block; margin-bottom: 6px; color: var(--text); } .toc a { display: block; padding: 8px 0; color: var(--body); text-decoration: none; } .toc a:hover { color: var(--text); text-decoration: underline; }
 @media (min-width: 1160px) { .toc { float: right; position: sticky; top: 32px; width: 290px; margin: 0 -400px 0 0; padding: 4px 0 4px 24px; border: 0; border-left: 1px solid var(--line-strong); font-size: 16px; } }
 
-/* Drawn steps for the Windows warning */
+/* File checks for the Windows warning */
 .warn { margin-top: 24px; padding: 24px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; } .warn p { margin-top: 10px; }
-.warn ol { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; } .warn li > svg { width: 100%; height: auto; margin-bottom: 12px; } .warn li b { color: var(--text); }
-@media (max-width: 600px) { .warn { padding: 20px 18px; } .warn ol { grid-template-columns: minmax(0, 1fr); } }
+.warn ol { display: grid; gap: 12px; margin-top: 16px; padding-left: 22px; } .warn code { overflow-wrap: anywhere; } .warn li b { color: var(--text); }
+@media (max-width: 600px) { .warn { padding: 20px 18px; } }
 
 /* Long tables fold on phones */
 .fold > summary { font-size: 28px; font-weight: 700; color: var(--text); cursor: pointer; padding: 8px 0; margin-bottom: 12px; }
